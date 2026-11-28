@@ -42,6 +42,13 @@ These are the same as earlier groups:
 | Blind judging                                        | A judge sees only their own scores, never other judges' scores or averages.                                                               |
 | What a Judge can access                              | Only `/assignments` and `/assignments/:assignmentId`. Every organizer route redirects (`RequireRole`, already built).                     |
 
+## Lessons from the Admin run (mandatory)
+
+- **Pixel check every screen** with `python3 scripts/compare-design.py "<design.png>" <url> <name>` while the dev server runs on http://localhost:5173. It writes `.design-compare/<name>-blend.png`, a 50/50 overlay of the design and the app. Open it with Read. Iterate until the layout is aligned (nothing doubled), apart from data differences and the NOTE/PREVIEW controls we omit. Report the mean diff for each screen.
+- Seeded IDs are deterministic, so use real URLs (for example `/events/event-finance-sprint/applicants`).
+- **Table column widths must be percentages** of the 1440 layout, not pixels, and action links need `white-space: nowrap`. Check every table page at 800px wide as well as 1440 and 375.
+- Don't run `npm run format` on the whole repo; run `npx prettier --write app`.
+
 # Steps
 
 1. **Judge persona in the store and session**

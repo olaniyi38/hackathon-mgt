@@ -57,6 +57,13 @@ These are the same as Admin:
 | "View event page"                                           | Opens a `Dialog` with `EventPreviewCard` (published variant), because the public page isn't in scope.                                                                                                                                                       |
 | Draft events                                                | `/events/:id` redirects drafts to `/events/:id/setup/{lastStep}`.                                                                                                                                                                                           |
 
+## Lessons from the Admin run (mandatory)
+
+- **Pixel check every screen** with `python3 scripts/compare-design.py "<design.png>" <url> <name>` while the dev server runs on http://localhost:5173. It writes `.design-compare/<name>-blend.png`, a 50/50 overlay of the design and the app. Open it with Read. Iterate until the layout is aligned (nothing doubled), apart from data differences and the NOTE/PREVIEW controls we omit. Report the mean diff for each screen.
+- Seeded IDs are deterministic, so use real URLs (for example `/events/event-finance-sprint/applicants`).
+- **Table column widths must be percentages** of the 1440 layout, not pixels, and action links need `white-space: nowrap`. Check every table page at 800px wide as well as 1440 and 375.
+- Don't run `npm run format` on the whole repo; run `npx prettier --write app`.
+
 # Steps
 
 1. **Extend domain types**
