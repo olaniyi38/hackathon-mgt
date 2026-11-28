@@ -1,0 +1,130 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.search {
+  position: relative;
+  width: 345px;
+  max-width: 100%;
+}
+
+.searchIcon {
+  position: absolute;
+  top: 50%;
+  left: 18px;
+  color: var(--text-body);
+  transform: translateY(-50%);
+}
+
+.searchInput {
+  height: 48px;
+  padding-left: 52px;
+  border-color: var(--border-subtle);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+  font-size: 15px;
+}
+
+.segments {
+  display: flex;
+  height: 48px;
+  align-items: center;
+  gap: 4px;
+  padding: 0 6px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+}
+
+.segment {
+  height: 36px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: var(--text-muted);
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.active {
+  background: var(--blue-50);
+  color: var(--blue-600);
+}
+
+.card {
+  overflow: hidden;
+  min-height: 160px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+}
+
+.skeletons {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px 20px;
+}
+
+.skeletonRow {
+  height: 60px;
+  border-radius: var(--radius-control);
+}
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 20px 0 6px;
+}
+
+.showing {
+  color: var(--text-muted);
+  font-size: 15px;
+}
+
+.pager {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.pageLabel {
+  color: var(--text-heading);
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.pageButton {
+  height: 48px;
+  padding: 0 20px;
+  border-radius: var(--radius-control);
+  font-size: 17px;
+  font-weight: 500;
+}
+
+@media (width < 640px) {
+  .search {
+    width: 100%;
+  }
+
+  .segments {
+    width: 100%;
+    overflow-x: auto;
+  }
+
+  .footer {
+    padding: 0;
+  }
+}

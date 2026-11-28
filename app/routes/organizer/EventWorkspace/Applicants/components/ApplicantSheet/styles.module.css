@@ -1,0 +1,249 @@
+.content {
+  width: 660px;
+  max-width: 100%;
+  gap: 0;
+  padding: 0;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 32px 28px 20px 33px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.identity {
+  min-width: 0;
+  flex: 1;
+}
+
+.name {
+  color: var(--text-heading);
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.email {
+  margin-top: 4px;
+  color: var(--text-muted);
+  font-size: 16px;
+}
+
+.close {
+  display: inline-flex;
+  width: 36px;
+  height: 36px;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  background: none;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 28px;
+  padding: 28px 33px;
+  overflow-y: auto;
+}
+
+.summary {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin: 0;
+  padding: 20px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-card);
+  background: var(--page-bg);
+}
+
+.summary dt {
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+.summary dd {
+  margin: 6px 0 0;
+  color: var(--text-heading);
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.teamLink {
+  color: var(--blue-600);
+  text-decoration: none;
+}
+
+.sectionTitle {
+  margin: 0 0 14px;
+  color: var(--text-heading);
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.answers {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.question {
+  margin: 0 0 6px;
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+.answer {
+  margin: 0;
+  color: var(--text-body);
+  font-size: 16px;
+  line-height: 28px;
+}
+
+.checklist {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.checkItem {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--text-body);
+  font-size: 16px;
+}
+
+.checkOk,
+.checkNo {
+  display: inline-flex;
+  width: 24px;
+  height: 24px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+}
+
+.checkOk {
+  background: var(--pill-success-bg);
+  color: var(--pill-success-text);
+}
+
+.checkNo {
+  background: var(--danger-50);
+  color: var(--danger-600);
+}
+
+.warning {
+  margin: 14px 0 0;
+  color: var(--pill-warning-text);
+  font-size: 14px;
+}
+
+.history {
+  margin: 0;
+  padding: 0 0 0 16px;
+  border-left: 1px solid var(--border-subtle);
+  list-style: none;
+}
+
+.entry {
+  padding: 0 0 14px 4px;
+}
+
+.entryAction {
+  margin: 0;
+  color: var(--text-body);
+  font-size: 16px;
+}
+
+.entryMeta {
+  margin: 4px 0 0;
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+.entryReason {
+  margin: 6px 0 0;
+  color: var(--text-body);
+  font-size: 14px;
+  font-style: italic;
+}
+
+.footer {
+  display: flex;
+  height: 96px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 0 33px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.footerText {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+.footerActions {
+  display: flex;
+  gap: 14px;
+}
+
+.secondary,
+.approve {
+  height: 48px;
+  padding: 0 24px;
+  border-radius: var(--radius-control);
+  font-size: 17px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.approve {
+  background: var(--navy-900);
+  color: var(--primary-foreground);
+}
+
+@media (width < 640px) {
+  .content {
+    width: 100%;
+  }
+
+  .header,
+  .body,
+  .footer {
+    padding-right: 16px;
+    padding-left: 16px;
+  }
+
+  .summary {
+    grid-template-columns: 1fr;
+  }
+
+  .footer {
+    height: auto;
+    flex-direction: column;
+    align-items: stretch;
+    padding-top: 16px;
+    padding-bottom: 16px;
+  }
+
+  .footerActions {
+    justify-content: flex-end;
+  }
+}

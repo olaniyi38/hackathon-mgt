@@ -1,0 +1,76 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.rules {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  min-height: 68px;
+  padding: 12px 20px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-card);
+  background: var(--blue-50);
+}
+
+.rulesIcon {
+  flex-shrink: 0;
+  color: var(--blue-600);
+}
+
+.rulesTitle {
+  margin: 0;
+  color: var(--text-heading);
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.rulesText {
+  margin: 4px 0 0;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.chip {
+  display: inline-flex;
+  width: fit-content;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border: 1px solid var(--blue-200);
+  border-radius: 9999px;
+  background: var(--blue-50);
+  color: var(--blue-600);
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.card {
+  overflow: hidden;
+  min-height: 120px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+}
+
+.skeletons {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px 20px;
+}
+
+.skeletonRow {
+  height: 54px;
+  border-radius: var(--radius-control);
+}

@@ -6,17 +6,31 @@ import {
   createDefaultRequirements,
   createEmptyEvent,
 } from "~/features/events/defaults"
+import { getDeadlineInstant } from "~/features/events/deadlines"
 import type { HackathonEvent, JudgingCriterion } from "~/features/events/types"
 import type { Member } from "~/features/people/types"
 
-import type { ApplicationRecord, ApplicationStatus, Company, StoreState } from "./types"
+import type { Application, ApplicationStatus } from "~/features/applications/types"
+import type { JudgeAssignment, Score } from "~/features/judging/types"
+import type { Submission } from "~/features/submissions/types"
+import type { Team, TeamMember } from "~/features/teams/types"
 
-export const STORE_VERSION = 1
+import type { Company, StoreState } from "./types"
+
+export const STORE_VERSION = 2
 
 const ISO_DAY_FORMAT = "yyyy-MM-dd"
 const COMPANY_EMAIL_DOMAIN = "northstarlabs.com"
 const MAYA_ID = "member-maya"
 const ALEX_ID = "member-alex"
+const SAM_ID = "member-sam"
+const ALEX_NAME = "Alex Morgan"
+const MS_PER_DAY = 86_400_000
+const MS_PER_MINUTE = 60_000
+const APPLICANT_ACTOR = "Applicant"
+const FINANCE_ID = "event-finance-sprint"
+const CLIMATE_ID = "event-climate-data"
+const JAM_ID = "event-automation-jam"
 
 const SEED_COMPANY: Company = {
   id: "company-northstar",
@@ -34,18 +48,35 @@ const SEED_CRITERIA: Omit<JudgingCriterion, "id">[] = [
 ]
 
 const SEED_APPLICANT_NAMES = [
-  "Ava Chen",
-  "Liam Patel",
-  "Noah Garcia",
-  "Emma Rossi",
-  "Oliver Novak",
-  "Sofia Haddad",
-  "Lucas Meyer",
-  "Mia Tanaka",
-  "Ethan Brooks",
-  "Zara Ahmed",
-  "Leo Fischer",
-  "Nora Silva",
+  "Jamie Chen",
+  "Priyanka Nair",
+  "Daniel Ortiz",
+  "Hannah Weiss",
+  "Kofi Mensah",
+  "Elena Petrova",
+  "Marcus Reid",
+  "Yuki Sato",
+  "Isabel Costa",
+  "Tariq Aziz",
+  "Omar Williams",
+  "Noah Patel",
+  "Anika Roy",
+  "Chloe Dubois",
+  "Leila Haddad",
+  "Ben Carter",
+  "Rahul Mehta",
+  "Grace Okoye",
+  "Tomas Novak",
+  "Aisha Khan",
+  "Diego Alvarez",
+  "Sofia Martins",
+  "Victor Lang",
+  "Mei Lin",
+]
+
+const SEED_ANSWERS = [
+  "A support copilot that summarises long customer threads for agents.",
+  "Four years building internal tools and data products.",
 ]
 
 /**
@@ -113,7 +144,7 @@ function createSeedMembers(now: Date): Member[] {
       invitedAt: iso(-2),
       joinedAt: null,
     }),
-    seedMember("member-sam", "Sam Okafor", {
+    seedMember(SAM_ID, "Sam Okafor", {
       role: "judge",
       status: "active",
       invitedAt: iso(-90),
@@ -131,6 +162,32 @@ interface SeedEventInput {
   updatedOffset: number
   published: boolean
   slug: string
+  /** Day offsets for applications, submissions, judging and results deadlines. */
+  deadlineOffsets?: [number, number, number, number]
+  judgeIds?: string[]
+  scoresReleasedOffset?: number
+}
+
+/**
+ * Computes the four deadlines of a seeded event.
+ * @param input - Seed input, optionally with explicit offsets.
+ * @param now - Reference moment.
+ * @return Deadlines as ISO day strings.
+ */
+function createSeedDeadlines(input: SeedEventInput, now: Date): HackathonEvent["deadlines"] {
+  const [applications, submissions, judging, results] = input.deadlineOffsets ?? [
+    input.start - 3,
+    input.end - 5,
+    input.end - 2,
+    input.end,
+  ]
+
+  return {
+    applications: dayOffset(now, applications),
+    submissions: dayOffset(now, submissions),
+    judging: dayOffset(now, judging),
+    results: dayOffset(now, results),
+  }
 }
 
 /**
@@ -151,12 +208,7 @@ function seedEvent(input: SeedEventInput, now: Date): HackathonEvent {
     description: input.description,
     startDate: dayOffset(now, input.start),
     endDate: dayOffset(now, input.end),
-    deadlines: {
-      applications: dayOffset(now, input.start - 3),
-      submissions: dayOffset(now, input.end - 5),
-      judging: dayOffset(now, input.end - 2),
-      results: dayOffset(now, input.end),
-    },
+    deadlines: createSeedDeadlines(input, now),
     tracks: [
       { id: `${input.id}-track-1`, name: "Agent assistance", description: "" },
       { id: `${input.id}-track-2`, name: "Customer insights", description: "" },
@@ -168,10 +220,14 @@ function seedEvent(input: SeedEventInput, now: Date): HackathonEvent {
       ...criterion,
       id: `${input.id}-criterion-${index + 1}`,
     })),
-    judgeIds: [MAYA_ID],
+    judgeIds: input.judgeIds ?? [MAYA_ID],
     visitedSteps: ["details", "participation", "modules", "submissions", "review"],
     lastStep: "review",
     publishedAt: input.published ? addDays(now, input.updatedOffset - 7).toISOString() : null,
+    scoresReleasedAt:
+      input.scoresReleasedOffset === undefined
+        ? null
+        : addDays(now, input.scoresReleasedOffset).toISOString(),
     createdAt: addDays(now, input.updatedOffset - 14).toISOString(),
     updatedAt,
   }
@@ -207,7 +263,7 @@ function createSeedEvents(now: Date): HackathonEvent[] {
     seededDraft,
     seedEvent(
       {
-        id: "event-climate-data",
+        id: CLIMATE_ID,
         name: "Climate Data Challenge",
         description: "Turn open climate data into tools that help communities plan ahead.",
         start: 10,
@@ -220,7 +276,7 @@ function createSeedEvents(now: Date): HackathonEvent[] {
     ),
     seedEvent(
       {
-        id: "event-finance-sprint",
+        id: FINANCE_ID,
         name: "Future of Finance Sprint",
         description: "A month-long sprint to prototype the next generation of money tools.",
         start: -5,
@@ -228,12 +284,14 @@ function createSeedEvents(now: Date): HackathonEvent[] {
         updatedOffset: -3,
         published: true,
         slug: "future-of-finance-sprint",
+        deadlineOffsets: [-2, 3, 10, 14],
+        judgeIds: [MAYA_ID, SAM_ID],
       },
       now,
     ),
     seedEvent(
       {
-        id: "event-automation-jam",
+        id: JAM_ID,
         name: "Internal Automation Jam",
         description: "Automate the repetitive work that slows our teams down.",
         start: -60,
@@ -241,41 +299,394 @@ function createSeedEvents(now: Date): HackathonEvent[] {
         updatedOffset: -30,
         published: true,
         slug: "internal-automation-jam",
+        judgeIds: [MAYA_ID, SAM_ID],
+        scoresReleasedOffset: -28,
       },
       now,
     ),
   ]
 }
 
-/**
- * Builds seeded applications for one event.
- * @param eventId - Event the applications belong to.
- * @param status - Status for every record.
- * @param count - Number of records.
- * @param offset - Index into the applicant name list to start from.
- * @param now - Reference moment.
- * @return Application records.
- */
-function seedApplications(
-  eventId: string,
-  status: ApplicationStatus,
-  count: number,
-  offset: number,
-  now: Date,
-): ApplicationRecord[] {
-  return Array.from({ length: count }, (_unused, index) => {
-    const name = SEED_APPLICANT_NAMES[(offset + index) % SEED_APPLICANT_NAMES.length]
-    const emailName = name.toLowerCase().replace(" ", ".")
+interface ApplicantSeed {
+  index: number
+  status: ApplicationStatus
+  needsReview: boolean
+  teamId: string | null
+}
 
-    return {
-      id: `${eventId}-${status}-${index + 1}`,
-      eventId,
-      name,
-      email: `${emailName}@example.com`,
-      appliedAt: addDays(now, -(index + 1)).toISOString(),
-      status,
-    }
+/**
+ * Builds one seeded application with answers, eligibility and history.
+ * @param event - Event applied to.
+ * @param input - Which name, status and team.
+ * @param position - Position in the event's list (drives the applied date).
+ * @param now - Reference moment.
+ * @return The application.
+ */
+function seedApplication(
+  event: HackathonEvent,
+  input: ApplicantSeed,
+  position: number,
+  now: Date,
+): Application {
+  const name = SEED_APPLICANT_NAMES[input.index % SEED_APPLICANT_NAMES.length]
+  const id = `${event.id}-app-${position + 1}`
+  const appliedAt = addDays(now, -(position + 1)).toISOString()
+  const enabledRules = event.eligibility.filter((rule) => rule.enabled)
+  const history: Application["history"] = [
+    {
+      id: `${id}-h1`,
+      action: "submitted",
+      at: appliedAt,
+      actorName: APPLICANT_ACTOR,
+      reason: null,
+    },
+  ]
+
+  if (input.status !== "pending") {
+    history.push({
+      id: `${id}-h2`,
+      action: input.status,
+      at: addDays(new Date(appliedAt), 1).toISOString(),
+      actorName: ALEX_NAME,
+      reason: input.status === "rejected" ? "Does not meet the event requirements." : null,
+    })
+  }
+
+  return {
+    id,
+    eventId: event.id,
+    name,
+    email: `${name.toLowerCase().replace(" ", ".")}@example.com`,
+    appliedAt,
+    status: input.status,
+    answers: event.questions.map((question, questionIndex) => ({
+      questionId: question.id,
+      question: question.text,
+      answer: SEED_ANSWERS[questionIndex % SEED_ANSWERS.length],
+    })),
+    eligibility: enabledRules.map((rule, ruleIndex) => ({
+      ruleId: rule.id,
+      label: rule.label,
+      confirmed: !(input.needsReview && ruleIndex === enabledRules.length - 1),
+    })),
+    teamId: input.teamId,
+    history,
+  }
+}
+
+/**
+ * Builds a joined team member.
+ * @param application - Applicant record.
+ * @param role - Owner or member.
+ * @param status - Joined or invited.
+ * @return The team member.
+ */
+function seedMemberOf(
+  application: Application,
+  role: TeamMember["role"],
+  status: TeamMember["status"],
+): TeamMember {
+  return { applicationId: application.id, role, status }
+}
+
+interface FinanceSeed {
+  applications: Application[]
+  teams: Team[]
+  submissions: Submission[]
+  assignments: JudgeAssignment[]
+  scores: Score[]
+}
+
+const FINANCE_PENDING_COUNT = 10
+const FINANCE_NEEDS_REVIEW = [1, 4, 6, 8]
+const FINANCE_APPROVED_END = 21
+const FINANCE_TOTAL = 24
+
+/**
+ * Builds the Future of Finance Sprint workspace data.
+ * @param event - The event.
+ * @param now - Reference moment.
+ * @return Applications, teams, submissions, assignments and scores.
+ */
+function seedFinanceSprint(event: HackathonEvent, now: Date): FinanceSeed {
+  const teamIds = ["signal", "care", "support", "agent"].map((key) => `${event.id}-team-${key}`)
+  const teamOfIndex: Record<number, string> = {
+    10: teamIds[0],
+    11: teamIds[0],
+    12: teamIds[0],
+    14: teamIds[1],
+    15: teamIds[1],
+    16: teamIds[2],
+    17: teamIds[3],
+    18: teamIds[3],
+    19: teamIds[3],
+    20: teamIds[3],
+  }
+
+  const applications = Array.from({ length: FINANCE_TOTAL }, (_unused, index) => {
+    const status: ApplicationStatus =
+      index < FINANCE_PENDING_COUNT
+        ? "pending"
+        : index < FINANCE_APPROVED_END
+          ? "approved"
+          : "rejected"
+    const needsReview = FINANCE_NEEDS_REVIEW.includes(index) || status === "rejected"
+    return seedApplication(
+      event,
+      { index, status, needsReview, teamId: teamOfIndex[index] ?? null },
+      index,
+      now,
+    )
   })
+
+  const member = (index: number, role: TeamMember["role"], status: TeamMember["status"]) =>
+    seedMemberOf(applications[index], role, status)
+
+  const teams: Team[] = [
+    {
+      id: teamIds[0],
+      eventId: event.id,
+      name: "Signal Studio",
+      // The invited member has not joined yet, so their application has no team.
+      members: [
+        member(10, "owner", "joined"),
+        member(11, "member", "joined"),
+        member(12, "member", "joined"),
+        member(13, "member", "invited"),
+      ],
+    },
+    {
+      id: teamIds[1],
+      eventId: event.id,
+      name: "CareCraft",
+      members: [member(14, "owner", "joined"), member(15, "member", "joined")],
+    },
+    {
+      id: teamIds[2],
+      eventId: event.id,
+      name: "Support Sprint",
+      members: [member(16, "owner", "joined")],
+    },
+    {
+      id: teamIds[3],
+      eventId: event.id,
+      name: "Agent Ally",
+      members: [
+        member(17, "owner", "joined"),
+        member(18, "member", "joined"),
+        member(19, "member", "joined"),
+        member(20, "member", "joined"),
+      ],
+    },
+  ]
+
+  const emptyLinks = { demo: null, repository: null, video: null, extraFile: null }
+  const submissions: Submission[] = [
+    {
+      id: `${event.id}-submission-1`,
+      eventId: event.id,
+      teamId: teamIds[0],
+      projectName: "Relay",
+      trackId: `${event.id}-track-1`,
+      description: "Relay routes every customer thread to the agent best placed to resolve it.",
+      links: {
+        demo: "https://relay-demo.example.com/watch",
+        repository: "https://github.com/signal-studio/relay",
+        video: "https://videos.example.com/relay",
+        extraFile: "https://files.example.com/relay-deck.pdf",
+      },
+      customFields: {},
+      submittedAt: addDays(now, -1).toISOString(),
+      updatedAt: addDays(now, -1).toISOString(),
+    },
+    {
+      id: `${event.id}-submission-2`,
+      eventId: event.id,
+      teamId: teamIds[1],
+      projectName: "Care Compass",
+      trackId: `${event.id}-track-2`,
+      description: "Care Compass surfaces the themes behind rising support volume.",
+      links: { ...emptyLinks, repository: "https://github.com/carecraft/compass" },
+      customFields: {},
+      submittedAt: null,
+      updatedAt: addDays(now, -2).toISOString(),
+    },
+    {
+      id: `${event.id}-submission-3`,
+      eventId: event.id,
+      teamId: teamIds[3],
+      projectName: "Answer Flow",
+      trackId: `${event.id}-track-2`,
+      description: "Answer Flow drafts replies from the knowledge base for agents to approve.",
+      links: { ...emptyLinks, demo: "https://answerflow.example.com/demo" },
+      customFields: {},
+      submittedAt: null,
+      updatedAt: addDays(now, -1).toISOString(),
+    },
+  ]
+
+  const assignments: JudgeAssignment[] = [MAYA_ID, SAM_ID].map((judgeId) => ({
+    id: `${event.id}-assignment-${judgeId}`,
+    eventId: event.id,
+    submissionId: submissions[0].id,
+    judgeId,
+  }))
+
+  const criteriaIds = event.criteria.map((criterion) => criterion.id)
+  const scoreAt = addDays(now, -1).toISOString()
+  const scores: Score[] = [
+    {
+      id: `${event.id}-score-maya`,
+      assignmentId: assignments[0].id,
+      criterionScores: { [criteriaIds[0]]: 8, [criteriaIds[1]]: 7, [criteriaIds[2]]: 9 },
+      comment: "Clear value and a polished demo.",
+      status: "submitted",
+      updatedAt: scoreAt,
+    },
+    {
+      id: `${event.id}-score-sam`,
+      assignmentId: assignments[1].id,
+      criterionScores: { [criteriaIds[0]]: 7, [criteriaIds[1]]: 6 },
+      comment: "",
+      status: "draft",
+      updatedAt: scoreAt,
+    },
+  ]
+
+  return { applications, teams, submissions, assignments, scores }
+}
+
+/**
+ * Builds the Climate Data Challenge applications (all pending).
+ * @param event - The event.
+ * @param now - Reference moment.
+ * @return Twelve pending applications.
+ */
+function seedClimateApplications(event: HackathonEvent, now: Date): Application[] {
+  return Array.from({ length: CLIMATE_PENDING_COUNT }, (_unused, index) =>
+    seedApplication(
+      event,
+      { index, status: "pending", needsReview: index % 4 === 1, teamId: null },
+      index,
+      now,
+    ),
+  )
+}
+
+const CLIMATE_PENDING_COUNT = 12
+const LATE_MINUTES = 14
+const JAM_SCORES: [number, number, number][][] = [
+  [
+    [9, 8, 9],
+    [8, 8, 8],
+  ],
+  [
+    [6, 7, 5],
+    [7, 6, 6],
+  ],
+]
+
+/**
+ * Builds the completed Internal Automation Jam workspace data.
+ * @param event - The event.
+ * @param now - Reference moment.
+ * @return Two teams, one on time and one late, fully scored.
+ */
+function seedAutomationJam(event: HackathonEvent, now: Date): FinanceSeed {
+  const applications = Array.from({ length: 4 }, (_unused, index) =>
+    seedApplication(
+      event,
+      {
+        index: 10 + index,
+        status: "approved",
+        needsReview: false,
+        teamId: `${event.id}-team-${index < 2 ? "flow" : "task"}`,
+      },
+      index,
+      now,
+    ),
+  )
+  const teams: Team[] = [
+    {
+      id: `${event.id}-team-flow`,
+      eventId: event.id,
+      name: "Flow Forge",
+      members: [
+        seedMemberOf(applications[0], "owner", "joined"),
+        seedMemberOf(applications[1], "member", "joined"),
+      ],
+    },
+    {
+      id: `${event.id}-team-task`,
+      eventId: event.id,
+      name: "Task Titans",
+      members: [
+        seedMemberOf(applications[2], "owner", "joined"),
+        seedMemberOf(applications[3], "member", "joined"),
+      ],
+    },
+  ]
+  const deadlineInstant = getDeadlineInstant(event.deadlines.submissions ?? dayOffset(now, 0))
+  const onTime = new Date(deadlineInstant.getTime() - MS_PER_DAY).toISOString()
+  const late = new Date(deadlineInstant.getTime() + LATE_MINUTES * MS_PER_MINUTE).toISOString()
+  const links = (slug: string) => ({
+    demo: `https://${slug}.example.com/demo`,
+    repository: `https://github.com/${slug}/app`,
+    video: null,
+    extraFile: null,
+  })
+  const submissions: Submission[] = [
+    {
+      id: `${event.id}-submission-1`,
+      eventId: event.id,
+      teamId: teams[0].id,
+      projectName: "Rivet",
+      trackId: `${event.id}-track-1`,
+      description: "Rivet turns repeated spreadsheet chores into one-click flows.",
+      links: links("rivet"),
+      customFields: {},
+      submittedAt: onTime,
+      updatedAt: onTime,
+    },
+    {
+      id: `${event.id}-submission-2`,
+      eventId: event.id,
+      teamId: teams[1].id,
+      projectName: "Cron Hero",
+      trackId: `${event.id}-track-2`,
+      description: "Cron Hero schedules and monitors recurring internal jobs.",
+      links: links("cron-hero"),
+      customFields: {},
+      submittedAt: late,
+      updatedAt: late,
+    },
+  ]
+  const assignments: JudgeAssignment[] = []
+  const scores: Score[] = []
+  const criteriaIds = event.criteria.map((criterion) => criterion.id)
+
+  submissions.forEach((submission, submissionIndex) => {
+    ;[MAYA_ID, SAM_ID].forEach((judgeId, judgeIndex) => {
+      const assignmentId = `${submission.id}-assignment-${judgeId}`
+      assignments.push({
+        id: assignmentId,
+        eventId: event.id,
+        submissionId: submission.id,
+        judgeId,
+      })
+      const values = JAM_SCORES[submissionIndex][judgeIndex]
+      scores.push({
+        id: `${assignmentId}-score`,
+        assignmentId,
+        criterionScores: Object.fromEntries(criteriaIds.map((id, index) => [id, values[index]])),
+        comment: "",
+        status: "submitted",
+        updatedAt: onTime,
+      })
+    })
+  })
+
+  return { applications, teams, submissions, assignments, scores }
 }
 
 /**
@@ -284,17 +695,25 @@ function seedApplications(
  * @return A complete seeded state.
  */
 export function createSeedState(now: Date): StoreState {
+  const events = createSeedEvents(now)
+  const findEvent = (id: string) => events.find((event) => event.id === id) as HackathonEvent
+  const finance = seedFinanceSprint(findEvent(FINANCE_ID), now)
+  const jam = seedAutomationJam(findEvent(JAM_ID), now)
+
   return {
     version: STORE_VERSION,
     company: { ...SEED_COMPANY },
     members: createSeedMembers(now),
-    events: createSeedEvents(now),
+    events,
     applications: [
-      ...seedApplications("event-climate-data", "pending", 12, 0, now),
-      ...seedApplications("event-finance-sprint", "pending", 4, 2, now),
-      ...seedApplications("event-finance-sprint", "approved", 3, 6, now),
-      ...seedApplications("event-automation-jam", "approved", 2, 9, now),
+      ...seedClimateApplications(findEvent(CLIMATE_ID), now),
+      ...finance.applications,
+      ...jam.applications,
     ],
+    teams: [...finance.teams, ...jam.teams],
+    submissions: [...finance.submissions, ...jam.submissions],
+    assignments: [...finance.assignments, ...jam.assignments],
+    scores: [...finance.scores, ...jam.scores],
     currentUserId: ALEX_ID,
   }
 }

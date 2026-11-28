@@ -1,0 +1,15 @@
+.picker {
+  max-width: 720px;
+}
+
+.footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+@media (width < 640px) {
+  .footer {
+    flex-direction: column-reverse;
+  }
+}

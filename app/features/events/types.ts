@@ -79,6 +79,8 @@ export interface HackathonEvent {
   visitedSteps: SetupStepId[]
   lastStep: SetupStepId
   publishedAt: string | null
+  /** ISO timestamp when scores were released, or null. */
+  scoresReleasedAt: string | null
   createdAt: string
   updatedAt: string
 }

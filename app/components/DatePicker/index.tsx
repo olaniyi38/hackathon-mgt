@@ -22,6 +22,8 @@ interface DatePickerProps {
   invalid?: boolean
   /** Narrow trigger: no calendar icon, value kept on one line. */
   compact?: boolean
+  /** Locks the trigger; used for dates that can no longer change. */
+  disabled?: boolean
 }
 
 /**
@@ -46,6 +48,7 @@ export default function DatePicker({
   format: displayFormat,
   invalid = false,
   compact = false,
+  disabled = false,
 }: DatePickerProps) {
   const [open, setOpen] = useState(false)
   const selected = parseIsoDate(value)
@@ -70,6 +73,7 @@ export default function DatePicker({
             type="button"
             className={triggerClassName}
             aria-invalid={invalid || undefined}
+            disabled={disabled}
           />
         }>
         <span className={labelClassName}>{label}</span>

@@ -1,4 +1,4 @@
-import { useState } from "react"
+import { Fragment, useState, type ReactNode } from "react"
 import { ChevronDown, ChevronRight, CircleHelp, Menu } from "lucide-react"
 import { useMatches } from "react-router"
 
@@ -36,16 +36,21 @@ function resolveCrumb(crumb: CrumbResolver, params: Record<string, string | unde
 /**
  * Collects crumb text from every matched route that defines one.
  * @param matches - Matches from `useMatches`.
- * @return Crumb labels in route order.
+ * @return Crumb nodes in route order.
  */
-function collectCrumbs(matches: ReturnType<typeof useMatches>): string[] {
-  const labels: string[] = []
+function collectCrumbs(matches: ReturnType<typeof useMatches>): ReactNode[] {
+  const labels: ReactNode[] = []
 
   matches.forEach((match) => {
     const handle = match.handle as RouteHandle | undefined
 
     if (handle?.crumb) {
       labels.push(resolveCrumb(handle.crumb, match.params))
+    }
+
+    if (handle?.CrumbElement) {
+      const CrumbElement = handle.CrumbElement
+      labels.push(<CrumbElement eventId={match.params.eventId} />)
     }
   })
 
@@ -56,7 +61,7 @@ export default function Header() {
   const session = useSession()
   const matches = useMatches()
   const [menuOpen, setMenuOpen] = useState(false)
-  const crumbText = collectCrumbs(matches).join(CRUMB_SEPARATOR)
+  const crumbs = collectCrumbs(matches)
   const userName = session.currentUser?.name ?? ""
 
   const handleOpenMenu = () => {
@@ -86,7 +91,14 @@ export default function Header() {
         <nav className={styles.breadcrumb} aria-label="Breadcrumb">
           <span className={styles.brand}>{BRAND_NAME}</span>
           <ChevronRight size={16} className={styles.chevron} aria-hidden="true" />
-          <span className={styles.crumbs}>{crumbText}</span>
+          <span className={styles.crumbs}>
+            {crumbs.map((crumb, index) => (
+              <Fragment key={index}>
+                {index > 0 && CRUMB_SEPARATOR}
+                {crumb}
+              </Fragment>
+            ))}
+          </span>
         </nav>
       </div>
       <div className={styles.right}>

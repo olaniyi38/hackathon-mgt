@@ -41,3 +41,9 @@
   width: auto;
   padding: 0;
 }
+
+.trigger:disabled {
+  background: var(--page-bg);
+  cursor: not-allowed;
+  opacity: 0.7;
+}

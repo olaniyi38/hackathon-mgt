@@ -1,0 +1,145 @@
+.table {
+  width: calc(100% - 28px);
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.table th {
+  height: 58px;
+  padding: 0 8px;
+  color: var(--text-muted);
+  font-size: 15px;
+  font-weight: 500;
+  text-align: left;
+}
+
+.table th:nth-child(1) {
+  width: 6.3%;
+}
+
+.table th:nth-child(2) {
+  width: 22.2%;
+}
+
+.table th:nth-child(3) {
+  width: 16.2%;
+}
+
+.table th:nth-child(4) {
+  width: 18%;
+}
+
+.table th:nth-child(5) {
+  width: 15%;
+}
+
+.table th:nth-child(6) {
+  width: 18%;
+}
+
+.table th:nth-child(7) {
+  width: 4.3%;
+}
+
+.table td {
+  height: 86px;
+  padding: 0 8px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.row {
+  cursor: pointer;
+}
+
+.row:hover {
+  background: var(--table-head-bg);
+}
+
+.checkCell {
+  padding-left: 25px;
+}
+
+.table td:first-child {
+  padding-left: 25px;
+}
+
+.table th:first-child {
+  padding-left: 25px;
+}
+
+.person {
+  display: flex;
+  max-width: 100%;
+  flex-direction: column;
+  gap: 2px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.name {
+  overflow: hidden;
+  color: var(--text-heading);
+  font-size: 16px;
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.email {
+  overflow: hidden;
+  color: var(--text-muted);
+  font-size: 14px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.applied,
+.team {
+  color: var(--text-body);
+  font-size: 16px;
+}
+
+.chevronCell {
+  color: var(--text-disabled);
+  text-align: right;
+}
+
+.cards {
+  display: none;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  gap: 6px;
+  padding: 16px;
+  border: 0;
+  border-top: 1px solid var(--border-subtle);
+  background: none;
+  text-align: left;
+  cursor: pointer;
+}
+
+.cardPills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+@media (width < 640px) {
+  .table {
+    display: none;
+  }
+
+  .cards {
+    display: block;
+  }
+}

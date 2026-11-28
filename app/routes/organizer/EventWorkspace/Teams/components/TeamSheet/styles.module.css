@@ -1,0 +1,143 @@
+.content {
+  width: 580px;
+  max-width: 100%;
+  gap: 0;
+  padding: 0;
+}
+
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 28px 28px 22px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.name {
+  margin-top: 14px;
+  color: var(--navy-900);
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.count {
+  margin-top: 6px;
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+.close {
+  display: inline-flex;
+  width: 36px;
+  height: 36px;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  background: none;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  padding: 28px;
+  overflow-y: auto;
+}
+
+.callout {
+  display: flex;
+  gap: 12px;
+  padding: 14px 16px;
+  border: 1px solid var(--pill-warning-text);
+  border-radius: var(--radius-control);
+  background: var(--pill-warning-bg);
+  color: var(--pill-warning-text);
+}
+
+.calloutTitle {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.calloutText {
+  margin: 4px 0 0;
+  font-size: 14px;
+}
+
+.sectionTitle {
+  margin: 0 0 14px;
+  color: var(--navy-900);
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.members {
+  margin: 0;
+  padding: 0 16px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-card);
+  list-style: none;
+}
+
+.member {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 0;
+}
+
+.member + .member {
+  border-top: 1px solid var(--border-subtle);
+}
+
+.memberText {
+  min-width: 0;
+  flex: 1;
+}
+
+.memberName {
+  margin: 0;
+  overflow: hidden;
+  color: var(--text-heading);
+  font-size: 16px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.memberRole {
+  margin: 2px 0 0;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.submissionRow {
+  display: flex;
+  height: 58px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-control);
+  color: var(--text-heading);
+  font-size: 16px;
+  text-decoration: none;
+}
+
+.manage {
+  width: 100%;
+  height: 48px;
+  border-radius: var(--radius-control);
+  font-size: 16px;
+}
+
+@media (width < 640px) {
+  .header,
+  .body {
+    padding-right: 16px;
+    padding-left: 16px;
+  }
+}

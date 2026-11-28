@@ -1,0 +1,27 @@
+.bar {
+  display: flex;
+  height: 48px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 0 12px 0 20px;
+  border: 1px solid var(--blue-200);
+  border-radius: var(--radius-control);
+  background: var(--blue-50);
+}
+
+.count {
+  color: var(--blue-600);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+}
+
+.approve {
+  background: var(--navy-900);
+  color: var(--primary-foreground);
+}

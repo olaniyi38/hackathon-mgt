@@ -19,3 +19,18 @@
 .button:hover {
   background: var(--blue-50);
 }
+
+.large {
+  height: 46px;
+  padding: 0 20px;
+  font-size: 18px;
+  gap: 10px;
+}
+
+@media (max-width: 639px) {
+  .large {
+    height: 40px;
+    padding: 0 14px;
+    font-size: 15px;
+  }
+}

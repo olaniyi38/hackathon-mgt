@@ -34,7 +34,7 @@ This is the end-to-end process for turning `Screens/` designs into the app. **Re
 | Group            | Report validated | Plan                     | Implemented | Validated | Complete | Commit |
 | ---------------- | ---------------- | ------------------------ | ----------- | --------- | -------- | ------ |
 | Admin            | ✅               | ✅ [plan](Admin/plan.md) | ✅          | ✅        | ✅       | see git log |
-| Hackathon design | ✅               | ✅ [plan](Hackathon%20design/plan.md) | ⏳          | ⏳        | ⏳       |        |
+| Hackathon design | ✅ | ✅ [plan](Hackathon%20design/plan.md) | ✅ | ✅ | ✅ | see git log |
 | Judge            | ⏳               | ✅ draft [plan](Judge/plan.md) | ⏳          | ⏳        | ⏳       |        |
 
 ## Issue resolutions
@@ -56,6 +56,18 @@ This is the end-to-end process for turning `Screens/` designs into the app. **Re
 | The "Administrator" label                                      | The role is labelled Organizer everywhere.                                                      |
 | Event status vs phase                                          | Status is derived from `publishedAt` and the dates: Draft, Published, Ongoing, Completed.       |
 
+### Hackathon design
+
+| Issue | Resolution |
+|---|---|
+| The workspace sidebar has no Dashboard item | The standard Organizer navigation is used. |
+| Phase vs status vs stage | One derived `getEventPhase` drives the header badge and the Current stage card. Deadlines close at 17:00 UTC. |
+| A decided applicant is still offered both decisions | The footer shows the decision with "Change decision" (opposite action only), and history records every decision. |
+| Pending applicants in teams; pending invites counted | Only approved applicants can join teams, and only joined members count. |
+| Two submission vocabularies | One `SubmissionStatus`, with requirement completeness shown separately. |
+| Manage team / Release scores disabled with no reason | Manage team is enabled (add, remove, transfer owner). Release is gated with an explicit reason. |
+| Judging, Results, Settings, Assign judges | Inferred designs built in the same visual language. |
+
 ## Lessons (update after each group)
 
 - Subagents cannot write report or markdown files with the Write tool here. Have them return text, or let the lead write those files.
@@ -63,4 +75,6 @@ This is the end-to-end process for turning `Screens/` designs into the app. **Re
 - **Check tablet (800px), not only 1440 and 375.** Admin tables used fixed pixel column widths and overflowed between 640 and 1023px. Plans must say: table column widths in **percent** (derived from the 1440 layout), and `white-space: nowrap` on action links.
 - `npm run format` also reformats the Screens markdown. That's harmless, but expect the diffs.
 - Seeded IDs are deterministic (for example `event-ai-customer-care`), so URLs can be used directly in compare runs.
+- **Hackathon design validation:** overlay diffs on the overview (5.1), applicants (6.3), teams (4.2) and submissions (4.4). The sheet overlays (about 17) include the design's blurred backdrop. Lead fixes: larger attention buttons (46px, 18px text), attention and timeline spacing, and a scroll-fade hint on the tab strip below 1024px. Flows checked: approve and change decision, the released results leaderboard, the settings save updating the header and breadcrumb, add member (agent), reject (agent), and delete event (agent).
+- **Check agents early.** A `git status` showing no changes 40 minutes in turned out to be the agent still reading. Ask for a status instead of waiting blind.
 - Admin validation evidence: overlay diffs on the dashboard (2.9), events (5.1), access (5.9), wizard steps 1–5 (4.9–5.4; step 3's PNG is cropped). Mobile at 375px and tablet at 800px were checked visually. Flows checked: invite (with the duplicate guard), self-remove and role-change guards, the role redirect, and create → publish (by the agent).

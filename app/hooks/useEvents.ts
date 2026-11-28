@@ -4,11 +4,14 @@ import toast from "react-hot-toast"
 
 import {
   createDraftEvent,
+  deleteEvent,
   getEvent,
   listEvents,
   publishEvent,
   updateEventDraft,
+  updatePublishedEvent,
   type EventDraftPatch,
+  type PublishedEventPatch,
 } from "~/services/events"
 import { queryKeys } from "~/services/queryKeys"
 import type { HackathonEvent } from "~/features/events/types"
@@ -85,6 +88,36 @@ export function usePublishEvent() {
     },
     onError: (error: Error) => {
       toast.error(error.message)
+    },
+  })
+}
+
+interface UpdatePublishedVariables {
+  id: string
+  patch: PublishedEventPatch
+}
+
+export function useUpdatePublishedEvent() {
+  const queryClient = useQueryClient()
+
+  return useMutation({
+    mutationFn: ({ id, patch }: UpdatePublishedVariables) => updatePublishedEvent(id, patch),
+    onSuccess: (updated: HackathonEvent) => {
+      queryClient.setQueryData(queryKeys.events.detail(updated.id), updated)
+      queryClient.invalidateQueries({ queryKey: queryKeys.events.list })
+      queryClient.invalidateQueries({ queryKey: queryKeys.judging.assignments(updated.id) })
+      queryClient.invalidateQueries({ queryKey: queryKeys.judging.scores(updated.id) })
+    },
+  })
+}
+
+export function useDeleteEvent() {
+  const queryClient = useQueryClient()
+
+  return useMutation({
+    mutationFn: deleteEvent,
+    onSuccess: () => {
+      queryClient.invalidateQueries()
     },
   })
 }

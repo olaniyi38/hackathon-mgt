@@ -4,6 +4,19 @@ export const queryKeys = {
     list: ["events", "list"] as const,
     detail: (id: string) => ["events", "detail", id] as const,
   },
+  applications: {
+    list: (eventId: string) => ["applications", "list", eventId] as const,
+  },
+  teams: {
+    list: (eventId: string) => ["teams", "list", eventId] as const,
+  },
+  submissions: {
+    list: (eventId: string) => ["submissions", "list", eventId] as const,
+  },
+  judging: {
+    assignments: (eventId: string) => ["judging", "assignments", eventId] as const,
+    scores: (eventId: string) => ["judging", "scores", eventId] as const,
+  },
   people: {
     list: ["people", "list"] as const,
   },

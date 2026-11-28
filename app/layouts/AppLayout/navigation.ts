@@ -1,3 +1,4 @@
+import type { ComponentType } from "react"
 import {
   Building,
   CalendarDays,
@@ -27,8 +28,14 @@ export const NAVIGATION_BY_ROLE: Record<MemberRole, NavigationItem[]> = {
 
 export type CrumbResolver = string | ((params: Record<string, string | undefined>) => string)
 
+export interface CrumbElementProps {
+  eventId: string | undefined
+}
+
 export interface RouteHandle {
   crumb?: CrumbResolver
+  /** Dynamic crumb rendered after the text crumbs, e.g. the event name. */
+  CrumbElement?: ComponentType<CrumbElementProps>
 }
 
 /**

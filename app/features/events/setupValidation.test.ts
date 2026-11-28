@@ -48,6 +48,7 @@ function makeEvent(overrides: Partial<HackathonEvent> = {}): HackathonEvent {
     visitedSteps: ["details"],
     lastStep: "details",
     publishedAt: null,
+    scoresReleasedAt: null,
     createdAt: "2025-01-01T00:00:00.000Z",
     updatedAt: "2025-01-01T00:00:00.000Z",
     ...overrides,

@@ -6,7 +6,7 @@ const STAT_ICON_SIZE = 20
 
 interface StatCardProps {
   label: string
-  value: number
+  value: number | string
   icon: LucideIcon
 }
 

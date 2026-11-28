@@ -1,7 +1,9 @@
+import type { Application } from "~/features/applications/types"
+import type { JudgeAssignment, Score } from "~/features/judging/types"
+import type { Submission } from "~/features/submissions/types"
+import type { Team } from "~/features/teams/types"
 import type { HackathonEvent } from "~/features/events/types"
 import type { Member } from "~/features/people/types"
-
-export type ApplicationStatus = "pending" | "approved" | "rejected"
 
 export interface Company {
   id: string
@@ -12,20 +14,15 @@ export interface Company {
   supportEmail: string
 }
 
-export interface ApplicationRecord {
-  id: string
-  eventId: string
-  name: string
-  email: string
-  appliedAt: string
-  status: ApplicationStatus
-}
-
 export interface StoreState {
   version: number
   company: Company
   members: Member[]
   events: HackathonEvent[]
-  applications: ApplicationRecord[]
+  applications: Application[]
+  teams: Team[]
+  submissions: Submission[]
+  assignments: JudgeAssignment[]
+  scores: Score[]
   currentUserId: string
 }

@@ -12,10 +12,20 @@ import AppLayout from "./layouts/AppLayout"
 import Assignments from "./routes/judge/Assignments"
 import CompanySettings from "./routes/organizer/CompanySettings"
 import Dashboard from "./routes/organizer/Dashboard"
+import EventCrumb from "./routes/organizer/EventWorkspace/components/EventCrumb"
+import EventWorkspace from "./routes/organizer/EventWorkspace"
 import EventPublished from "./routes/organizer/EventPublished"
 import Events from "./routes/organizer/Events"
 import EventSetup from "./routes/organizer/EventSetup"
 import OrganizerAccess from "./routes/organizer/OrganizerAccess"
+import Applicants from "./routes/organizer/EventWorkspace/Applicants"
+import Teams from "./routes/organizer/EventWorkspace/Teams"
+import Submissions from "./routes/organizer/EventWorkspace/Submissions"
+import Judging from "./routes/organizer/EventWorkspace/Judging"
+import Results from "./routes/organizer/EventWorkspace/Results"
+import EventSettings from "./routes/organizer/EventWorkspace/Settings"
+import SubmissionDetail from "./routes/organizer/EventWorkspace/SubmissionDetail"
+import WorkspaceOverview from "./routes/organizer/EventWorkspace/Overview"
 import NotFound from "./routes/shared/NotFound"
 import RequireRole from "./routes/shared/RequireRole"
 import RoleHome from "./routes/shared/RoleHome"
@@ -62,6 +72,21 @@ const router = createBrowserRouter([
                 path: "events/:eventId/published",
                 Component: EventPublished,
                 handle: { crumb: "Events / Create event" },
+              },
+              {
+                path: "events/:eventId",
+                Component: EventWorkspace,
+                handle: { crumb: "Events", CrumbElement: EventCrumb },
+                children: [
+                  { index: true, Component: WorkspaceOverview },
+                  { path: "applicants", Component: Applicants },
+                  { path: "teams", Component: Teams },
+                  { path: "submissions", Component: Submissions },
+                  { path: "submissions/:submissionId", Component: SubmissionDetail },
+                  { path: "judging", Component: Judging },
+                  { path: "results", Component: Results },
+                  { path: "settings", Component: EventSettings },
+                ],
               },
               {
                 path: "company-settings",

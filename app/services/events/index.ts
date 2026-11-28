@@ -3,6 +3,7 @@ import { slugify } from "~/features/events/slug"
 import { canPublish } from "~/features/events/setupValidation"
 import type { HackathonEvent } from "~/features/events/types"
 
+import { deleteEventCascade, removeAssignmentsWhere } from "../mockStore/cascade"
 import { readStore, simulateRequest, writeStore } from "../mockStore/store"
 
 export const EVENT_NOT_FOUND_MESSAGE = "Event not found"
@@ -137,5 +138,63 @@ export function publishEvent(id: string): Promise<HackathonEvent> {
     }))
 
     return published
+  })
+}
+
+export type PublishedEventPatch = Partial<
+  Pick<HackathonEvent, "name" | "description" | "startDate" | "endDate" | "deadlines" | "judgeIds">
+>
+
+/**
+ * Updates the fields that stay editable after publishing.
+ * Removing a judge also removes their assignments and scores.
+ * @param id - Event id.
+ * @param patch - Fields to change.
+ * @return Promise of the updated event.
+ */
+export function updatePublishedEvent(
+  id: string,
+  patch: PublishedEventPatch,
+): Promise<HackathonEvent> {
+  return simulateRequest(() => {
+    requireEvent(readStore().events, id)
+    const updatedAt = new Date().toISOString()
+    let updated: HackathonEvent | null = null
+
+    writeStore((current) => {
+      const events = current.events.map((event) => {
+        if (event.id !== id) {
+          return event
+        }
+
+        updated = { ...event, ...patch, updatedAt }
+        return updated
+      })
+      const next = { ...current, events }
+
+      if (!patch.judgeIds) {
+        return next
+      }
+
+      const keptJudges = patch.judgeIds
+      return removeAssignmentsWhere(
+        next,
+        (assignment) => assignment.eventId === id && !keptJudges.includes(assignment.judgeId),
+      )
+    })
+
+    return updated as unknown as HackathonEvent
+  })
+}
+
+/**
+ * Deletes an event with all its applications, teams, submissions and scores.
+ * @param id - Event id.
+ * @return Promise that resolves when deleted.
+ */
+export function deleteEvent(id: string): Promise<void> {
+  return simulateRequest(() => {
+    requireEvent(readStore().events, id)
+    writeStore((current) => deleteEventCascade(current, id))
   })
 }

@@ -1,0 +1,137 @@
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.table th {
+  height: 40px;
+  padding: 0 8px;
+  color: var(--text-muted);
+  font-size: 13px;
+  font-weight: 600;
+  text-align: left;
+}
+
+.table th:nth-child(1) {
+  width: 10%;
+}
+
+.table th:nth-child(2) {
+  width: 32%;
+}
+
+.table th:nth-child(3) {
+  width: 20%;
+}
+
+.table th:nth-child(4) {
+  width: 20%;
+}
+
+.table th:nth-child(5) {
+  width: 18%;
+}
+
+.table td {
+  height: 64px;
+  padding: 0 8px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.rank {
+  display: inline-flex;
+  width: 28px;
+  height: 28px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.gold {
+  background: var(--rank-gold);
+  color: var(--navy-900);
+}
+
+.silver {
+  background: var(--rank-silver);
+  color: var(--navy-900);
+}
+
+.bronze {
+  background: var(--rank-bronze);
+  color: var(--primary-foreground);
+}
+
+.plainRank {
+  color: var(--text-body);
+}
+
+.title,
+.cardBody {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.team {
+  overflow: hidden;
+  color: var(--text-heading);
+  font-size: 14px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.project {
+  overflow: hidden;
+  color: var(--text-muted);
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.plain {
+  color: var(--text-body);
+  font-size: 14px;
+}
+
+.average {
+  color: var(--text-heading);
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.cards {
+  display: none;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 0;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.cardBody {
+  flex: 1;
+}
+
+@media (width < 640px) {
+  .table {
+    display: none;
+  }
+
+  .cards {
+    display: flex;
+    flex-direction: column;
+  }
+}

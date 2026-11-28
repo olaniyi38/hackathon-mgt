@@ -133,6 +133,7 @@ export function createEmptyEvent(brandColor: string, now: Date): HackathonEvent 
     visitedSteps: ["details"],
     lastStep: "details",
     publishedAt: null,
+    scoresReleasedAt: null,
     createdAt: timestamp,
     updatedAt: timestamp,
   }
