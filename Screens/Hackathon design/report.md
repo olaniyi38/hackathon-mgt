@@ -1,6 +1,7 @@
 # Hackathon design (per-event workspace): analysis report
 
 > **Decisions from the product owner (applied to this report):**
+>
 > - Admin and Organizer are one role, called **Organizer**. There is no separate Administrator role. The roles are **Organizer** and **Judge** (plus participants).
 > - Placeholder values in the mockups (names, counts, dates, duplicate rows) are not issues. This report covers the logic and flow the screens represent.
 > - Loading, empty and error states, form validation and success toasts are assumed everywhere, so they aren't listed as gaps.
@@ -51,12 +52,12 @@ Folder: `Screens/Hackathon design` (11 PNGs).
   - "2 teams have missing members" → **View teams**
 - **"Key deadlines"** card ("The event is currently in submissions."), with a 4-point timeline. The current point is highlighted.
 
-  | Milestone | Date |
-  |---|---|
-  | Applications close | Sep 12 |
+  | Milestone                     | Date   |
+  | ----------------------------- | ------ |
+  | Applications close            | Sep 12 |
   | **Submissions due** (current) | Oct 12 |
-  | Judging ends | Oct 16 |
-  | Results announced | Oct 18 |
+  | Judging ends                  | Oct 16 |
+  | Results announced             | Oct 18 |
 
 - **"Event page"** card: a truncated URL (`hackathonhub.com/northst…`) and a **Copy link** button.
 - **"CURRENT STAGE"** card: "Submissions open", "Closes Oct 12 at 5:00 PM".
@@ -69,14 +70,14 @@ Folder: `Screens/Hackathon design` (11 PNGs).
   - A **"PREVIEW Live / Loading / Empty / Error"** switch. This is a prototype control: **do not implement it**. It does show that these four states are intended.
 - **Table columns:** checkbox | Applicant (name and email) | Applied | Eligibility | Status | Team | chevron.
 
-  | Applicant | Applied | Eligibility | Status | Team |
-  |---|---|---|---|---|
-  | Jamie Chen | Sep 4, 2025 | Meets | Pending | No team |
-  | Omar Williams | Sep 3, 2025 | Needs review | Pending | Signal Studio |
-  | Leila Haddad | Sep 2, 2025 | Meets | Approved | CareCraft |
-  | Noah Patel | Sep 1, 2025 | Meets | Approved | Signal Studio |
-  | Sofia Martins | Aug 31, 2025 | Needs review | Rejected | No team |
-  
+  | Applicant     | Applied      | Eligibility  | Status   | Team          |
+  | ------------- | ------------ | ------------ | -------- | ------------- |
+  | Jamie Chen    | Sep 4, 2025  | Meets        | Pending  | No team       |
+  | Omar Williams | Sep 3, 2025  | Needs review | Pending  | Signal Studio |
+  | Leila Haddad  | Sep 2, 2025  | Meets        | Approved | CareCraft     |
+  | Noah Patel    | Sep 1, 2025  | Meets        | Approved | Signal Studio |
+  | Sofia Martins | Aug 31, 2025 | Needs review | Rejected | No team       |
+
 - **Badge colours:**
   - Eligibility: Meets is green, Needs review is amber.
   - Status: Pending is amber, Approved is green, Rejected is grey.
@@ -111,12 +112,12 @@ The flow problem: it still offers **Reject** and **Approve** and the prompt "Cho
 - **Info banner:** "Minimum team size: 2 · Maximum team size: 4 · Participant invitations enabled".
 - **Table columns:** Team | Members | Team status | Submission | chevron.
 
-  | Team | Members | Team status | Submission |
-  |---|---|---|---|
-  | Signal Studio | 3 / 4 | Complete | Submitted |
-  | CareCraft | 2 / 4 | Complete | Draft |
-  | Support Sprint | 1 / 4 | Incomplete | Not started |
-  | Agent Ally | 4 / 4 | Needs attention | Missing requirements |
+  | Team           | Members | Team status     | Submission           |
+  | -------------- | ------- | --------------- | -------------------- |
+  | Signal Studio  | 3 / 4   | Complete        | Submitted            |
+  | CareCraft      | 2 / 4   | Complete        | Draft                |
+  | Support Sprint | 1 / 4   | Incomplete      | Not started          |
+  | Agent Ally     | 4 / 4   | Needs attention | Missing requirements |
 
 - **Missing:** search, filters, pagination, and loading, empty and error states.
 
@@ -144,12 +145,12 @@ The flow problem: it still offers **Reject** and **Approve** and the prompt "Cho
 - **Filters:** "All statuses" and "All tracks". There is no search.
 - **Table columns:** Team / project | Track | Submitted | Status | Requirements | chevron.
 
-  | Team / project | Track | Submitted | Status | Requirements |
-  |---|---|---|---|---|
-  | Signal Studio / Relay | Agent assistance | Oct 10, 3:42 PM | Submitted | 4 / 4 |
-  | CareCraft / Care Compass | Customer insights | Not submitted | Draft | 3 / 4 |
-  | Support Sprint / Untitled project | Agent assistance | Not submitted | Not started | 0 / 4 |
-  | Agent Ally / Answer Flow | Customer insights | Oct 12, 5:14 PM | Late | 3 / 4 |
+  | Team / project                    | Track             | Submitted       | Status      | Requirements |
+  | --------------------------------- | ----------------- | --------------- | ----------- | ------------ |
+  | Signal Studio / Relay             | Agent assistance  | Oct 10, 3:42 PM | Submitted   | 4 / 4        |
+  | CareCraft / Care Compass          | Customer insights | Not submitted   | Draft       | 3 / 4        |
+  | Support Sprint / Untitled project | Agent assistance  | Not submitted   | Not started | 0 / 4        |
+  | Agent Ally / Answer Flow          | Customer insights | Oct 12, 5:14 PM | Late        | 3 / 4        |
 
 ### `SUBMISSIONS-1.png` (submission detail, route [INFER] `/events/:id/submissions/:submissionId`)
 
@@ -238,31 +239,31 @@ The flow problem: it still offers **Reject** and **Approve** and the prompt "Cho
 
 Components already in `app/shadcn/ui/`:
 
-| UI element | Component |
-|---|---|
-| App shell and navigation | `sidebar` |
-| Tables (applicants, teams, submissions) | `table` |
-| Applicant and team detail panels (right side, sticky footer) | `sheet` |
-| Reject modal | `dialog` |
-| Status and track filters | `select` |
-| Search and copy-link fields | `input` |
-| Loading states | `skeleton` |
-| Explaining disabled buttons | `tooltip` |
+| UI element                                                   | Component  |
+| ------------------------------------------------------------ | ---------- |
+| App shell and navigation                                     | `sidebar`  |
+| Tables (applicants, teams, submissions)                      | `table`    |
+| Applicant and team detail panels (right side, sticky footer) | `sheet`    |
+| Reject modal                                                 | `dialog`   |
+| Status and track filters                                     | `select`   |
+| Search and copy-link fields                                  | `input`    |
+| Loading states                                               | `skeleton` |
+| Explaining disabled buttons                                  | `tooltip`  |
 
 Components that need adding:
 
-| UI element | Component |
-|---|---|
-| Event tabs (driven by the route) | `tabs` |
-| Status chips | `badge` |
-| Segmented status filter | `toggle-group` |
-| Row selection | `checkbox` |
-| Reject reason | `textarea` |
-| Info and warning banners | `alert` |
-| Cards | `card` |
-| Avatars | `avatar` |
-| Breadcrumb | `breadcrumb` |
-| Pagination | `pagination` |
+| UI element                       | Component      |
+| -------------------------------- | -------------- |
+| Event tabs (driven by the route) | `tabs`         |
+| Status chips                     | `badge`        |
+| Segmented status filter          | `toggle-group` |
+| Row selection                    | `checkbox`     |
+| Reject reason                    | `textarea`     |
+| Info and warning banners         | `alert`        |
+| Cards                            | `card`         |
+| Avatars                          | `avatar`       |
+| Breadcrumb                       | `breadcrumb`   |
+| Pagination                       | `pagination`   |
 
 Custom pieces to build:
 
@@ -282,9 +283,9 @@ Custom pieces to build:
 These are about the logic and flow the screens represent:
 
 1. **Decided applicants.** An approved applicant is still offered Approve and Reject, and the history doesn't record the decision. Decide whether a decision can be changed. If it can, the footer should offer only the opposite action (for example "Change to rejected"); if not, show the decision read-only. Every decision should add a history entry with who made it, when, and the reason.
-2. **Teams before approval.** A *Pending* applicant is a *Team owner*, and of two teams. Decide whether applicants can create or join teams before approval, and whether one person can be on more than one team per event.
+2. **Teams before approval.** A _Pending_ applicant is a _Team owner_, and of two teams. Decide whether applicants can create or join teams before approval, and whether one person can be on more than one team per event.
 3. **Team size with pending invites.** "3 / 4 members" counts a pending invitation. Decide whether pending invites count towards the size and the minimum.
-4. **"Needs attention" has no rule.** Agent Ally is 4 / 4 but needs attention, presumably because its submission is missing requirements. Define the team status as derived from size *and* submission state.
+4. **"Needs attention" has no rule.** Agent Ally is 4 / 4 but needs attention, presumably because its submission is missing requirements. Define the team status as derived from size _and_ submission state.
 5. **Two vocabularies for one submission.** The Teams tab says "Missing requirements" where the Submissions tab says "Late". Use one submission status (Not started, Draft, Submitted, Late) and show requirement completeness (3 / 4) separately.
 6. **Event status vs phase.** The badge ("Applications open") and the Overview's "Current stage" ("Submissions open") should be the same derived phase, worked out from the deadlines. The events list shows the lifecycle status instead (Draft, Published, Ongoing, Completed).
 7. **Attention items are derived.** Each "Needs your attention" row comes from data: pending applications, the next deadline, and teams below the minimum. Each one links to its tab, pre-filtered.

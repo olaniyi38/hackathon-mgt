@@ -1,0 +1,173 @@
+.editor {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.head,
+.row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.head {
+  color: var(--text-muted);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.nameCell {
+  width: 128px;
+  flex-shrink: 0;
+}
+
+.descriptionCell {
+  width: 192px;
+  flex-shrink: 0;
+}
+
+.numberCell {
+  width: 80px;
+  flex-shrink: 0;
+}
+
+.head .numberCell:last-child {
+  margin-right: 28px;
+}
+
+.cell {
+  display: flex;
+  flex-direction: column;
+}
+
+.mobileLabel {
+  display: none;
+}
+
+.input {
+  height: 40px;
+  border-color: var(--border-input);
+  border-radius: var(--radius-control);
+  padding: 0 12px;
+  background: var(--surface);
+  font-size: 15px;
+}
+
+.input[aria-invalid="true"] {
+  border-color: var(--danger-600);
+}
+
+.weightWrap {
+  position: relative;
+}
+
+.weightInput {
+  width: 100%;
+  padding-right: 24px;
+}
+
+.suffix {
+  position: absolute;
+  top: 50%;
+  right: 10px;
+  transform: translateY(-50%);
+  color: var(--text-muted);
+  font-size: 15px;
+}
+
+.remove {
+  display: flex;
+  border: 0;
+  background: none;
+  padding: 0;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.remove:hover:not(:disabled) {
+  color: var(--danger-600);
+}
+
+.remove:disabled {
+  color: var(--text-disabled);
+  cursor: not-allowed;
+}
+
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.add {
+  height: 40px;
+  gap: 8px;
+  border-color: var(--blue-200);
+  border-radius: var(--radius-control);
+  color: var(--blue-600);
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.total {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.totalOk {
+  color: var(--success-dot);
+}
+
+.totalBad {
+  color: var(--danger-600);
+}
+
+.error {
+  color: var(--danger-600);
+  font-size: 13px;
+}
+
+@media (max-width: 639px) {
+  .head {
+    display: none;
+  }
+
+  .row {
+    flex-wrap: wrap;
+    padding: 12px;
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-control);
+    background: var(--page-bg);
+  }
+
+  .nameCell,
+  .descriptionCell {
+    width: 100%;
+  }
+
+  .numberCell {
+    width: calc(50% - 20px);
+  }
+
+  .cell {
+    gap: 4px;
+  }
+
+  .mobileLabel {
+    display: block;
+    color: var(--text-muted);
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  .remove {
+    margin-left: auto;
+  }
+
+  .footer {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

@@ -1,0 +1,36 @@
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 48px 16px;
+  text-align: center;
+}
+
+.iconTile {
+  display: inline-flex;
+  width: 48px;
+  height: 48px;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-card);
+  background: var(--blue-50);
+  color: var(--blue-600);
+}
+
+.title {
+  margin-top: 16px;
+  color: var(--text-heading);
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.description {
+  max-width: 360px;
+  margin-top: 4px;
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+.action {
+  margin-top: 20px;
+}

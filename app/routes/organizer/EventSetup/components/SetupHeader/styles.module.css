@@ -1,0 +1,150 @@
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding-right: 24px;
+}
+
+.titles {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.eyebrow {
+  color: var(--blue-600);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.title {
+  color: var(--navy-900);
+  font-size: 26px;
+  font-weight: 600;
+  line-height: 32px;
+}
+
+.progress {
+  display: none;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+  color: var(--text-muted);
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--success-dot);
+}
+
+.dotError {
+  background: var(--danger-600);
+}
+
+.exit {
+  height: 40px;
+  padding: 0 16px;
+  border-color: var(--border-input);
+  border-radius: var(--radius-control);
+  color: var(--text-heading);
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.exitShort {
+  display: none;
+}
+
+@media (max-width: 1023px) {
+  .header {
+    padding-right: 0;
+  }
+}
+
+@media (max-width: 639px) {
+  .header {
+    flex-wrap: wrap;
+  }
+
+  .titles {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .eyebrow {
+    text-transform: none;
+  }
+
+  .title {
+    font-size: 22px;
+    line-height: 28px;
+  }
+
+  .progress {
+    display: flex;
+    gap: 4px;
+    margin-top: 8px;
+  }
+
+  .segment {
+    width: 100%;
+    height: 4px;
+    flex: 1;
+    min-width: 32px;
+    border-radius: 2px;
+    background: var(--border-subtle);
+  }
+
+  .segmentFilled {
+    background: var(--blue-600);
+  }
+
+  .titles {
+    min-width: 0;
+    flex: 1;
+    order: 1;
+  }
+
+  .actions {
+    display: contents;
+  }
+
+  .status {
+    flex-basis: 100%;
+    margin: 0;
+    order: 3;
+  }
+
+  .exit {
+    height: 32px;
+    border-color: transparent;
+    background: transparent;
+    padding: 0 8px;
+    order: 2;
+  }
+
+  .exitFull {
+    display: none;
+  }
+
+  .exitShort {
+    display: inline;
+  }
+}

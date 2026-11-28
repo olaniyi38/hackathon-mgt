@@ -24,15 +24,6 @@ body {
   }
 }
 
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
-  font-family: "Geist", sans-serif;
-}
-
 @theme inline {
   --font-heading: var(--font-sans);
   --font-sans: "Inter Variable", sans-serif;
@@ -78,8 +69,8 @@ h6 {
 
 :root {
   /* Brand navy used for primary interactive elements and the sidebar */
-  --identiko-primary: #142d63;
-  --identiko-sidebar-background: #142d63;
+  --identiko-primary: #0f2557;
+  --identiko-sidebar-background: #0f2557;
   /* Light grey background used on auth / registration pages */
   --register-page-bg: #f0f2f5;
   --background: oklch(1 0 0);
@@ -106,9 +97,9 @@ h6 {
   --chart-4: oklch(0.371 0 0);
   --chart-5: oklch(0.269 0 0);
   --radius: 0.625rem;
-  --sidebar: #142d63;
+  --sidebar: #0f2557;
   --sidebar-foreground: #f7f9ff;
-  --sidebar-primary: #142d63;
+  --sidebar-primary: #0f2557;
   --sidebar-primary-foreground: #ffffff;
   --sidebar-accent: #29447f;
   --sidebar-accent-foreground: #ffffff;
@@ -146,6 +137,39 @@ h6 {
 
   --warning: #f59e0b;
   --stroke: #e2e8f0;
+
+  /* Identiko design tokens */
+  --navy-900: #0f2557;
+  --blue-600: #1a4cdb;
+  --blue-50: #eaf0ff;
+  --blue-200: #c9d6fb;
+  --page-bg: #f5f7fa;
+  --surface: #ffffff;
+  --border-subtle: #e6e8ec;
+  --border-input: #d9dde3;
+  --table-head-bg: #f9fafb;
+  --text-heading: #0f2557;
+  --text-body: #1f2937;
+  --text-muted: #6b7280;
+  --text-disabled: #9ca3af;
+  --pill-neutral-bg: #f3f4f6;
+  --pill-neutral-text: #4b5563;
+  --pill-success-bg: #eaf8f0;
+  --pill-success-text: #15803d;
+  --pill-info-bg: #eaf0ff;
+  --pill-info-text: #1a4cdb;
+  --pill-warning-bg: #fff7e6;
+  --pill-warning-text: #b45309;
+  --pill-warning-border: #fde2a8;
+  --danger-600: #b42318;
+  --danger-50: #fee4e2;
+  --success-dot: #16a34a;
+  --warning-bg: #fff8eb;
+  --warning-border: #fde2a8;
+  --sidebar-width: 240px;
+  --header-height: 72px;
+  --radius-card: 12px;
+  --radius-control: 8px;
 }
 
 .dark {

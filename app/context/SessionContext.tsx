@@ -1,0 +1,90 @@
+import { createContext, useCallback, useContext, useMemo, useState, type ReactNode } from "react"
+import { useNavigate } from "react-router"
+
+import type { Member, MemberRole } from "~/features/people/types"
+import { useMembersQuery } from "~/hooks/usePeople"
+import { readStore } from "~/services/mockStore/store"
+
+export const ROLE_STORAGE_KEY = "hackathon-mgt.role"
+export const DEFAULT_ROLE: MemberRole = "organizer"
+const HOME_PATH = "/"
+
+interface SessionValue {
+  role: MemberRole
+  currentUser: Member | null
+  setRole: (role: MemberRole) => void
+}
+
+const SessionContext = createContext<SessionValue | null>(null)
+
+/**
+ * Narrows a stored string to a member role.
+ * @param value - Raw stored value.
+ * @return True when the value is a known role.
+ */
+function isMemberRole(value: string | null): value is MemberRole {
+  return value === "organizer" || value === "judge"
+}
+
+/**
+ * Reads the persisted role, falling back to the default.
+ * @return The saved role.
+ */
+function loadStoredRole(): MemberRole {
+  try {
+    const stored = localStorage.getItem(ROLE_STORAGE_KEY)
+    return isMemberRole(stored) ? stored : DEFAULT_ROLE
+  } catch {
+    return DEFAULT_ROLE
+  }
+}
+
+/**
+ * Persists the role, ignoring storage failures.
+ * @param role - Role to save.
+ */
+function saveRole(role: MemberRole): void {
+  try {
+    localStorage.setItem(ROLE_STORAGE_KEY, role)
+  } catch {
+    // The in-memory role still applies for this session.
+  }
+}
+
+interface SessionProviderProps {
+  children: ReactNode
+}
+
+export function SessionProvider({ children }: SessionProviderProps) {
+  const navigate = useNavigate()
+  const [role, setRoleState] = useState<MemberRole>(loadStoredRole)
+  const membersQuery = useMembersQuery()
+
+  const currentUser = useMemo(() => {
+    const currentUserId = readStore().currentUserId
+    return membersQuery.data?.find((member) => member.id === currentUserId) ?? null
+  }, [membersQuery.data])
+
+  const setRole = useCallback(
+    (nextRole: MemberRole) => {
+      setRoleState(nextRole)
+      saveRole(nextRole)
+      navigate(HOME_PATH)
+    },
+    [navigate],
+  )
+
+  const value = useMemo(() => ({ role, currentUser, setRole }), [role, currentUser, setRole])
+
+  return <SessionContext.Provider value={value}>{children}</SessionContext.Provider>
+}
+
+export function useSession(): SessionValue {
+  const session = useContext(SessionContext)
+
+  if (!session) {
+    throw new Error("useSession must be used inside SessionProvider")
+  }
+
+  return session
+}

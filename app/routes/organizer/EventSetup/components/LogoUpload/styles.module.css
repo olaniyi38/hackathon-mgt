@@ -1,0 +1,69 @@
+.root {
+  display: inline-flex;
+}
+
+.fileInput {
+  display: none;
+}
+
+.tile {
+  display: flex;
+  width: 112px;
+  height: 60px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  border: 1px solid var(--border-input);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+  color: var(--blue-600);
+  cursor: pointer;
+}
+
+.tile:focus-visible {
+  outline: 2px solid var(--blue-600);
+  outline-offset: 2px;
+}
+
+.tileText {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.filled {
+  display: flex;
+  height: 60px;
+  align-items: center;
+  gap: 12px;
+}
+
+.thumbnail {
+  width: 60px;
+  height: 60px;
+  border: 1px solid var(--border-input);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+  object-fit: contain;
+}
+
+.links {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+
+.link {
+  border: 0;
+  background: none;
+  padding: 0;
+  color: var(--blue-600);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.link:hover {
+  text-decoration: underline;
+}

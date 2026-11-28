@@ -1,0 +1,45 @@
+.shell {
+  min-height: 100vh;
+  background: var(--page-bg);
+}
+
+.sidebar {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 20;
+  width: var(--sidebar-width);
+}
+
+.main {
+  display: flex;
+  min-height: 100vh;
+  flex-direction: column;
+  margin-left: var(--sidebar-width);
+}
+
+.content {
+  flex: 1;
+  padding: 32px;
+}
+
+@media (width < 1024px) {
+  .sidebar {
+    display: none;
+  }
+
+  .main {
+    margin-left: 0;
+  }
+
+  .content {
+    padding: 24px;
+  }
+}
+
+@media (width < 640px) {
+  .content {
+    padding: 16px;
+  }
+}

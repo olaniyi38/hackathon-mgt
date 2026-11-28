@@ -1,0 +1,22 @@
+.content {
+  min-width: 220px;
+}
+
+.identity {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px;
+}
+
+.name {
+  color: var(--text-heading);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.email {
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 400;
+}

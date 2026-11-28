@@ -1,6 +1,7 @@
 # Judge screens: analysis report
 
 > **Decisions from the product owner (applied to this report):**
+>
 > - Admin and Organizer are one role, called **Organizer**. There is no separate Administrator role. The roles are **Organizer** and **Judge** (plus participants).
 > - Placeholder values in the mockups (names, counts, dates, duplicate rows) are not issues. This report covers the logic and flow the screens represent.
 > - Loading, empty and error states, form validation and success toasts are assumed everywhere, so they aren't listed as gaps.
@@ -99,18 +100,18 @@ The two files are not what their names suggest:
 
 ## 5. Reusable components and shadcn equivalents
 
-| UI element | shadcn equivalent |
-|---|---|
-| Sidebar shell with brand, nav and user footer | Sidebar |
-| Breadcrumb header | Breadcrumb |
-| Role pill and account menu | Select or DropdownMenu, with Avatar |
-| Status badges | Badge variants |
-| Progress card | Card, optionally with Progress |
-| Assignment row with a button | Card with an outline Button |
-| Events table | Table |
-| Search and status filter | Input and Select |
-| Prototype strip (development only) | Select and Checkbox |
-| Help icon | Ghost icon Button |
+| UI element                                    | shadcn equivalent                   |
+| --------------------------------------------- | ----------------------------------- |
+| Sidebar shell with brand, nav and user footer | Sidebar                             |
+| Breadcrumb header                             | Breadcrumb                          |
+| Role pill and account menu                    | Select or DropdownMenu, with Avatar |
+| Status badges                                 | Badge variants                      |
+| Progress card                                 | Card, optionally with Progress      |
+| Assignment row with a button                  | Card with an outline Button         |
+| Events table                                  | Table                               |
+| Search and status filter                      | Input and Select                    |
+| Prototype strip (development only)            | Select and Checkbox                 |
+| Help icon                                     | Ghost icon Button                   |
 
 ## 6. How this fits with the other folders
 

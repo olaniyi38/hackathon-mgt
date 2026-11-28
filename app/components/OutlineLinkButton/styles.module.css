@@ -1,0 +1,21 @@
+.button {
+  display: inline-flex;
+  height: 40px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 16px;
+  border: 1px solid var(--blue-200);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+  color: var(--blue-600);
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 120ms ease;
+}
+
+.button:hover {
+  background: var(--blue-50);
+}

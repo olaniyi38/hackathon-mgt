@@ -1,0 +1,136 @@
+.header {
+  display: flex;
+  height: var(--header-height);
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 32px;
+  border-bottom: 1px solid var(--border-subtle);
+  background: var(--surface);
+}
+
+.left {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 12px;
+}
+
+.menuButton {
+  display: none;
+  width: 40px;
+  height: 40px;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-control);
+  color: var(--text-heading);
+}
+
+.breadcrumb {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+}
+
+.brand {
+  color: var(--text-muted);
+}
+
+.chevron {
+  color: var(--text-muted);
+}
+
+.crumbs {
+  overflow: hidden;
+  color: var(--text-body);
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.roleSelect {
+  height: 36px;
+  min-width: 129px;
+  border-color: var(--border-subtle);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+  color: var(--text-heading);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.helpButton {
+  display: inline-flex;
+  width: 32px;
+  height: 32px;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+}
+
+.divider {
+  width: 1px;
+  height: 24px;
+  background: var(--border-subtle);
+}
+
+.accountButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-muted);
+}
+
+.sheet {
+  width: var(--sidebar-width);
+  max-width: var(--sidebar-width);
+  gap: 0;
+  padding: 0;
+  border: 0;
+  background: var(--navy-900);
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (width < 1024px) {
+  .header {
+    padding: 0 24px;
+  }
+
+  .menuButton {
+    display: inline-flex;
+  }
+}
+
+@media (width < 640px) {
+  .header {
+    padding: 0 16px;
+  }
+
+  .helpButton,
+  .divider {
+    display: none;
+  }
+
+  .right {
+    gap: 12px;
+  }
+
+  .roleSelect {
+    min-width: 0;
+  }
+}

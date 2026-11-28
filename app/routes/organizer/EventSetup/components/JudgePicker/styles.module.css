@@ -1,0 +1,60 @@
+.picker {
+  display: flex;
+  max-width: 566px;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.row {
+  display: flex;
+  height: 58px;
+  align-items: center;
+  gap: 12px;
+  padding: 0 16px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+}
+
+.row > :last-child {
+  margin-right: auto;
+}
+
+.checkbox {
+  border-color: var(--border-input);
+}
+
+.checkbox[data-checked] {
+  border-color: var(--blue-600);
+  background: var(--blue-600);
+  color: var(--primary-foreground);
+}
+
+.name {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--text-body);
+  font-size: 15px;
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.empty {
+  padding: 16px 0;
+  color: var(--text-muted);
+  font-size: 15px;
+}
+
+.invite {
+  height: 40px;
+  align-self: flex-start;
+  gap: 8px;
+  margin-top: 4px;
+  border-color: var(--blue-200);
+  border-radius: var(--radius-control);
+  color: var(--blue-600);
+  font-size: 15px;
+  font-weight: 500;
+}

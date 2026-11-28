@@ -1,0 +1,72 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.page > :first-child {
+  margin-bottom: 6px;
+}
+
+.page > :first-child h1 {
+  font-size: 26px;
+}
+
+/* The dashboard design leaves more air between the title and its subtitle. */
+.page > :first-child p {
+  margin-top: 10px;
+}
+
+.create {
+  height: 40px;
+  gap: 8px;
+  padding: 0 16px;
+  border-radius: var(--radius-control);
+  background: var(--navy-900);
+  color: var(--primary-foreground);
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 24px;
+}
+
+.statSkeleton {
+  height: 128px;
+  border-radius: var(--radius-card);
+}
+
+.cardSkeleton {
+  height: 384px;
+  border-radius: var(--radius-card);
+}
+
+.wideSkeleton {
+  height: 320px;
+  border-radius: var(--radius-card);
+}
+
+@media (width < 1024px) {
+  .stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .row {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (width < 640px) {
+  .stats {
+    gap: 12px;
+  }
+}

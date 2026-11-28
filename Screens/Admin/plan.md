@@ -3,6 +3,7 @@
 Source designs: `Screens/Admin/*.png` (1440px wide). Analysis: `Screens/Admin/report.md`. Tracker: `Screens/implementation-plan.md`.
 
 Read `AGENTS.md` before starting and follow it throughout:
+
 - CSS modules for styling, with colours only through `var(--…)`.
 - JSDoc on non-component functions.
 - Promise chains, not async/await.
@@ -69,39 +70,39 @@ Read `AGENTS.md` before starting and follow it throughout:
        - set `--identiko-primary` to `#0f2557` and `--identiko-sidebar-background` to `#0f2557`;
        - add the tokens below to `:root`.
 
-     | Token | Value | Purpose |
-     |---|---|---|
-     | `--navy-900` | `#0f2557` | sidebar background, primary buttons, headings |
-     | `--blue-600` | `#1a4cdb` | active nav pill, links, switches, checkboxes |
-     | `--blue-50` | `#eaf0ff` | active step background, avatar background, blue pill background |
-     | `--blue-200` | `#c9d6fb` | outline-button border, preview card border |
-     | `--page-bg` | `#f5f7fa` | page background |
-     | `--surface` | `#ffffff` | cards and header |
-     | `--border-subtle` | `#e6e8ec` | card and header borders |
-     | `--border-input` | `#d9dde3` | input borders |
-     | `--table-head-bg` | `#f9fafb` | table header row |
-     | `--text-heading` | `#0f2557` | headings |
-     | `--text-body` | `#1f2937` | body text |
-     | `--text-muted` | `#6b7280` | subtitles, helper text, table headers |
-     | `--text-disabled` | `#9ca3af` | disabled text |
-     | `--pill-neutral-bg` | `#f3f4f6` | Draft and Completed pill background |
-     | `--pill-neutral-text` | `#4b5563` | Draft and Completed pill text |
-     | `--pill-success-bg` | `#eaf8f0` | Published and Active pill background |
-     | `--pill-success-text` | `#15803d` | Published and Active pill text |
-     | `--pill-info-bg` | `#eaf0ff` | Ongoing pill background |
-     | `--pill-info-text` | `#1a4cdb` | Ongoing pill text |
-     | `--pill-warning-bg` | `#fff7e6` | Invited pill background |
-     | `--pill-warning-text` | `#b45309` | Invited pill text |
-     | `--pill-warning-border` | `#fde2a8` | Invited pill border |
-     | `--danger-600` | `#b42318` | destructive button |
-     | `--danger-50` | `#fee4e2` | destructive icon circle |
-     | `--success-dot` | `#16a34a` | autosave dot, success check |
-     | `--warning-bg` | `#fff8eb` | publish checklist warning row |
-     | `--warning-border` | `#fde2a8` | publish checklist warning row |
-     | `--sidebar-width` | `240px` | sidebar |
-     | `--header-height` | `72px` | header |
-     | `--radius-card` | `12px` | cards |
-     | `--radius-control` | `8px` | buttons and inputs |
+     | Token                   | Value     | Purpose                                                         |
+     | ----------------------- | --------- | --------------------------------------------------------------- |
+     | `--navy-900`            | `#0f2557` | sidebar background, primary buttons, headings                   |
+     | `--blue-600`            | `#1a4cdb` | active nav pill, links, switches, checkboxes                    |
+     | `--blue-50`             | `#eaf0ff` | active step background, avatar background, blue pill background |
+     | `--blue-200`            | `#c9d6fb` | outline-button border, preview card border                      |
+     | `--page-bg`             | `#f5f7fa` | page background                                                 |
+     | `--surface`             | `#ffffff` | cards and header                                                |
+     | `--border-subtle`       | `#e6e8ec` | card and header borders                                         |
+     | `--border-input`        | `#d9dde3` | input borders                                                   |
+     | `--table-head-bg`       | `#f9fafb` | table header row                                                |
+     | `--text-heading`        | `#0f2557` | headings                                                        |
+     | `--text-body`           | `#1f2937` | body text                                                       |
+     | `--text-muted`          | `#6b7280` | subtitles, helper text, table headers                           |
+     | `--text-disabled`       | `#9ca3af` | disabled text                                                   |
+     | `--pill-neutral-bg`     | `#f3f4f6` | Draft and Completed pill background                             |
+     | `--pill-neutral-text`   | `#4b5563` | Draft and Completed pill text                                   |
+     | `--pill-success-bg`     | `#eaf8f0` | Published and Active pill background                            |
+     | `--pill-success-text`   | `#15803d` | Published and Active pill text                                  |
+     | `--pill-info-bg`        | `#eaf0ff` | Ongoing pill background                                         |
+     | `--pill-info-text`      | `#1a4cdb` | Ongoing pill text                                               |
+     | `--pill-warning-bg`     | `#fff7e6` | Invited pill background                                         |
+     | `--pill-warning-text`   | `#b45309` | Invited pill text                                               |
+     | `--pill-warning-border` | `#fde2a8` | Invited pill border                                             |
+     | `--danger-600`          | `#b42318` | destructive button                                              |
+     | `--danger-50`           | `#fee4e2` | destructive icon circle                                         |
+     | `--success-dot`         | `#16a34a` | autosave dot, success check                                     |
+     | `--warning-bg`          | `#fff8eb` | publish checklist warning row                                   |
+     | `--warning-border`      | `#fde2a8` | publish checklist warning row                                   |
+     | `--sidebar-width`       | `240px`   | sidebar                                                         |
+     | `--header-height`       | `72px`    | header                                                          |
+     | `--radius-card`         | `12px`    | cards                                                           |
+     | `--radius-control`      | `8px`     | buttons and inputs                                              |
 
    - **Expected outcome:** all text renders in Inter, and the tokens are available everywhere.
    - **Validation:** `npm run build` passes, and DevTools shows Inter as the computed font on `h1` and `body`.
@@ -161,13 +162,13 @@ Read `AGENTS.md` before starting and follow it throughout:
          - createdAt, updatedAt (ISO).
        - `SETUP_STEPS`: an ordered constant array of {id, label, title, path}. The rows are:
 
-         | id | label | title | path |
-         |---|---|---|---|
-         | details | Event details | Event details | `details` |
-         | participation | Participation | Participation | `participation` |
-         | modules | Optional modules | Optional modules | `modules` |
-         | submissions | Submissions & judging | Submissions & judging | `submissions` |
-         | review | Review & publish | Review & publish | `review` |
+         | id            | label                 | title                 | path            |
+         | ------------- | --------------------- | --------------------- | --------------- |
+         | details       | Event details         | Event details         | `details`       |
+         | participation | Participation         | Participation         | `participation` |
+         | modules       | Optional modules      | Optional modules      | `modules`       |
+         | submissions   | Submissions & judging | Submissions & judging | `submissions`   |
+         | review        | Review & publish      | Review & publish      | `review`        |
 
          The step 4 page title uses "Submissions & judging", matching the stepper.
      - **`status.ts`** exports `getEventStatus(event, now)`:
@@ -177,6 +178,7 @@ Read `AGENTS.md` before starting and follow it throughout:
        - after `endDate` → `completed`.
 
        It also exports `EVENT_STATUS_LABELS` (Draft / Published / Ongoing / Completed).
+
      - **`setupValidation.ts`** exports:
        - `validateDetails(event)`, `validateParticipation(event)`, `validateModules(event)` and `validateSubmissions(event)`. Each returns `Record<string, string>` of field key → error message, empty when valid.
        - `getSetupStepStates(event, currentStep)` returns `Record<SetupStepId, SetupStepState>`. The rules:
@@ -195,21 +197,21 @@ Read `AGENTS.md` before starting and follow it throughout:
 
        The rules:
 
-       | Area | Rule |
-       |---|---|
-       | Details | name required, max 80 characters |
-       | Details | description required, max 280 characters |
-       | Details | start and end dates required; end on or after start |
-       | Details | all four deadlines required, ordered applications ≤ submissions ≤ judging ≤ results |
-       | Details | applications deadline on or before the end date |
-       | Details | at least one track with a name |
-       | Participation | at least one question with text |
-       | Participation | when `allowTeams`: 1 ≤ min ≤ max ≤ 10 |
-       | Modules | when `developerDocs.enabled`: `docUrl` is a valid `https://` URL |
-       | Submissions | at least one enabled requirement; every custom requirement has a label |
-       | Submissions | at least one criterion; every criterion has a name |
-       | Submissions | each `maxScore` is between 1 and 100 |
-       | Submissions | weights total exactly 100 |
+       | Area          | Rule                                                                                |
+       | ------------- | ----------------------------------------------------------------------------------- |
+       | Details       | name required, max 80 characters                                                    |
+       | Details       | description required, max 280 characters                                            |
+       | Details       | start and end dates required; end on or after start                                 |
+       | Details       | all four deadlines required, ordered applications ≤ submissions ≤ judging ≤ results |
+       | Details       | applications deadline on or before the end date                                     |
+       | Details       | at least one track with a name                                                      |
+       | Participation | at least one question with text                                                     |
+       | Participation | when `allowTeams`: 1 ≤ min ≤ max ≤ 10                                               |
+       | Modules       | when `developerDocs.enabled`: `docUrl` is a valid `https://` URL                    |
+       | Submissions   | at least one enabled requirement; every custom requirement has a label              |
+       | Submissions   | at least one criterion; every criterion has a name                                  |
+       | Submissions   | each `maxScore` is between 1 and 100                                                |
+       | Submissions   | weights total exactly 100                                                           |
 
      - **`slug.ts`** exports `slugify(text)`:
        - lowercases;
@@ -264,24 +266,25 @@ Read `AGENTS.md` before starting and follow it throughout:
        - **Company:** "Northstar Labs", slug `northstar`, brandColor `#1A4CDB`, supportEmail `hackathons@northstarlabs.com`.
        - **Members:**
 
-         | Name | Role | Status | Notes |
-         |---|---|---|---|
-         | Alex Morgan | organizer | active | `currentUserId` |
-         | Priya Shah | organizer | active | joined 3 days ago |
-         | Jordan Lee | organizer | invited | |
-         | Maya Thompson | judge | active | |
-         | Daniel Kim | judge | invited | |
-         | Sam Okafor | judge | active | |
+         | Name          | Role      | Status  | Notes             |
+         | ------------- | --------- | ------- | ----------------- |
+         | Alex Morgan   | organizer | active  | `currentUserId`   |
+         | Priya Shah    | organizer | active  | joined 3 days ago |
+         | Jordan Lee    | organizer | invited |                   |
+         | Maya Thompson | judge     | active  |                   |
+         | Daniel Kim    | judge     | invited |                   |
+         | Sam Okafor    | judge     | active  |                   |
 
          Emails are `firstname@northstarlabs.com`.
+
        - **Events:** dates are relative to `now`, so each status appears. All published events are fully valid, with 3 criteria (Impact 40, Execution 35, Originality 25), Maya as a judge, and 2 tracks ("Agent assistance", "Customer insights").
 
-         | Event | State | Dates |
-         |---|---|---|
-         | "AI for Customer Care" | draft, details complete, `lastStep = participation` | starts now+20d, ends now+52d |
-         | "Climate Data Challenge" | published | starts now+10d |
-         | "Future of Finance Sprint" | ongoing | started now−5d, ends now+25d |
-         | "Internal Automation Jam" | completed | ended now−30d |
+         | Event                      | State                                               | Dates                        |
+         | -------------------------- | --------------------------------------------------- | ---------------------------- |
+         | "AI for Customer Care"     | draft, details complete, `lastStep = participation` | starts now+20d, ends now+52d |
+         | "Climate Data Challenge"   | published                                           | starts now+10d               |
+         | "Future of Finance Sprint" | ongoing                                             | started now−5d, ends now+25d |
+         | "Internal Automation Jam"  | completed                                           | ended now−30d                |
 
        - **Applications:**
          - 12 pending for Climate Data Challenge;
@@ -390,12 +393,13 @@ Read `AGENTS.md` before starting and follow it throughout:
    - **Changes:**
      - **`NAVIGATION_BY_ROLE`:**
 
-       | Role | Items (label, path, lucide icon) |
-       |---|---|
+       | Role      | Items (label, path, lucide icon)                                                                                                                                       |
+       | --------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
        | organizer | Dashboard `/dashboard` `LayoutGrid` · Events `/events` `CalendarDays` · Company settings `/company-settings` `Building` · Organizer access `/organizer-access` `Users` |
-       | judge | My assignments `/assignments` `ClipboardList` |
+       | judge     | My assignments `/assignments` `ClipboardList`                                                                                                                          |
 
        Use the `Users` icon for Organizer access in every state.
+
      - **Sidebar:**
        - fixed, `var(--sidebar-width)` wide, `var(--navy-900)` background, full height;
        - the wordmark "Identiko": 30px bold white, centred in a 92px-tall top area;
@@ -435,14 +439,14 @@ Read `AGENTS.md` before starting and follow it throughout:
          - a layout route renders `AppLayout` with `ErrorBoundary: RouteErrorBoundary`. Its children are:
            - a `RequireRole role="organizer"` group:
 
-             | Path | Crumb | Page |
-             |---|---|---|
-             | `dashboard` | "Dashboard" | step 11 |
-             | `events` | "Events" | step 10 |
+             | Path                            | Crumb                   | Page    |
+             | ------------------------------- | ----------------------- | ------- |
+             | `dashboard`                     | "Dashboard"             | step 11 |
+             | `events`                        | "Events"                | step 10 |
              | `events/:eventId/setup/:stepId` | "Events / Create event" | step 14 |
-             | `events/:eventId/published` | "Events / Create event" | step 20 |
-             | `company-settings` | "Company settings" | step 13 |
-             | `organizer-access` | "Organizer access" | step 12 |
+             | `events/:eventId/published`     | "Events / Create event" | step 20 |
+             | `company-settings`              | "Company settings"      | step 13 |
+             | `organizer-access`              | "Organizer access"      | step 12 |
 
            - a `RequireRole role="judge"` group: `assignments`, crumb "My assignments";
          - `*` renders `NotFound`.
@@ -533,6 +537,7 @@ Read `AGENTS.md` before starting and follow it throughout:
         - completed → "View event" to `/events/:id`.
 
         Actions are blue text links with `ArrowRight`.
+
       - **Filtering:** the search matches the name case-insensitively, combined with the status filter. Both are kept in the URL (`?q=&status=`).
       - **States:**
         - no events at all → `EmptyState` "No events yet" with a Create event button;
@@ -558,14 +563,15 @@ Read `AGENTS.md` before starting and follow it throughout:
       - **Header:** "Welcome back, {first name}" with the subtitle "Here's what's happening across your company." and "+ Create event".
       - **Stat cards:** 4 equal columns with a 16px gap; 2 columns below 1024px; 2 columns with 12px gaps below 640px.
 
-        | Card | Icon |
-        |---|---|
-        | Total events | `Calendar` |
-        | Active organizers | `Users` |
-        | Judges | `ClipboardList` |
-        | Pending invitations | `Clock` |
+        | Card                | Icon            |
+        | ------------------- | --------------- |
+        | Total events        | `Calendar`      |
+        | Active organizers   | `Users`         |
+        | Judges              | `ClipboardList` |
+        | Pending invitations | `Clock`         |
 
         Each card is 128px tall, with the label at 16px muted, the number at 28px semibold navy, and a 20px blue icon at the top right.
+
       - **Second row:** a two-column grid (about 1.5fr / 1fr) holding:
         - **Attention card:** "Events needing attention", with the subtitle "A few useful next steps, in one place." Each row reads "{eventName}: {n} applications waiting for review" with an `OutlineLinkButton` "Review applicants" to `/events/:id/applicants?status=pending`. Rows are divided by borders. When empty: "You're all caught up." in muted text.
         - **People card:** "People", with the subtitle "Recent invites and invitations awaiting acceptance."
@@ -577,12 +583,14 @@ Read `AGENTS.md` before starting and follow it throughout:
           - an `OutlineLinkButton` "Manage access" to `/organizer-access`.
 
         The row stacks into one column below 1024px.
+
       - **Quick actions:**
         - "Create event" (navy, plus icon);
         - "Invite person" (outline blue, `Users` icon), which opens `InviteDialog`;
         - "Company settings" (outline grey, `Building` icon), which links to `/company-settings`.
 
         The buttons wrap below 640px.
+
       - **Recent events:** "Recent events", with the subtitle "Pick up where your company left off."
         - a table with a `var(--table-head-bg)` header row: Event name (blue link to the action URL) | Status | Dates | Action (`OutlineLinkButton`, labels from `getEventAction`);
         - an `OutlineLinkButton` "View all events" to `/events`;
@@ -610,6 +618,7 @@ Read `AGENTS.md` before starting and follow it throughout:
         - everyone gets "Remove person" in danger colour.
 
         An item that is blocked by `getRemoveBlockReason` or `getRoleChangeBlockReason` is disabled, with the reason as helper text inside the item.
+
       - **Remove** opens `ConfirmDialog`: title "Remove this person?", description "{name} will lose access to the workspace and any assigned events. You can invite them again later.", confirm label "Remove person". On success: the toast "{name} was removed".
       - **Below 640px:** a card per member (avatar, name, email, then "{Role} · " plus the status pill), with the actions button at the top right.
     - **Expected outcome:** the page matches the PNG, and invite, resend, change role and remove all work, with the guards.
@@ -642,6 +651,7 @@ Read `AGENTS.md` before starting and follow it throughout:
         - Save disabled while it is pending.
 
         On success: the toast "Company settings saved".
+
       - Uses `useFormFields`.
       - Logo upload accepts `image/png`, `image/jpeg` and `image/svg+xml`, up to 1 MB. A larger file shows the toast error "Logo must be 1 MB or smaller." The logo is stored as a data URL.
     - **Expected outcome:** the settings persist, and new events take the default brand colour.

@@ -1,0 +1,129 @@
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.entry {
+  position: relative;
+}
+
+.entry:not(:last-child)::after {
+  position: absolute;
+  top: 44px;
+  left: 19px;
+  width: 2px;
+  height: 28px;
+  background: var(--border-input);
+  content: "";
+}
+
+.item {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  width: 100%;
+  height: 56px;
+  align-items: center;
+  gap: 12px;
+  padding: 0 4px;
+  border: 0;
+  border-radius: var(--radius-control);
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+}
+
+.item:focus-visible {
+  outline: 2px solid var(--blue-600);
+  outline-offset: 2px;
+}
+
+.current {
+  background: var(--blue-50);
+}
+
+.circle {
+  display: flex;
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--border-input);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--text-muted);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.in_progress {
+  border-color: var(--blue-600);
+  color: var(--blue-600);
+}
+
+.complete {
+  border-color: var(--blue-600);
+  background: var(--blue-600);
+  color: var(--primary-foreground);
+}
+
+.has_errors {
+  border-color: var(--warning);
+  color: var(--pill-warning-text);
+  font-weight: 700;
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.label {
+  color: var(--text-body);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 18px;
+}
+
+.state {
+  color: var(--text-muted);
+  font-size: 12px;
+  line-height: 16px;
+}
+
+@media (max-width: 1023px) {
+  .list {
+    flex-direction: row;
+    justify-content: space-between;
+    gap: 0;
+  }
+
+  .entry {
+    flex: 1;
+  }
+
+  .entry:not(:last-child)::after {
+    top: 15px;
+    left: calc(50% + 20px);
+    width: calc(100% - 40px);
+    height: 2px;
+  }
+
+  .item {
+    width: auto;
+    height: 40px;
+    justify-content: center;
+    padding: 0;
+    background: transparent;
+  }
+
+  .text {
+    display: none;
+  }
+}

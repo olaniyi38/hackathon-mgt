@@ -1,0 +1,75 @@
+.row {
+  display: flex;
+  max-width: 566px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.label {
+  color: var(--text-body);
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.helper {
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.stepper {
+  display: flex;
+  width: 112px;
+  height: 40px;
+  flex-shrink: 0;
+  align-items: stretch;
+  overflow: hidden;
+  border: 1px solid var(--border-input);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+}
+
+.button {
+  display: flex;
+  width: 36px;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  background: none;
+  color: var(--text-body);
+  cursor: pointer;
+}
+
+.button:first-child {
+  border-right: 1px solid var(--border-input);
+}
+
+.button:last-child {
+  border-left: 1px solid var(--border-input);
+}
+
+.button:disabled {
+  color: var(--text-disabled);
+  cursor: not-allowed;
+}
+
+.button:focus-visible {
+  outline: 2px solid var(--blue-600);
+  outline-offset: -2px;
+}
+
+.value {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-body);
+  font-size: 15px;
+  font-weight: 500;
+}

@@ -1,0 +1,102 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.page > :first-child {
+  margin-bottom: 5px;
+}
+
+.create {
+  height: 40px;
+  gap: 8px;
+  padding: 0 16px;
+  border-radius: var(--radius-control);
+  background: var(--navy-900);
+  color: var(--primary-foreground);
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.toolbar {
+  display: flex;
+  gap: 14px;
+  margin-bottom: 22px;
+}
+
+.search {
+  position: relative;
+  width: 375px;
+}
+
+.searchIcon {
+  position: absolute;
+  top: 50%;
+  left: 16px;
+  color: var(--text-body);
+  transform: translateY(-50%);
+}
+
+.searchInput {
+  height: 48px;
+  padding-left: 52px;
+  border-color: var(--border-subtle);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+  font-size: 15px;
+}
+
+.status {
+  width: 130px;
+  height: 48px;
+  padding: 0 14px;
+  border-color: var(--border-subtle);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+  color: var(--text-heading);
+  font-size: 15px;
+}
+
+.card {
+  overflow: hidden;
+  min-height: 160px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+}
+
+.skeletons {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding: 12px 20px;
+}
+
+.skeletonRow {
+  height: 56px;
+  border-radius: var(--radius-control);
+}
+
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+.pageLabel {
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+@media (width < 640px) {
+  .toolbar {
+    flex-direction: column;
+  }
+
+  .search,
+  .status {
+    width: 100%;
+  }
+}

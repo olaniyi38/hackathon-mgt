@@ -1,0 +1,120 @@
+.card {
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+  box-shadow: 0 4px 12px color-mix(in srgb, var(--navy-900) 8%, transparent);
+}
+
+.bar {
+  height: 6px;
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  padding: 20px 20px 20px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.logo,
+.logoFallback {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-control);
+}
+
+.logo {
+  object-fit: contain;
+}
+
+.logoFallback {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--navy-900);
+  color: var(--primary-foreground);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.companyName {
+  color: var(--navy-900);
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.pillRow {
+  display: flex;
+  margin-bottom: 12px;
+}
+
+.title {
+  margin-bottom: 8px;
+  color: var(--navy-900);
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 28px;
+  overflow-wrap: anywhere;
+}
+
+.description {
+  color: var(--text-muted);
+  font-size: 14px;
+  line-height: 20px;
+  overflow-wrap: anywhere;
+}
+
+.apply {
+  display: flex;
+  height: 40px;
+  align-items: center;
+  justify-content: center;
+  margin-top: 20px;
+  border-radius: var(--radius-control);
+  background: var(--navy-900);
+  color: var(--primary-foreground);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.footer,
+.dates {
+  display: flex;
+  gap: 40px;
+  margin: 0;
+  padding: 16px 20px;
+}
+
+.footer {
+  background: var(--page-bg);
+}
+
+.dates {
+  border-top: 1px solid var(--border-subtle);
+}
+
+.fact {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.factLabel {
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.factValue {
+  margin: 0;
+  color: var(--navy-900);
+  font-size: 13px;
+  font-weight: 600;
+}

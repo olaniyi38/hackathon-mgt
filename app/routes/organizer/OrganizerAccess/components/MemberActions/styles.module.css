@@ -1,0 +1,28 @@
+.trigger {
+  display: inline-flex;
+  width: 36px;
+  height: 36px;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-control);
+  color: var(--text-muted);
+}
+
+.trigger:hover {
+  background: var(--pill-neutral-bg);
+}
+
+.content {
+  min-width: 220px;
+}
+
+.itemText {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.reason {
+  color: var(--text-muted);
+  font-size: 12px;
+}

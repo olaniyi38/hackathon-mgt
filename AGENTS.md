@@ -7,14 +7,15 @@ Guidance for Codex and other coding agents working in this repository.
 - This is a Vite React app using React Router Data Mode.
 - `index.html` is the static document shell and loads `/app/main.tsx`.
 - `app/main.tsx` is the client entry point. It creates the `createBrowserRouter` route object, renders `RouterProvider`, imports global CSS, and wires up app-wide providers.
-- `app/routes/` contains route components, grouped by audience in `admin/`, `participants/`, and `shared/`. Route folders use PascalCase directories, for example `app/routes/shared/Home/index.tsx`.
+- `app/routes/` contains route components, grouped by role in `organizer/`, `judge/`, and `shared/`. Route folders use PascalCase directories, for example `app/routes/shared/NotFound/index.tsx`.
 - `app/layouts/` contains layout route components.
 - `app/components/` contains components reused across routes, including the route error boundary.
 - `app/shadcn/ui/` contains shadcn components, and `app/shadcn/tailwind.css` holds the shadcn Tailwind variants.
-- `app/services/` contains API request code, grouped by domain.
+- `app/services/` contains typed mock services grouped by domain, backed by `app/services/mockStore/`. Each service returns a Promise, so a real API can replace the body later without touching callers.
 - `app/context/` contains React context providers.
 - `app/hooks/` contains shared hooks.
-- `app/features/` contains types and logic shared by one feature across routes.
+- `app/features/<domain>/` is the home of domain types and pure logic shared by one feature across routes, with tests beside them.
+- Staff roles are `organizer` and `judge`.
 - `app/lib/` and `app/util/` contain shared helpers. `app/lib/utils.ts` exports `cn`.
 - `app/assets/` contains assets imported by source files.
 - `app/app.css` is the global stylesheet and Tailwind CSS entry.

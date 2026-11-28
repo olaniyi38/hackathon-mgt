@@ -1,21 +1,90 @@
 import { StrictMode } from "react"
 import { createRoot } from "react-dom/client"
-import { createBrowserRouter } from "react-router"
+import { createBrowserRouter, Outlet } from "react-router"
 import { RouterProvider } from "react-router/dom"
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query"
 import { Toaster } from "react-hot-toast"
 
 import "./app.css"
 import RouteErrorBoundary from "./components/RouteErrorBoundary"
-import Home from "./routes/shared/Home"
+import { SessionProvider } from "./context/SessionContext"
+import AppLayout from "./layouts/AppLayout"
+import Assignments from "./routes/judge/Assignments"
+import CompanySettings from "./routes/organizer/CompanySettings"
+import Dashboard from "./routes/organizer/Dashboard"
+import EventPublished from "./routes/organizer/EventPublished"
+import Events from "./routes/organizer/Events"
+import EventSetup from "./routes/organizer/EventSetup"
+import OrganizerAccess from "./routes/organizer/OrganizerAccess"
+import NotFound from "./routes/shared/NotFound"
+import RequireRole from "./routes/shared/RequireRole"
+import RoleHome from "./routes/shared/RoleHome"
 
-const queryClient = new QueryClient()
+const queryClient = new QueryClient({
+  defaultOptions: { queries: { refetchOnWindowFocus: false, retry: false } },
+})
+
+const TOAST_FONT_SIZE = "14px"
+
+/**
+ * Root route element: gives every route access to the session, which needs the router.
+ * @return The session provider wrapping the matched route.
+ */
+function RootLayout() {
+  return (
+    <SessionProvider>
+      <Outlet />
+    </SessionProvider>
+  )
+}
 
 const router = createBrowserRouter([
   {
-    path: "/",
-    Component: Home,
+    Component: RootLayout,
     ErrorBoundary: RouteErrorBoundary,
+    children: [
+      { path: "/", Component: RoleHome },
+      {
+        Component: AppLayout,
+        ErrorBoundary: RouteErrorBoundary,
+        children: [
+          {
+            Component: () => <RequireRole role="organizer" />,
+            children: [
+              { path: "dashboard", Component: Dashboard, handle: { crumb: "Dashboard" } },
+              { path: "events", Component: Events, handle: { crumb: "Events" } },
+              {
+                path: "events/:eventId/setup/:stepId",
+                Component: EventSetup,
+                handle: { crumb: "Events / Create event" },
+              },
+              {
+                path: "events/:eventId/published",
+                Component: EventPublished,
+                handle: { crumb: "Events / Create event" },
+              },
+              {
+                path: "company-settings",
+                Component: CompanySettings,
+                handle: { crumb: "Company settings" },
+              },
+              {
+                path: "organizer-access",
+                Component: OrganizerAccess,
+                handle: { crumb: "Organizer access" },
+              },
+            ],
+          },
+          {
+            Component: () => <RequireRole role="judge" />,
+            children: [
+              { path: "assignments", Component: Assignments, handle: { crumb: "My assignments" } },
+            ],
+          },
+        ],
+      },
+      { path: "*", Component: NotFound },
+    ],
   },
 ])
 
@@ -28,7 +97,16 @@ if (!root) {
 createRoot(root).render(
   <StrictMode>
     <QueryClientProvider client={queryClient}>
-      <Toaster position="top-center" />
+      <Toaster
+        position="top-center"
+        toastOptions={{
+          style: {
+            fontSize: TOAST_FONT_SIZE,
+            background: "var(--surface)",
+            color: "var(--text-heading)",
+          },
+        }}
+      />
       <RouterProvider router={router} />
     </QueryClientProvider>
   </StrictMode>,

@@ -1,0 +1,52 @@
+.stack {
+  display: flex;
+  max-width: 856px;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.tiles {
+  display: grid;
+  max-width: 568px;
+  grid-template-columns: repeat(2, minmax(0, 278px));
+  gap: 11px;
+}
+
+.addTile {
+  display: flex;
+  height: 46px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px dashed var(--blue-200);
+  border-radius: var(--radius-control);
+  background: none;
+  color: var(--blue-600);
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.addTile:hover {
+  background: var(--blue-50);
+}
+
+.deadline {
+  width: 260px;
+  max-width: 100%;
+}
+
+.error {
+  color: var(--danger-600);
+  font-size: 13px;
+}
+
+@media (max-width: 639px) {
+  .tiles {
+    grid-template-columns: 1fr;
+  }
+
+  .deadline {
+    width: 100%;
+  }
+}

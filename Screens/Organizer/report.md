@@ -18,21 +18,21 @@ This folder is visually identical to `Screens/Admin`: a pixel comparison found o
 
 ## Screens
 
-| File | What it shows |
-|---|---|
-| `DASHBOARD ORGANIZER.png` | Dashboard: stats, events needing attention, people, quick actions, recent events. |
-| `EVENTS.png` | Events table with search and a status filter. |
-| `COMPANY SETTINGS.png` | **Wrong frame:** a copy of Events. No real settings design exists. |
-| `CREATE EVENT.png` | Wizard step 1, Event details. |
-| `CREATE EVENT-1.png` | Wizard step 2, Participation. |
-| `CREATE EVENT-3.png` | Wizard step 3, Optional modules. |
-| `CREATE EVENT-2.png` | Wizard step 4, Submissions & judging. |
-| `CREATE EVENT-4.png` | Wizard step 5, Review & publish, blocked. |
-| `CREATE EVENT-5.png` / `-6.png` | Wizard step 5, Publish enabled (identical files). |
-| `CREATE EVENT-7.png` | Success screen. |
-| `ORGANIZER ACCESS.png` | People table. |
-| `INVITE A PERSON.png` | Invite modal. |
-| `REMOVE ACCESS.png` | Remove confirmation. |
+| File                            | What it shows                                                                     |
+| ------------------------------- | --------------------------------------------------------------------------------- |
+| `DASHBOARD ORGANIZER.png`       | Dashboard: stats, events needing attention, people, quick actions, recent events. |
+| `EVENTS.png`                    | Events table with search and a status filter.                                     |
+| `COMPANY SETTINGS.png`          | **Wrong frame:** a copy of Events. No real settings design exists.                |
+| `CREATE EVENT.png`              | Wizard step 1, Event details.                                                     |
+| `CREATE EVENT-1.png`            | Wizard step 2, Participation.                                                     |
+| `CREATE EVENT-3.png`            | Wizard step 3, Optional modules.                                                  |
+| `CREATE EVENT-2.png`            | Wizard step 4, Submissions & judging.                                             |
+| `CREATE EVENT-4.png`            | Wizard step 5, Review & publish, blocked.                                         |
+| `CREATE EVENT-5.png` / `-6.png` | Wizard step 5, Publish enabled (identical files).                                 |
+| `CREATE EVENT-7.png`            | Success screen.                                                                   |
+| `ORGANIZER ACCESS.png`          | People table.                                                                     |
+| `INVITE A PERSON.png`           | Invite modal.                                                                     |
+| `REMOVE ACCESS.png`             | Remove confirmation.                                                              |
 
 ## Open question
 

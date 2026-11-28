@@ -1,6 +1,7 @@
 # Admin screens (Organizer role): analysis report
 
 > **Decisions from the product owner (applied to this report):**
+>
 > - Admin and Organizer are one role, called **Organizer**. There is no separate Administrator role. The roles are **Organizer** and **Judge** (plus participants).
 > - Placeholder values in the mockups (names, counts, dates, duplicate rows) are not issues. This report covers the logic and flow the screens represent.
 > - Loading, empty and error states, form validation and success toasts are assumed everywhere, so they aren't listed as gaps.
@@ -43,15 +44,15 @@ The shell is the same on every screen [SEEN]:
 - **Page:** light grey-blue background with white cards. Primary buttons are navy; secondary actions are blue outline buttons or links with arrows.
 - **Status chips:**
 
-  | Chip | Colour |
-  |---|---|
-  | Draft | grey |
-  | Published | green |
-  | Ongoing | blue |
-  | Completed | grey |
-  | Active | green |
-  | Invited | amber |
-  | Optional | grey |
+  | Chip      | Colour |
+  | --------- | ------ |
+  | Draft     | grey   |
+  | Published | green  |
+  | Ongoing   | blue   |
+  | Completed | grey   |
+  | Active    | green  |
+  | Invited   | amber  |
+  | Optional  | grey   |
 
 - **NOTE banners:** the yellow "NOTE" banners are the designers' open questions, not product UI. **Do not implement them.**
 - **Oddities:**
@@ -78,14 +79,15 @@ This is the Organizer dashboard.
 - **"Quick actions"** card: **+ Create event**, **Invite person**, **Company settings**.
 - **"Recent events"** table (Event name | Status | Dates | Action):
 
-  | Event | Status | Dates | Action |
-  |---|---|---|---|
-  | AI for Customer Care | Draft | Sep 16 – Oct 18, 2025 | Continue setup |
-  | Climate Data Challenge | Published | Jun 2 – Jul 11, 2025 | Manage |
-  | Future of Finance Sprint | Ongoing | May 12 – Jun 20, 2025 | Manage |
-  | Internal Automation Jam | Completed | Feb 3 – Mar 7, 2025 | View event |
+  | Event                    | Status    | Dates                 | Action         |
+  | ------------------------ | --------- | --------------------- | -------------- |
+  | AI for Customer Care     | Draft     | Sep 16 – Oct 18, 2025 | Continue setup |
+  | Climate Data Challenge   | Published | Jun 2 – Jul 11, 2025  | Manage         |
+  | Future of Finance Sprint | Ongoing   | May 12 – Jun 20, 2025 | Manage         |
+  | Internal Automation Jam  | Completed | Feb 3 – Mar 7, 2025   | View event     |
 
   A **View all events →** button sits below the table.
+
 - **Where things lead:**
   - Review applicants → applicant review (the `Hackathon design` Applicants tab).
   - Manage access → Organizer access.
@@ -118,14 +120,14 @@ Elements shared by every step:
 
 **The filenames are not in step order.** The real order, from the stepper:
 
-| Step | File |
-|---|---|
-| 1 | `CREATE EVENT.png` |
-| 2 | `CREATE EVENT-1.png` |
-| 3 | `CREATE EVENT-3.png` |
-| 4 | `CREATE EVENT-2.png` |
-| 5 | `CREATE EVENT-4.png`, then `-5` / `-6` |
-| Success | `CREATE EVENT-7.png` |
+| Step    | File                                   |
+| ------- | -------------------------------------- |
+| 1       | `CREATE EVENT.png`                     |
+| 2       | `CREATE EVENT-1.png`                   |
+| 3       | `CREATE EVENT-3.png`                   |
+| 4       | `CREATE EVENT-2.png`                   |
+| 5       | `CREATE EVENT-4.png`, then `-5` / `-6` |
+| Success | `CREATE EVENT-7.png`                   |
 
 #### Step 1: Event details (`CREATE EVENT.png`)
 
@@ -167,13 +169,14 @@ Elements shared by every step:
 - **Submission requirements:** checkbox tiles for Project description, Demo link, Repository link, Video link and Extra file, plus **+ Add custom field**. Also a **Submission deadline*** field, which repeats the "Submissions" deadline from step 1.
 - **Judging criteria** ("Scores are calculated from the maximum score and weight."): one row per criterion, each with a name, description, max score, weight and a delete icon. The table has no column headings.
 
-  | Criterion | Description | Max score | Weight |
-  |---|---|---|---|
-  | Impact | How valuable is the solution? | 10 | 40% |
-  | Execution | How well is it built? | 10 | 35% |
-  | Originality | How novel is the approach? | 10 | 25% |
+  | Criterion   | Description                   | Max score | Weight |
+  | ----------- | ----------------------------- | --------- | ------ |
+  | Impact      | How valuable is the solution? | 10        | 40%    |
+  | Execution   | How well is it built?         | 10        | 35%    |
+  | Originality | How novel is the approach?    | 10        | 25%    |
 
   Plus **+ Add criteria**.
+
 - **Judges:** a checkbox list of people with Judge access. Maya Thompson (Active) is checked; Daniel Kim (Invited) is not. Plus **+ Invite judge by email**.
 
 #### Step 5: Review & publish, blocked (`CREATE EVENT-4.png`)
@@ -271,16 +274,16 @@ Elements shared by every step:
 
 Components already in `app/shadcn/ui/`:
 
-| UI element | Component |
-|---|---|
-| App shell and navigation | `sidebar` |
-| Tables (events, recent events, people) | `table` |
-| Invite and remove modals | `dialog` |
-| Role and status selects | `select` |
-| Text fields | `input` |
-| Date pickers | `calendar` + `popover` |
-| Icon hints | `tooltip` |
-| Status chips | `badge` (needs adding) |
+| UI element                             | Component              |
+| -------------------------------------- | ---------------------- |
+| App shell and navigation               | `sidebar`              |
+| Tables (events, recent events, people) | `table`                |
+| Invite and remove modals               | `dialog`               |
+| Role and status selects                | `select`               |
+| Text fields                            | `input`                |
+| Date pickers                           | `calendar` + `popover` |
+| Icon hints                             | `tooltip`              |
+| Status chips                           | `badge` (needs adding) |
 
 Components that need adding: `badge`, `card`, `textarea`, `checkbox`, `switch`, `alert`, `dropdown-menu`, `avatar`, `breadcrumb` and `alert-dialog`.
 

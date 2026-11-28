@@ -1,0 +1,144 @@
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.table th {
+  height: 44px;
+  padding: 0 20px;
+  color: var(--text-muted);
+  font-size: 14px;
+  font-weight: 400;
+  text-align: left;
+}
+
+.table th:nth-child(1) {
+  width: 32.4%;
+}
+
+.table th:nth-child(2) {
+  width: 22.2%;
+  padding-left: 28px;
+}
+
+.table th:nth-child(3) {
+  width: 25.1%;
+  padding-left: 62px;
+}
+
+.table th.actionHead {
+  padding-left: 60px;
+  text-align: left;
+}
+
+.table td {
+  height: 81px;
+  padding: 0 20px;
+  border-top: 1px solid var(--border-subtle);
+  font-size: 14px;
+}
+
+.table td.actionCell {
+  padding-right: 55px;
+  text-align: right;
+}
+
+.nameCell {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.tile,
+.tileDraft {
+  display: inline-flex;
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-control);
+}
+
+.tile {
+  background: var(--pill-neutral-bg);
+  color: var(--text-muted);
+}
+
+.tileDraft {
+  background: var(--blue-50);
+  color: var(--blue-600);
+}
+
+.name {
+  color: var(--text-heading);
+  font-weight: 600;
+}
+
+.dates {
+  color: var(--text-body);
+}
+
+.action,
+.cardAction {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--blue-600);
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.cards {
+  display: none;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.cardTop {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.cardText {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.cardDates {
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.cardAction {
+  width: 100%;
+  justify-content: space-between;
+  padding-top: 12px;
+  border-top: 1px solid var(--border-subtle);
+  font-size: 14px;
+}
+
+@media (width < 640px) {
+  .table {
+    display: none;
+  }
+
+  .cards {
+    display: block;
+  }
+}

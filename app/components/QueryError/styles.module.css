@@ -1,0 +1,28 @@
+.error {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 20px;
+  border: 1px solid var(--danger-50);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+}
+
+.icon {
+  flex-shrink: 0;
+  color: var(--danger-600);
+}
+
+.message {
+  flex: 1;
+  color: var(--text-body);
+  font-size: 14px;
+}
+
+.retry {
+  height: 36px;
+  border-color: var(--border-input);
+  border-radius: var(--radius-control);
+  color: var(--text-heading);
+}

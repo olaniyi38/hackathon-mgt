@@ -4,7 +4,10 @@
     {
       "name": "hackathon-mgt",
       "runtimeExecutable": "bash",
-      "runtimeArgs": ["-c", "PATH=$HOME/.nvm/versions/node/v22.20.0/bin:$PATH npx vite --port 5173 --strictPort"],
+      "runtimeArgs": [
+        "-c",
+        "PATH=$HOME/.nvm/versions/node/v22.20.0/bin:$PATH npx vite --port 5173 --strictPort"
+      ],
       "port": 5173
     }
   ]

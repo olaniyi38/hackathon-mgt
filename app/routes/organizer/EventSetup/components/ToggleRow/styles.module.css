@@ -1,0 +1,50 @@
+.row {
+  display: flex;
+  max-width: 566px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.label {
+  color: var(--text-body);
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.helper {
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.switch {
+  width: 44px;
+  height: 24px;
+  flex-shrink: 0;
+  padding: 2px;
+}
+
+.switch[data-checked] {
+  background: var(--blue-600);
+}
+
+.switch[data-unchecked] {
+  background: var(--border-input);
+}
+
+.switch > span {
+  width: 20px;
+  height: 20px;
+  background: var(--surface);
+  translate: 0;
+}
+
+.switch[data-checked] > span {
+  translate: 20px;
+}

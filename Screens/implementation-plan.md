@@ -31,31 +31,36 @@ This is the end-to-end process for turning `Screens/` designs into the app. **Re
 
 ## Status
 
-| Group | Report validated | Plan | Implemented | Validated | Complete | Commit |
-|---|---|---|---|---|---|---|
-| Admin | ✅ | ✅ [plan](Admin/plan.md) | ⏳ | ⏳ | ⏳ | |
-| Hackathon design | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | |
-| Judge | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | |
+| Group            | Report validated | Plan                     | Implemented | Validated | Complete | Commit |
+| ---------------- | ---------------- | ------------------------ | ----------- | --------- | -------- | ------ |
+| Admin            | ✅               | ✅ [plan](Admin/plan.md) | ✅          | ✅        | ✅       | see git log |
+| Hackathon design | ✅               | ✅ [plan](Hackathon%20design/plan.md) | ⏳          | ⏳        | ⏳       |        |
+| Judge            | ⏳               | ✅ draft [plan](Judge/plan.md) | ⏳          | ⏳        | ⏳       |        |
 
 ## Issue resolutions
 
 ### Admin
 
-| Issue | Resolution |
-|---|---|
-| `COMPANY SETTINGS.png` is the wrong frame (a copy of Events) | Inferred settings page: workspace profile, URL slug, support email, logo, default brand colour. |
-| The submissions deadline is asked for in step 1 and step 4 | One field (`deadlines.submissions`) shown in both places, with a helper note. |
-| "Format" in the preview has no input | Added a Format select (Online / In person / Hybrid) to step 1. |
-| The workspace timeline needs a "Judging ends" date | Added a 4th key deadline, "Judging", to step 1. |
-| The Teams tab shows a minimum team size | Added a "Minimum team size" stepper to step 2. |
-| `-5`/`-6` show Publish enabled while "Has errors" | One checklist drives both the stepper state and the Publish button. |
-| Back looks disabled on every step | Back is enabled from step 2; Continue is hidden on step 5. |
-| Delete controls are missing for questions, tracks and criteria | A trash icon appears when there is more than one item (inferred). |
-| The Organizer access icon is inconsistent | The `Users` icon in every state. |
-| The remove dialog doesn't name the person | The body names the person; the title is kept. |
-| The "Administrator" label | The role is labelled Organizer everywhere. |
-| Event status vs phase | Status is derived from `publishedAt` and the dates: Draft, Published, Ongoing, Completed. |
+| Issue                                                          | Resolution                                                                                      |
+| -------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
+| `COMPANY SETTINGS.png` is the wrong frame (a copy of Events)   | Inferred settings page: workspace profile, URL slug, support email, logo, default brand colour. |
+| The submissions deadline is asked for in step 1 and step 4     | One field (`deadlines.submissions`) shown in both places, with a helper note.                   |
+| "Format" in the preview has no input                           | Added a Format select (Online / In person / Hybrid) to step 1.                                  |
+| The workspace timeline needs a "Judging ends" date             | Added a 4th key deadline, "Judging", to step 1.                                                 |
+| The Teams tab shows a minimum team size                        | Added a "Minimum team size" stepper to step 2.                                                  |
+| `-5`/`-6` show Publish enabled while "Has errors"              | One checklist drives both the stepper state and the Publish button.                             |
+| Back looks disabled on every step                              | Back is enabled from step 2; Continue is hidden on step 5.                                      |
+| Delete controls are missing for questions, tracks and criteria | A trash icon appears when there is more than one item (inferred).                               |
+| The Organizer access icon is inconsistent                      | The `Users` icon in every state.                                                                |
+| The remove dialog doesn't name the person                      | The body names the person; the title is kept.                                                   |
+| The "Administrator" label                                      | The role is labelled Organizer everywhere.                                                      |
+| Event status vs phase                                          | Status is derived from `publishedAt` and the dates: Draft, Published, Ongoing, Completed.       |
 
 ## Lessons (update after each group)
 
 - Subagents cannot write report or markdown files with the Write tool here. Have them return text, or let the lead write those files.
+- **Use `scripts/compare-design.py "<design.png>" <url> <name>`** for pixel checks. It screenshots the route headlessly at the PNG's exact size, with a fresh profile (fresh seed), and writes `<name>-blend.png` (a 50/50 overlay) and `<name>-side.png` into `.design-compare/`. Give it to the implementing agent **up front**, and require an aligned blend for every screen before it reports. In Admin, the first pass scored 5–7/255 mean diff, and one tuning pass brought the dashboard to 2.9.
+- **Check tablet (800px), not only 1440 and 375.** Admin tables used fixed pixel column widths and overflowed between 640 and 1023px. Plans must say: table column widths in **percent** (derived from the 1440 layout), and `white-space: nowrap` on action links.
+- `npm run format` also reformats the Screens markdown. That's harmless, but expect the diffs.
+- Seeded IDs are deterministic (for example `event-ai-customer-care`), so URLs can be used directly in compare runs.
+- Admin validation evidence: overlay diffs on the dashboard (2.9), events (5.1), access (5.9), wizard steps 1–5 (4.9–5.4; step 3's PNG is cropped). Mobile at 375px and tablet at 800px were checked visually. Flows checked: invite (with the duplicate guard), self-remove and role-change guards, the role redirect, and create → publish (by the agent).

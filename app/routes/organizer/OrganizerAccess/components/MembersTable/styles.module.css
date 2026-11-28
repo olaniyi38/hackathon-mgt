@@ -1,0 +1,120 @@
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.table th {
+  height: 58px;
+  padding: 0 26px;
+  background: var(--table-head-bg);
+  color: var(--text-muted);
+  font-size: 15px;
+  font-weight: 600;
+  text-align: left;
+}
+
+.table th:nth-child(1) {
+  width: 43.8%;
+}
+
+.table th:nth-child(2) {
+  width: 23.8%;
+}
+
+.table th:nth-child(4) {
+  width: 12%;
+}
+
+.table td {
+  height: 89px;
+  padding: 0 26px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.person {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+}
+
+.personText {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.nameLine {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.name {
+  overflow: hidden;
+  color: var(--text-heading);
+  font-size: 18px;
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.email {
+  overflow: hidden;
+  color: var(--text-muted);
+  font-size: 15px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.role {
+  color: var(--text-body);
+  font-size: 18px;
+}
+
+.table td.actions {
+  padding-right: 30px;
+  text-align: right;
+}
+
+.cards {
+  display: none;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.cardMeta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-body);
+  font-size: 14px;
+}
+
+.cardActions {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+}
+
+@media (width < 640px) {
+  .table {
+    display: none;
+  }
+
+  .cards {
+    display: block;
+  }
+}
