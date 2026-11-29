@@ -25,4 +25,5 @@ export interface StoreState {
   assignments: JudgeAssignment[]
   scores: Score[]
   currentUserId: string
+  currentJudgeId: string
 }

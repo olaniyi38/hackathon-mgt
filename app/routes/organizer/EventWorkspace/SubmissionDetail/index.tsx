@@ -1,8 +1,9 @@
-import { Check, ChevronLeft, ExternalLink, X } from "lucide-react"
+import { Check, ChevronLeft, X } from "lucide-react"
 import { useState } from "react"
 import { Link, useParams } from "react-router"
 
 import AssignJudgesDialog from "~/components/AssignJudgesDialog"
+import ProjectLinks from "~/components/ProjectLinks"
 import QueryError from "~/components/QueryError"
 import ReleaseScoresButton from "~/components/ReleaseScoresButton"
 import StatusPill from "~/components/StatusPill"
@@ -13,7 +14,6 @@ import {
   getSubmissionStatus,
   SUBMISSION_STATUS_LABELS,
 } from "~/features/submissions/status"
-import type { SubmissionLinks } from "~/features/submissions/types"
 import { useAssignmentsQuery, useScoresQuery } from "~/hooks/useJudging"
 import { useMembersQuery } from "~/hooks/usePeople"
 import { useSubmissionsQuery } from "~/hooks/useSubmissions"
@@ -27,34 +27,6 @@ import { SUBMISSION_STATUS_TONES } from "../Teams/display"
 import styles from "./styles.module.css"
 
 const TIMESTAMP_FORMAT = "MMM d, yyyy 'at' h:mm a"
-const LINK_ICON_SIZE = 14
-const NO_LINKS = "No links provided"
-
-const LINK_LABELS: { key: keyof SubmissionLinks; label: string }[] = [
-  { key: "demo", label: "Live demo" },
-  { key: "repository", label: "Repository" },
-  { key: "video", label: "Demo video" },
-  { key: "extraFile", label: "Extra file" },
-]
-
-/**
- * Shortens a URL for display.
- * @param url - Full URL.
- * @return The URL without protocol and trailing slash.
- */
-function formatLinkText(url: string): string {
-  return url.replace(/^https?:\/\//, "").replace(/\/$/, "")
-}
-
-/**
- * Builds a safe absolute href for a stored link.
- * @param url - Stored link text.
- * @return The URL with a protocol.
- */
-function toHref(url: string): string {
-  return /^https?:\/\//.test(url) ? url : `https://${url}`
-}
-
 export default function SubmissionDetail() {
   const { submissionId } = useParams()
   const { event } = useWorkspaceEvent()
@@ -96,7 +68,6 @@ export default function SubmissionDetail() {
   const status = getSubmissionStatus(submission, event)
   const requirements = getRequirementResults(submission, event)
   const track = event.tracks.find((candidate) => candidate.id === submission.trackId)
-  const links = LINK_LABELS.filter((item) => submission.links[item.key])
   const assignments = (assignmentsQuery.data ?? []).filter(
     (assignment) => assignment.submissionId === submission.id,
   )
@@ -129,31 +100,7 @@ export default function SubmissionDetail() {
             {submission.description || "No description provided."}
           </p>
           <h3 className={styles.heading}>Project links</h3>
-          {links.length === 0 ? (
-            <p className={styles.description}>{NO_LINKS}</p>
-          ) : (
-            <ul className={styles.links}>
-              {links.map((item) => {
-                const url = submission.links[item.key] ?? ""
-
-                return (
-                  <li key={item.key}>
-                    <a
-                      href={toHref(url)}
-                      target="_blank"
-                      rel="noreferrer"
-                      className={styles.linkTile}>
-                      <span className={styles.linkLabel}>
-                        {item.label}
-                        <ExternalLink size={LINK_ICON_SIZE} aria-hidden="true" />
-                      </span>
-                      <span className={styles.linkUrl}>{formatLinkText(url)}</span>
-                    </a>
-                  </li>
-                )
-              })}
-            </ul>
-          )}
+          <ProjectLinks links={submission.links} />
           <p className={styles.meta}>
             Track: {track?.name ?? "—"} · Submitted {submittedText}
           </p>

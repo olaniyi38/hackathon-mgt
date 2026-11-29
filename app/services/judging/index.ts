@@ -1,5 +1,7 @@
+import { getEventDeadlineInstant } from "~/features/events/phase"
+import { isJudgingClosed, validateScoreInput } from "~/features/judging/assignments"
 import { getReleaseBlockReason } from "~/features/judging/scoring"
-import type { JudgeAssignment, Score } from "~/features/judging/types"
+import type { JudgeAssignment, Score, ScoreStatus } from "~/features/judging/types"
 import { getSubmissionStatus } from "~/features/submissions/status"
 import type { HackathonEvent } from "~/features/events/types"
 import type { Submission } from "~/features/submissions/types"
@@ -160,5 +162,158 @@ export function releaseScores(eventId: string): Promise<HackathonEvent> {
       events: current.events.map((candidate) => (candidate.id === eventId ? released : candidate)),
     }))
     return released
+  })
+}
+
+export const ASSIGNMENT_NOT_FOUND_MESSAGE = "Assignment not found"
+export const JUDGING_CLOSED_MESSAGE = "Judging has closed."
+export const SCORE_INVALID_MESSAGE = "Fix the highlighted scores before submitting."
+const MAX_COMMENT_LENGTH = 1000
+
+export interface MyAssignment {
+  assignment: JudgeAssignment
+  event: HackathonEvent
+  submission: Submission
+  teamName: string
+  trackName: string
+  score: Score | null
+}
+
+export interface SaveScoreInput {
+  assignmentId: string
+  criterionScores: Record<string, number>
+  comment: string
+  status: ScoreStatus
+}
+
+/**
+ * Builds the judge's view of one assignment, or null when its data is missing.
+ * @param state - Current state.
+ * @param assignment - The assignment.
+ * @return The assignment with its event, submission, team, track and score.
+ */
+function buildMyAssignment(state: StoreState, assignment: JudgeAssignment): MyAssignment | null {
+  const event = state.events.find((candidate) => candidate.id === assignment.eventId)
+  const submission = state.submissions.find((candidate) => candidate.id === assignment.submissionId)
+
+  if (!event || !submission || !event.publishedAt) {
+    return null
+  }
+
+  const team = state.teams.find((candidate) => candidate.id === submission.teamId)
+  const track = event.tracks.find((candidate) => candidate.id === submission.trackId)
+  const score = state.scores.find((candidate) => candidate.assignmentId === assignment.id) ?? null
+  return {
+    assignment,
+    event,
+    submission,
+    teamName: team?.name ?? "Unknown team",
+    trackName: track?.name ?? "No track",
+    score,
+  }
+}
+
+/**
+ * Orders rows by event judging deadline, then project name.
+ * @param first - First row.
+ * @param second - Second row.
+ * @return Sort order.
+ */
+function compareMyAssignments(first: MyAssignment, second: MyAssignment): number {
+  const firstDeadline = getEventDeadlineInstant(first.event, "judging")?.getTime() ?? Infinity
+  const secondDeadline = getEventDeadlineInstant(second.event, "judging")?.getTime() ?? Infinity
+
+  if (firstDeadline !== secondDeadline) {
+    return firstDeadline - secondDeadline
+  }
+
+  if (first.event.id !== second.event.id) {
+    return first.event.name.localeCompare(second.event.name)
+  }
+
+  return first.submission.projectName.localeCompare(second.submission.projectName)
+}
+
+/**
+ * Lists a judge's assignments in published events with the judge's own score.
+ * @param judgeId - Judge member id.
+ * @return Promise of rows sorted by judging deadline, then project name.
+ */
+export function listMyAssignments(judgeId: string): Promise<MyAssignment[]> {
+  return simulateRequest(() => {
+    const state = readStore()
+    return state.assignments
+      .filter((assignment) => assignment.judgeId === judgeId)
+      .map((assignment) => buildMyAssignment(state, assignment))
+      .filter((row): row is MyAssignment => row !== null)
+      .sort(compareMyAssignments)
+  })
+}
+
+/**
+ * Loads one of the judge's assignments.
+ * @param assignmentId - Assignment id.
+ * @param judgeId - Signed-in judge id.
+ * @return Promise of the row; rejects when it belongs to another judge or is missing.
+ */
+export function getMyAssignment(assignmentId: string, judgeId: string): Promise<MyAssignment> {
+  return simulateRequest(() => {
+    const state = readStore()
+    const assignment = state.assignments.find((candidate) => candidate.id === assignmentId)
+    const row =
+      assignment && assignment.judgeId === judgeId ? buildMyAssignment(state, assignment) : null
+
+    if (!row) {
+      throw new Error(ASSIGNMENT_NOT_FOUND_MESSAGE)
+    }
+
+    return row
+  })
+}
+
+/**
+ * Creates or updates the judge's score for an assignment.
+ * @param input - Assignment id, scores, comment and draft/submitted status.
+ * @return Promise of the saved score; rejects when judging is closed or a submission is invalid.
+ */
+export function saveScore(input: SaveScoreInput): Promise<Score> {
+  return simulateRequest(() => {
+    const state = readStore()
+    const assignment = state.assignments.find((candidate) => candidate.id === input.assignmentId)
+    const event = assignment
+      ? state.events.find((candidate) => candidate.id === assignment.eventId)
+      : undefined
+
+    if (!assignment || !event) {
+      throw new Error(ASSIGNMENT_NOT_FOUND_MESSAGE)
+    }
+
+    if (isJudgingClosed(event, new Date())) {
+      throw new Error(JUDGING_CLOSED_MESSAGE)
+    }
+
+    const hasErrors =
+      Object.keys(validateScoreInput(event.criteria, input.criterionScores)).length > 0
+
+    if (input.status === "submitted" && hasErrors) {
+      throw new Error(SCORE_INVALID_MESSAGE)
+    }
+
+    const existing = state.scores.find((candidate) => candidate.assignmentId === input.assignmentId)
+    const saved: Score = {
+      id: existing?.id ?? `${input.assignmentId}-score`,
+      assignmentId: input.assignmentId,
+      criterionScores: input.criterionScores,
+      comment: input.comment.slice(0, MAX_COMMENT_LENGTH),
+      status: input.status,
+      updatedAt: new Date().toISOString(),
+    }
+    writeStore((current) => ({
+      ...current,
+      scores: existing
+        ? current.scores.map((candidate) => (candidate.id === existing.id ? saved : candidate))
+        : [...current.scores, saved],
+    }))
+    return saved
   })
 }

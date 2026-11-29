@@ -10,6 +10,7 @@ import RouteErrorBoundary from "./components/RouteErrorBoundary"
 import { SessionProvider } from "./context/SessionContext"
 import AppLayout from "./layouts/AppLayout"
 import Assignments from "./routes/judge/Assignments"
+import ScoreSubmission from "./routes/judge/ScoreSubmission"
 import CompanySettings from "./routes/organizer/CompanySettings"
 import Dashboard from "./routes/organizer/Dashboard"
 import EventCrumb from "./routes/organizer/EventWorkspace/components/EventCrumb"
@@ -104,6 +105,11 @@ const router = createBrowserRouter([
             Component: () => <RequireRole role="judge" />,
             children: [
               { path: "assignments", Component: Assignments, handle: { crumb: "My assignments" } },
+              {
+                path: "assignments/:assignmentId",
+                Component: ScoreSubmission,
+                handle: { crumb: "My assignments / Score" },
+              },
             ],
           },
         ],

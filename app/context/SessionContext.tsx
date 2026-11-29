@@ -61,9 +61,10 @@ export function SessionProvider({ children }: SessionProviderProps) {
   const membersQuery = useMembersQuery()
 
   const currentUser = useMemo(() => {
-    const currentUserId = readStore().currentUserId
-    return membersQuery.data?.find((member) => member.id === currentUserId) ?? null
-  }, [membersQuery.data])
+    const { currentUserId, currentJudgeId } = readStore()
+    const activeUserId = role === "judge" ? currentJudgeId : currentUserId
+    return membersQuery.data?.find((member) => member.id === activeUserId) ?? null
+  }, [membersQuery.data, role])
 
   const setRole = useCallback(
     (nextRole: MemberRole) => {

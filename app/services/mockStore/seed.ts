@@ -17,7 +17,7 @@ import type { Team, TeamMember } from "~/features/teams/types"
 
 import type { Company, StoreState } from "./types"
 
-export const STORE_VERSION = 2
+export const STORE_VERSION = 3
 
 const ISO_DAY_FORMAT = "yyyy-MM-dd"
 const COMPANY_EMAIL_DOMAIN = "northstarlabs.com"
@@ -508,7 +508,7 @@ function seedFinanceSprint(event: HackathonEvent, now: Date): FinanceSeed {
       description: "Care Compass surfaces the themes behind rising support volume.",
       links: { ...emptyLinks, repository: "https://github.com/carecraft/compass" },
       customFields: {},
-      submittedAt: null,
+      submittedAt: addDays(now, -1).toISOString(),
       updatedAt: addDays(now, -2).toISOString(),
     },
     {
@@ -520,7 +520,7 @@ function seedFinanceSprint(event: HackathonEvent, now: Date): FinanceSeed {
       description: "Answer Flow drafts replies from the knowledge base for agents to approve.",
       links: { ...emptyLinks, demo: "https://answerflow.example.com/demo" },
       customFields: {},
-      submittedAt: null,
+      submittedAt: addDays(now, -1).toISOString(),
       updatedAt: addDays(now, -1).toISOString(),
     },
   ]
@@ -531,6 +531,20 @@ function seedFinanceSprint(event: HackathonEvent, now: Date): FinanceSeed {
     submissionId: submissions[0].id,
     judgeId,
   }))
+  // Maya also has a draft-scored project and an unscored one, so her list shows every state.
+  const mayaCareAssignment: JudgeAssignment = {
+    id: `${submissions[1].id}-assignment-${MAYA_ID}`,
+    eventId: event.id,
+    submissionId: submissions[1].id,
+    judgeId: MAYA_ID,
+  }
+  const mayaAnswerAssignment: JudgeAssignment = {
+    id: `${submissions[2].id}-assignment-${MAYA_ID}`,
+    eventId: event.id,
+    submissionId: submissions[2].id,
+    judgeId: MAYA_ID,
+  }
+  assignments.push(mayaCareAssignment, mayaAnswerAssignment)
 
   const criteriaIds = event.criteria.map((criterion) => criterion.id)
   const scoreAt = addDays(now, -1).toISOString()
@@ -547,6 +561,14 @@ function seedFinanceSprint(event: HackathonEvent, now: Date): FinanceSeed {
       id: `${event.id}-score-sam`,
       assignmentId: assignments[1].id,
       criterionScores: { [criteriaIds[0]]: 7, [criteriaIds[1]]: 6 },
+      comment: "",
+      status: "draft",
+      updatedAt: scoreAt,
+    },
+    {
+      id: `${event.id}-score-maya-care`,
+      assignmentId: mayaCareAssignment.id,
+      criterionScores: { [criteriaIds[0]]: 6, [criteriaIds[1]]: 7 },
       comment: "",
       status: "draft",
       updatedAt: scoreAt,
@@ -715,5 +737,6 @@ export function createSeedState(now: Date): StoreState {
     assignments: [...finance.assignments, ...jam.assignments],
     scores: [...finance.scores, ...jam.scores],
     currentUserId: ALEX_ID,
+    currentJudgeId: MAYA_ID,
   }
 }

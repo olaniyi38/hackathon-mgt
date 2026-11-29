@@ -35,7 +35,7 @@ This is the end-to-end process for turning `Screens/` designs into the app. **Re
 | ---------------- | ---------------- | ------------------------ | ----------- | --------- | -------- | ------ |
 | Admin            | ✅               | ✅ [plan](Admin/plan.md) | ✅          | ✅        | ✅       | see git log |
 | Hackathon design | ✅ | ✅ [plan](Hackathon%20design/plan.md) | ✅ | ✅ | ✅ | see git log |
-| Judge            | ⏳               | ✅ draft [plan](Judge/plan.md) | ⏳          | ⏳        | ⏳       |        |
+| Judge | ✅ | ✅ [plan](Judge/plan.md) | ✅ | ✅ | ✅ | see git log |
 
 ## Issue resolutions
 
@@ -68,6 +68,16 @@ This is the end-to-end process for turning `Screens/` designs into the app. **Re
 | Manage team / Release scores disabled with no reason | Manage team is enabled (add, remove, transfer owner). Release is gated with an explicit reason. |
 | Judging, Results, Settings, Assign judges | Inferred designs built in the same visual language. |
 
+### Judge
+
+| Issue | Resolution |
+|---|---|
+| `EVENTS.png` is a placeholder copy of the organizer list | Not built. `Hackathon Organizer Workspace.png` is the real Judge screen. |
+| Northstar Labs vs Identiko branding; prototype preview controls | Identiko shell; preview controls not built. The header role select is the role switcher. |
+| Which judge is signed in | Maya Thompson (`currentJudgeId`). |
+| The progress card's empty gap | Progress bar. Progress counts open events only; closed events are listed after open ones. |
+| No scoring screen | Inferred `/assignments/:id`: segmented score inputs, live weighted total, autosaved drafts, Submit / Update, read-only after the deadline, blind judging. |
+
 ## Lessons (update after each group)
 
 - Subagents cannot write report or markdown files with the Write tool here. Have them return text, or let the lead write those files.
@@ -76,5 +86,8 @@ This is the end-to-end process for turning `Screens/` designs into the app. **Re
 - `npm run format` also reformats the Screens markdown. That's harmless, but expect the diffs.
 - Seeded IDs are deterministic (for example `event-ai-customer-care`), so URLs can be used directly in compare runs.
 - **Hackathon design validation:** overlay diffs on the overview (5.1), applicants (6.3), teams (4.2) and submissions (4.4). The sheet overlays (about 17) include the design's blurred backdrop. Lead fixes: larger attention buttons (46px, 18px text), attention and timeline spacing, and a scroll-fade hint on the tab strip below 1024px. Flows checked: approve and change decision, the released results leaderboard, the settings save updating the header and breadcrumb, add member (agent), reject (agent), and delete event (agent).
+- **Judge validation:** overlay diff 7.5 on `/assignments`, where the design's prototype strip and fewer rows account for the remainder. 375px and 800px checked. A Playwright end-to-end run had the judge score 8/7/9 (total 79/100, progress 1→2 of 3) and the organizer Judging tab move from 1/4 to 2/4. Lead fix: open events listed first, with progress counting open work only.
+- `scripts/compare-design.py` now uses Playwright, so `--role judge` captures judge pages and `--width N` captures responsive widths.
+- If an agent stops on a usage limit, resume it with SendMessage; its state is kept.
 - **Check agents early.** A `git status` showing no changes 40 minutes in turned out to be the agent still reading. Ask for a status instead of waiting blind.
 - Admin validation evidence: overlay diffs on the dashboard (2.9), events (5.1), access (5.9), wizard steps 1–5 (4.9–5.4; step 3's PNG is cropped). Mobile at 375px and tablet at 800px were checked visually. Flows checked: invite (with the duplicate guard), self-remove and role-change guards, the role redirect, and create → publish (by the agent).

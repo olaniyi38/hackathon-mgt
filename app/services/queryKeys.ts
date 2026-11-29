@@ -16,6 +16,8 @@ export const queryKeys = {
   judging: {
     assignments: (eventId: string) => ["judging", "assignments", eventId] as const,
     scores: (eventId: string) => ["judging", "scores", eventId] as const,
+    mine: (judgeId: string) => ["judging", "mine", judgeId] as const,
+    myAssignment: (assignmentId: string) => ["judging", "myAssignment", assignmentId] as const,
   },
   people: {
     list: ["people", "list"] as const,

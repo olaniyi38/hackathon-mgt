@@ -2,8 +2,11 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
 
 import {
   assignAllJudgesToUnassigned,
+  getMyAssignment,
   listAssignments,
+  listMyAssignments,
   listScores,
+  saveScore,
   releaseScores,
   setSubmissionJudges,
 } from "~/services/judging"
@@ -18,6 +21,20 @@ export function useAssignmentsQuery(eventId: string) {
   return useQuery({
     queryKey: queryKeys.judging.assignments(eventId),
     queryFn: () => listAssignments(eventId),
+  })
+}
+
+export function useMyAssignmentsQuery(judgeId: string) {
+  return useQuery({
+    queryKey: queryKeys.judging.mine(judgeId),
+    queryFn: () => listMyAssignments(judgeId),
+  })
+}
+
+export function useMyAssignmentQuery(assignmentId: string, judgeId: string) {
+  return useQuery({
+    queryKey: queryKeys.judging.myAssignment(assignmentId),
+    queryFn: () => getMyAssignment(assignmentId, judgeId),
   })
 }
 
@@ -69,6 +86,27 @@ export function useReleaseScores(eventId: string) {
     onSuccess: (released) => {
       queryClient.setQueryData(queryKeys.events.detail(eventId), released)
       queryClient.invalidateQueries({ queryKey: queryKeys.events.all })
+    },
+  })
+}
+
+/**
+ * Saves a judge's score and refreshes the judge's lists and the organizer's score views.
+ * @param judgeId - Signed-in judge id.
+ * @param eventId - Event of the assignment.
+ * @return Mutation that calls `saveScore`.
+ */
+export function useSaveScore(judgeId: string, eventId: string) {
+  const queryClient = useQueryClient()
+
+  return useMutation({
+    mutationFn: saveScore,
+    onSuccess: (saved) => {
+      queryClient.invalidateQueries({ queryKey: queryKeys.judging.mine(judgeId) })
+      queryClient.invalidateQueries({
+        queryKey: queryKeys.judging.myAssignment(saved.assignmentId),
+      })
+      queryClient.invalidateQueries({ queryKey: queryKeys.judging.scores(eventId) })
     },
   })
 }
