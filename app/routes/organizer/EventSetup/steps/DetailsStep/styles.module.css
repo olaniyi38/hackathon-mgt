@@ -6,8 +6,8 @@
 
 .form {
   display: flex;
-  width: 517px;
   min-width: 0;
+  flex: 1;
   flex-direction: column;
   gap: 24px;
 }

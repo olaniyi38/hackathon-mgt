@@ -107,79 +107,85 @@ function CompanyForm({ company }: CompanyFormProps) {
   return (
     <form className={styles.form} onSubmit={handleSubmit} noValidate>
       <SetupCard title="Workspace profile">
-        <div className={styles.field}>
-          <label htmlFor="company-name" className={styles.label}>
-            Company name <span className={styles.required}>*</span>
-          </label>
-          <Input
-            id="company-name"
-            name="name"
-            value={values.name}
-            onChange={handleChange}
-            className={styles.input}
-            aria-invalid={Boolean(nameError) || undefined}
-            autoComplete="off"
-          />
-          {nameError && <p className={styles.error}>{nameError}</p>}
-        </div>
-        <div className={styles.field}>
-          <label htmlFor="company-slug" className={styles.label}>
-            Workspace URL <span className={styles.required}>*</span>
-          </label>
-          <div className={slugError ? `${styles.prefixed} ${styles.invalid}` : styles.prefixed}>
-            <span className={styles.prefix}>{WORKSPACE_URL_PREFIX}</span>
-            <input
-              id="company-slug"
-              name="slug"
-              value={values.slug}
+        <div className={styles.fields}>
+          <div className={styles.field}>
+            <label htmlFor="company-name" className={styles.label}>
+              Company name <span className={styles.required}>*</span>
+            </label>
+            <Input
+              id="company-name"
+              name="name"
+              value={values.name}
               onChange={handleChange}
-              className={styles.prefixedInput}
-              aria-invalid={Boolean(slugError) || undefined}
+              className={styles.input}
+              aria-invalid={Boolean(nameError) || undefined}
               autoComplete="off"
-              spellCheck={false}
             />
-          </div>
-          {slugError && <p className={styles.error}>{slugError}</p>}
-        </div>
-        <div className={styles.field}>
-          <label htmlFor="company-email" className={styles.label}>
-            Support email <span className={styles.required}>*</span>
-          </label>
-          <Input
-            id="company-email"
-            name="supportEmail"
-            type="email"
-            value={values.supportEmail}
-            onChange={handleChange}
-            className={styles.input}
-            aria-invalid={Boolean(emailError) || undefined}
-            autoComplete="off"
-          />
-          {emailError && <p className={styles.error}>{emailError}</p>}
-        </div>
-        <div className={styles.brandRow}>
-          <div className={styles.field}>
-            <label htmlFor="company-logo" className={styles.label}>
-              Company logo
-            </label>
-            <LogoUpload id="company-logo" value={values.logoDataUrl} onChange={handleLogoChange} />
+            {nameError && <p className={styles.error}>{nameError}</p>}
           </div>
           <div className={styles.field}>
-            <label htmlFor="company-color" className={styles.label}>
-              Default brand color
+            <label htmlFor="company-slug" className={styles.label}>
+              Workspace URL <span className={styles.required}>*</span>
             </label>
-            <ColorField
-              id="company-color"
-              value={values.brandColor}
-              onChange={handleColorChange}
-              invalid={Boolean(colorError)}
-              errorId="company-color-error"
+            <div className={slugError ? `${styles.prefixed} ${styles.invalid}` : styles.prefixed}>
+              <span className={styles.prefix}>{WORKSPACE_URL_PREFIX}</span>
+              <input
+                id="company-slug"
+                name="slug"
+                value={values.slug}
+                onChange={handleChange}
+                className={styles.prefixedInput}
+                aria-invalid={Boolean(slugError) || undefined}
+                autoComplete="off"
+                spellCheck={false}
+              />
+            </div>
+            {slugError && <p className={styles.error}>{slugError}</p>}
+          </div>
+          <div className={styles.field}>
+            <label htmlFor="company-email" className={styles.label}>
+              Support email <span className={styles.required}>*</span>
+            </label>
+            <Input
+              id="company-email"
+              name="supportEmail"
+              type="email"
+              value={values.supportEmail}
+              onChange={handleChange}
+              className={styles.input}
+              aria-invalid={Boolean(emailError) || undefined}
+              autoComplete="off"
             />
-            {colorError && (
-              <p id="company-color-error" className={styles.error}>
-                {colorError}
-              </p>
-            )}
+            {emailError && <p className={styles.error}>{emailError}</p>}
+          </div>
+          <div className={styles.brandRow}>
+            <div className={styles.field}>
+              <label htmlFor="company-logo" className={styles.label}>
+                Company logo
+              </label>
+              <LogoUpload
+                id="company-logo"
+                value={values.logoDataUrl}
+                onChange={handleLogoChange}
+              />
+            </div>
+            <div className={styles.field}>
+              <label htmlFor="company-color" className={styles.label}>
+                Default brand color
+              </label>
+              <ColorField
+                id="company-color"
+                value={values.brandColor}
+                onChange={handleColorChange}
+                invalid={Boolean(colorError)}
+                errorId="company-color-error"
+              />
+              {colorError && (
+                <p id="company-color-error" className={styles.error}>
+                  {colorError}
+                </p>
+              )}
+            </div>
           </div>
         </div>
       </SetupCard>
@@ -217,7 +223,7 @@ export default function CompanySettings() {
   return (
     <div className={styles.page}>
       <PageHeader title={PAGE_TITLE} subtitle={PAGE_SUBTITLE} />
-      <div className={styles.column}>{content}</div>
+      {content}
     </div>
   )
 }

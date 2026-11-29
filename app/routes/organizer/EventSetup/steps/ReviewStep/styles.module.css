@@ -1,6 +1,5 @@
 .stack {
   display: flex;
-  max-width: none;
   flex-direction: column;
   gap: 24px;
 }

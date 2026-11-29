@@ -1,6 +1,5 @@
 .workspace {
   display: flex;
-  max-width: 1092px;
   flex-direction: column;
   gap: 34px;
   margin: 4px 0 0 10px;
@@ -8,13 +7,11 @@
 
 .skeleton {
   height: 218px;
-  max-width: 1092px;
   border-radius: var(--radius-card);
 }
 
 @media (width < 1024px) {
   .workspace {
-    max-width: none;
     margin: 0;
   }
 }
