@@ -1,12 +1,12 @@
 import { createContext, useCallback, useContext, useMemo, useState, type ReactNode } from "react"
 import { useNavigate } from "react-router"
 
-import type { Member, MemberRole } from "~/features/people/types"
+import { ROLE_LABELS, type Member, type MemberRole } from "~/features/people/types"
 import { useMembersQuery } from "~/hooks/usePeople"
 import { readStore } from "~/services/mockStore/store"
 
 export const ROLE_STORAGE_KEY = "hackathon-mgt.role"
-export const DEFAULT_ROLE: MemberRole = "organizer"
+export const DEFAULT_ROLE: MemberRole = "admin"
 const HOME_PATH = "/"
 
 interface SessionValue {
@@ -23,7 +23,7 @@ const SessionContext = createContext<SessionValue | null>(null)
  * @return True when the value is a known role.
  */
 function isMemberRole(value: string | null): value is MemberRole {
-  return value === "organizer" || value === "judge"
+  return value !== null && Object.keys(ROLE_LABELS).includes(value)
 }
 
 /**
@@ -61,8 +61,13 @@ export function SessionProvider({ children }: SessionProviderProps) {
   const membersQuery = useMembersQuery()
 
   const currentUser = useMemo(() => {
-    const { currentUserId, currentJudgeId } = readStore()
-    const activeUserId = role === "judge" ? currentJudgeId : currentUserId
+    const { currentUserId, currentOrganizerId, currentJudgeId } = readStore()
+    const userIdByRole: Record<MemberRole, string> = {
+      admin: currentUserId,
+      organizer: currentOrganizerId,
+      judge: currentJudgeId,
+    }
+    const activeUserId = userIdByRole[role]
     return membersQuery.data?.find((member) => member.id === activeUserId) ?? null
   }, [membersQuery.data, role])
 

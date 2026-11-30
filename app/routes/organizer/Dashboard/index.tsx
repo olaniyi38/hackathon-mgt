@@ -4,6 +4,7 @@ import { Calendar, ClipboardList, Clock, Plus, Users } from "lucide-react"
 import InviteDialog from "~/components/InviteDialog"
 import PageHeader from "~/components/PageHeader"
 import QueryError from "~/components/QueryError"
+import { canManageWorkspace } from "~/features/people/permissions"
 import { useSession } from "~/context/SessionContext"
 import { useDashboardQuery } from "~/hooks/useDashboard"
 import { useCreateEvent } from "~/hooks/useEvents"
@@ -31,6 +32,7 @@ export default function Dashboard() {
   const [inviteOpen, setInviteOpen] = useState(false)
   const firstName = session.currentUser?.name.split(" ")[0] ?? FALLBACK_NAME
   const summary = dashboardQuery.data
+  const canManage = canManageWorkspace(session.role)
 
   const handleCreate = () => {
     createEvent.mutate()
@@ -84,12 +86,13 @@ export default function Dashboard() {
         </div>
         <div className={styles.row}>
           <AttentionCard entries={summary.attention} />
-          <PeopleCard members={summary.recentPeople} />
+          <PeopleCard members={summary.recentPeople} canManageWorkspace={canManage} />
         </div>
         <QuickActions
           onCreateEvent={handleCreate}
           onInvitePerson={handleOpenInvite}
           isCreating={createEvent.isPending}
+          canManageWorkspace={canManage}
         />
         <RecentEvents events={summary.recentEvents} />
       </>
@@ -104,7 +107,7 @@ export default function Dashboard() {
         action={createButton}
       />
       {content}
-      <InviteDialog open={inviteOpen} onOpenChange={setInviteOpen} />
+      {canManage && <InviteDialog open={inviteOpen} onOpenChange={setInviteOpen} />}
     </div>
   )
 }

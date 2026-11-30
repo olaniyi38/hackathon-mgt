@@ -17,11 +17,15 @@ export interface NavigationItem {
 }
 
 export const NAVIGATION_BY_ROLE: Record<MemberRole, NavigationItem[]> = {
-  organizer: [
+  admin: [
     { label: "Dashboard", path: "/dashboard", icon: LayoutGrid },
     { label: "Events", path: "/events", icon: CalendarDays },
     { label: "Company settings", path: "/company-settings", icon: Building },
     { label: "Organizer access", path: "/organizer-access", icon: Users },
+  ],
+  organizer: [
+    { label: "Dashboard", path: "/dashboard", icon: LayoutGrid },
+    { label: "Events", path: "/events", icon: CalendarDays },
   ],
   judge: [{ label: "My assignments", path: "/assignments", icon: ClipboardList }],
 }

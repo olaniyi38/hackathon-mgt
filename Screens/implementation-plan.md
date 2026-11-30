@@ -21,7 +21,7 @@ This is the end-to-end process for turning `Screens/` designs into the app. **Re
 
 ## Global decisions
 
-- **Roles:** `organizer` (drawn as "Administrator" in the PNGs) and `judge`. Ignore `Screens/Organizer`, which duplicates Admin.
+- **Roles:** `admin` (Administrator, signed in as Alex Morgan) sees the whole Admin folder; `organizer` (Priya Shah) runs events: Dashboard and Events only, no Company settings or Organizer access; `judge` is unchanged. `Screens/Organizer` duplicates Admin pixel for pixel.
 - **Data:** a mock store in localStorage (`app/services/mockStore`), behind typed services and TanStack Query hooks.
 - **Login:** none for now. The header role select switches roles, and the account menu has "Reset demo data".
 - **Missing designs:** build them in the same visual language and mark them as inferred in the plan.
@@ -31,52 +31,53 @@ This is the end-to-end process for turning `Screens/` designs into the app. **Re
 
 ## Status
 
-| Group            | Report validated | Plan                     | Implemented | Validated | Complete | Commit |
-| ---------------- | ---------------- | ------------------------ | ----------- | --------- | -------- | ------ |
-| Admin            | ✅               | ✅ [plan](Admin/plan.md) | ✅          | ✅        | ✅       | see git log |
-| Hackathon design | ✅ | ✅ [plan](Hackathon%20design/plan.md) | ✅ | ✅ | ✅ | see git log |
-| Judge | ✅ | ✅ [plan](Judge/plan.md) | ✅ | ✅ | ✅ | see git log |
+| Group            | Report validated | Plan                                  | Implemented | Validated | Complete | Commit      |
+| ---------------- | ---------------- | ------------------------------------- | ----------- | --------- | -------- | ----------- |
+| Admin            | ✅               | ✅ [plan](Admin/plan.md)              | ✅          | ✅        | ✅       | see git log |
+| Hackathon design | ✅               | ✅ [plan](Hackathon%20design/plan.md) | ✅          | ✅        | ✅       | see git log |
+| Judge            | ✅               | ✅ [plan](Judge/plan.md)              | ✅          | ✅        | ✅       | see git log |
 
 ## Issue resolutions
 
 ### Admin
 
-| Issue                                                          | Resolution                                                                                      |
-| -------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
-| `COMPANY SETTINGS.png` is the wrong frame (a copy of Events)   | Inferred settings page: workspace profile, URL slug, support email, logo, default brand colour. |
-| The submissions deadline is asked for in step 1 and step 4     | One field (`deadlines.submissions`) shown in both places, with a helper note.                   |
-| "Format" in the preview has no input                           | Added a Format select (Online / In person / Hybrid) to step 1.                                  |
-| The workspace timeline needs a "Judging ends" date             | Added a 4th key deadline, "Judging", to step 1.                                                 |
-| The Teams tab shows a minimum team size                        | Added a "Minimum team size" stepper to step 2.                                                  |
-| `-5`/`-6` show Publish enabled while "Has errors"              | One checklist drives both the stepper state and the Publish button.                             |
-| Back looks disabled on every step                              | Back is enabled from step 2; Continue is hidden on step 5.                                      |
-| Delete controls are missing for questions, tracks and criteria | A trash icon appears when there is more than one item (inferred).                               |
-| The Organizer access icon is inconsistent                      | The `Users` icon in every state.                                                                |
-| The remove dialog doesn't name the person                      | The body names the person; the title is kept.                                                   |
-| The "Administrator" label                                      | The role is labelled Organizer everywhere.                                                      |
-| Event status vs phase                                          | Status is derived from `publishedAt` and the dates: Draft, Published, Ongoing, Completed.       |
+| Issue                                                          | Resolution                                                                                                        |
+| -------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| `COMPANY SETTINGS.png` is the wrong frame (a copy of Events)   | Inferred settings page: workspace profile, URL slug, support email, logo, default brand colour.                   |
+| The submissions deadline is asked for in step 1 and step 4     | One field (`deadlines.submissions`) shown in both places, with a helper note.                                     |
+| "Format" in the preview has no input                           | Added a Format select (Online / In person / Hybrid) to step 1.                                                    |
+| The workspace timeline needs a "Judging ends" date             | Added a 4th key deadline, "Judging", to step 1.                                                                   |
+| The Teams tab shows a minimum team size                        | Added a "Minimum team size" stepper to step 2.                                                                    |
+| `-5`/`-6` show Publish enabled while "Has errors"              | One checklist drives both the stepper state and the Publish button.                                               |
+| Back looks disabled on every step                              | Back is enabled from step 2; Continue is hidden on step 5.                                                        |
+| Delete controls are missing for questions, tracks and criteria | A trash icon appears when there is more than one item (inferred).                                                 |
+| The Organizer access icon is inconsistent                      | The `Users` icon in every state.                                                                                  |
+| The remove dialog doesn't name the person                      | The body names the person; the title is kept.                                                                     |
+| The "Administrator" label                                      | Rendered as the `admin` role, labelled Administrator.                                                             |
+| Admin vs Organizer                                             | Identical PNGs; Administrator renders the Admin folder as designed, Organizer is limited to Dashboard and Events. |
+| Event status vs phase                                          | Status is derived from `publishedAt` and the dates: Draft, Published, Ongoing, Completed.                         |
 
 ### Hackathon design
 
-| Issue | Resolution |
-|---|---|
-| The workspace sidebar has no Dashboard item | The standard Organizer navigation is used. |
-| Phase vs status vs stage | One derived `getEventPhase` drives the header badge and the Current stage card. Deadlines close at 17:00 UTC. |
-| A decided applicant is still offered both decisions | The footer shows the decision with "Change decision" (opposite action only), and history records every decision. |
-| Pending applicants in teams; pending invites counted | Only approved applicants can join teams, and only joined members count. |
-| Two submission vocabularies | One `SubmissionStatus`, with requirement completeness shown separately. |
-| Manage team / Release scores disabled with no reason | Manage team is enabled (add, remove, transfer owner). Release is gated with an explicit reason. |
-| Judging, Results, Settings, Assign judges | Inferred designs built in the same visual language. |
+| Issue                                                | Resolution                                                                                                       |
+| ---------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| The workspace sidebar has no Dashboard item          | The standard Organizer navigation is used.                                                                       |
+| Phase vs status vs stage                             | One derived `getEventPhase` drives the header badge and the Current stage card. Deadlines close at 17:00 UTC.    |
+| A decided applicant is still offered both decisions  | The footer shows the decision with "Change decision" (opposite action only), and history records every decision. |
+| Pending applicants in teams; pending invites counted | Only approved applicants can join teams, and only joined members count.                                          |
+| Two submission vocabularies                          | One `SubmissionStatus`, with requirement completeness shown separately.                                          |
+| Manage team / Release scores disabled with no reason | Manage team is enabled (add, remove, transfer owner). Release is gated with an explicit reason.                  |
+| Judging, Results, Settings, Assign judges            | Inferred designs built in the same visual language.                                                              |
 
 ### Judge
 
-| Issue | Resolution |
-|---|---|
-| `EVENTS.png` is a placeholder copy of the organizer list | Not built. `Hackathon Organizer Workspace.png` is the real Judge screen. |
-| Northstar Labs vs Identiko branding; prototype preview controls | Identiko shell; preview controls not built. The header role select is the role switcher. |
-| Which judge is signed in | Maya Thompson (`currentJudgeId`). |
-| The progress card's empty gap | Progress bar. Progress counts open events only; closed events are listed after open ones. |
-| No scoring screen | Inferred `/assignments/:id`: segmented score inputs, live weighted total, autosaved drafts, Submit / Update, read-only after the deadline, blind judging. |
+| Issue                                                           | Resolution                                                                                                                                                |
+| --------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `EVENTS.png` is a placeholder copy of the organizer list        | Not built. `Hackathon Organizer Workspace.png` is the real Judge screen.                                                                                  |
+| Northstar Labs vs Identiko branding; prototype preview controls | Identiko shell; preview controls not built. The header role select is the role switcher.                                                                  |
+| Which judge is signed in                                        | Maya Thompson (`currentJudgeId`).                                                                                                                         |
+| The progress card's empty gap                                   | Progress bar. Progress counts open events only; closed events are listed after open ones.                                                                 |
+| No scoring screen                                               | Inferred `/assignments/:id`: segmented score inputs, live weighted total, autosaved drafts, Submit / Update, read-only after the deadline, blind judging. |
 
 ## Lessons (update after each group)
 

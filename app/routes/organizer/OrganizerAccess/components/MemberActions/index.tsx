@@ -1,3 +1,4 @@
+import type { MouseEvent } from "react"
 import { Ellipsis } from "lucide-react"
 
 import { getRemoveBlockReason, getRoleChangeBlockReason } from "~/features/people/permissions"
@@ -21,14 +22,8 @@ interface MemberActionsProps {
   onRemove: (member: Member) => void
 }
 
-/**
- * Picks the role a member would switch to.
- * @param role - Current role.
- * @return The other role.
- */
-function getOtherRole(role: MemberRole): MemberRole {
-  return role === "organizer" ? "judge" : "organizer"
-}
+const ROLE_ATTRIBUTE = "role"
+const ALL_ROLES = Object.keys(ROLE_LABELS) as MemberRole[]
 
 export default function MemberActions({
   member,
@@ -38,7 +33,7 @@ export default function MemberActions({
 }: MemberActionsProps) {
   const resendInvitation = useResendInvitation()
   const changeRole = useChangeMemberRole()
-  const otherRole = getOtherRole(member.role)
+  const targetRoles = ALL_ROLES.filter((role) => role !== member.role)
   const removeBlockReason = getRemoveBlockReason(member, members, currentUserId)
   const roleBlockReason = getRoleChangeBlockReason(member, members, currentUserId)
   const isInvited = member.status === "invited"
@@ -47,8 +42,14 @@ export default function MemberActions({
     resendInvitation.mutate(member.id)
   }
 
-  const handleChangeRole = () => {
-    changeRole.mutate({ id: member.id, role: otherRole })
+  const handleChangeRole = (event: MouseEvent<HTMLElement>) => {
+    const targetRole = event.currentTarget.dataset[ROLE_ATTRIBUTE]
+
+    if (!targetRole || !ALL_ROLES.includes(targetRole as MemberRole)) {
+      return
+    }
+
+    changeRole.mutate({ id: member.id, role: targetRole as MemberRole })
   }
 
   const handleRemove = () => {
@@ -69,12 +70,18 @@ export default function MemberActions({
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className={styles.content}>
         {isInvited && <DropdownMenuItem onClick={handleResend}>Resend invitation</DropdownMenuItem>}
-        <DropdownMenuItem onClick={handleChangeRole} disabled={Boolean(roleBlockReason)}>
-          <span className={styles.itemText}>
-            Change role to {ROLE_LABELS[otherRole]}
-            {roleBlockReason && <span className={styles.reason}>{roleBlockReason}</span>}
-          </span>
-        </DropdownMenuItem>
+        {targetRoles.map((role) => (
+          <DropdownMenuItem
+            key={role}
+            data-role={role}
+            onClick={handleChangeRole}
+            disabled={Boolean(roleBlockReason)}>
+            <span className={styles.itemText}>
+              Change role to {ROLE_LABELS[role]}
+              {roleBlockReason && <span className={styles.reason}>{roleBlockReason}</span>}
+            </span>
+          </DropdownMenuItem>
+        ))}
         <DropdownMenuItem
           variant="destructive"
           onClick={handleRemove}

@@ -15,7 +15,7 @@ Guidance for Codex and other coding agents working in this repository.
 - `app/context/` contains React context providers.
 - `app/hooks/` contains shared hooks.
 - `app/features/<domain>/` is the home of domain types and pure logic shared by one feature across routes, with tests beside them.
-- Staff roles are `organizer` and `judge`.
+- Staff roles are `admin` (Administrator), `organizer` and `judge`. Admin and organizer share the routes in `app/routes/organizer/`; Company settings and Organizer access are admin-only (`canManageWorkspace`).
 - `app/lib/` and `app/util/` contain shared helpers. `app/lib/utils.ts` exports `cn`.
 - `app/assets/` contains assets imported by source files.
 - `app/app.css` is the global stylesheet and Tailwind CSS entry.

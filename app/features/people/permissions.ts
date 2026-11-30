@@ -1,11 +1,25 @@
-import type { Member } from "./types"
+import type { Member, MemberRole } from "./types"
 
 const SELF_REMOVE_REASON = "You can't remove yourself."
 const SELF_ROLE_CHANGE_REASON = "You can't change your own role."
-const LAST_ORGANIZER_REASON = "A workspace needs at least one active organizer."
+const LAST_ADMIN_REASON = "A workspace needs at least one active administrator."
 
 /**
- * Explains why a member can't be demoted or removed, if they can't.
+ * Tells whether a member is the only active administrator.
+ * @param member - Member to check.
+ * @param members - Every workspace member.
+ * @return True when removing or demoting them would leave no active administrator.
+ */
+function isOnlyActiveAdmin(member: Member, members: Member[]): boolean {
+  const activeAdmins = members.filter(
+    (candidate) => candidate.role === "admin" && candidate.status === "active",
+  )
+
+  return activeAdmins.length === 1 && activeAdmins[0].id === member.id
+}
+
+/**
+ * Explains why a member can't be removed, if they can't.
  * @param member - Member the action targets.
  * @param members - Every workspace member.
  * @param currentUserId - Id of the signed-in member.
@@ -20,21 +34,15 @@ export function getRemoveBlockReason(
     return SELF_REMOVE_REASON
   }
 
-  const activeOrganizers = members.filter(
-    (candidate) => candidate.role === "organizer" && candidate.status === "active",
-  )
-  const isOnlyActiveOrganizer =
-    activeOrganizers.length === 1 && activeOrganizers[0].id === member.id
-
-  if (isOnlyActiveOrganizer) {
-    return LAST_ORGANIZER_REASON
+  if (isOnlyActiveAdmin(member, members)) {
+    return LAST_ADMIN_REASON
   }
 
   return null
 }
 
 /**
- * Explains why an organizer can't be changed to judge, if they can't.
+ * Explains why a member's role can't be changed, if it can't.
  * @param member - Member whose role would change.
  * @param members - Every workspace member.
  * @param currentUserId - Id of the signed-in member.
@@ -45,13 +53,22 @@ export function getRoleChangeBlockReason(
   members: Member[],
   currentUserId: string,
 ): string | null {
-  if (member.role !== "organizer") {
-    return null
-  }
-
   if (member.id === currentUserId) {
     return SELF_ROLE_CHANGE_REASON
   }
 
-  return getRemoveBlockReason(member, members, currentUserId)
+  if (isOnlyActiveAdmin(member, members)) {
+    return LAST_ADMIN_REASON
+  }
+
+  return null
+}
+
+/**
+ * Tells whether a role may open Company settings and Organizer access.
+ * @param role - Role of the signed-in user.
+ * @return True only for administrators.
+ */
+export function canManageWorkspace(role: MemberRole): boolean {
+  return role === "admin"
 }

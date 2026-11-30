@@ -4,13 +4,13 @@ import { useSession } from "~/context/SessionContext"
 import type { MemberRole } from "~/features/people/types"
 
 interface RequireRoleProps {
-  role: MemberRole
+  roles: MemberRole[]
 }
 
-export default function RequireRole({ role }: RequireRoleProps) {
+export default function RequireRole({ roles }: RequireRoleProps) {
   const session = useSession()
 
-  if (session.role !== role) {
+  if (!roles.includes(session.role)) {
     return <Navigate to="/" replace />
   }
 

@@ -11,12 +11,14 @@ interface QuickActionsProps {
   onCreateEvent: () => void
   onInvitePerson: () => void
   isCreating: boolean
+  canManageWorkspace: boolean
 }
 
 export default function QuickActions({
   onCreateEvent,
   onInvitePerson,
   isCreating,
+  canManageWorkspace,
 }: QuickActionsProps) {
   return (
     <section className={styles.card}>
@@ -30,14 +32,18 @@ export default function QuickActions({
           <Plus size={ACTION_ICON_SIZE} aria-hidden="true" />
           Create event
         </Button>
-        <button type="button" className={styles.blueOutline} onClick={onInvitePerson}>
-          <Users size={ACTION_ICON_SIZE} aria-hidden="true" />
-          Invite person
-        </button>
-        <Link to="/company-settings" className={styles.greyOutline}>
-          <Building size={ACTION_ICON_SIZE} aria-hidden="true" />
-          Company settings
-        </Link>
+        {canManageWorkspace && (
+          <button type="button" className={styles.blueOutline} onClick={onInvitePerson}>
+            <Users size={ACTION_ICON_SIZE} aria-hidden="true" />
+            Invite person
+          </button>
+        )}
+        {canManageWorkspace && (
+          <Link to="/company-settings" className={styles.greyOutline}>
+            <Building size={ACTION_ICON_SIZE} aria-hidden="true" />
+            Company settings
+          </Link>
+        )}
       </div>
     </section>
   )

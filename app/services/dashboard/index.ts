@@ -1,9 +1,10 @@
 import type { HackathonEvent } from "~/features/events/types"
 import { getEventStatus } from "~/features/events/status"
-import type { Member } from "~/features/people/types"
+import type { Member, MemberRole } from "~/features/people/types"
 
 import { readStore, simulateRequest } from "../mockStore/store"
 
+const ORGANIZING_ROLES: MemberRole[] = ["admin", "organizer"]
 const ATTENTION_LIMIT = 3
 const RECENT_PEOPLE_LIMIT = 3
 const RECENT_EVENTS_LIMIT = 4
@@ -60,7 +61,7 @@ export function getDashboardSummary(): Promise<DashboardSummary> {
     return {
       totalEvents: events.length,
       activeOrganizers: members.filter(
-        (member) => member.role === "organizer" && member.status === "active",
+        (member) => ORGANIZING_ROLES.includes(member.role) && member.status === "active",
       ).length,
       judges: members.filter((member) => member.role === "judge").length,
       pendingInvitations: members.filter((member) => member.status === "invited").length,

@@ -28,6 +28,7 @@ import EventSettings from "./routes/organizer/EventWorkspace/Settings"
 import SubmissionDetail from "./routes/organizer/EventWorkspace/SubmissionDetail"
 import WorkspaceOverview from "./routes/organizer/EventWorkspace/Overview"
 import NotFound from "./routes/shared/NotFound"
+import type { MemberRole } from "./features/people/types"
 import RequireRole from "./routes/shared/RequireRole"
 import RoleHome from "./routes/shared/RoleHome"
 
@@ -36,6 +37,10 @@ const queryClient = new QueryClient({
 })
 
 const TOAST_FONT_SIZE = "14px"
+
+const EVENT_ROLES: MemberRole[] = ["admin", "organizer"]
+const WORKSPACE_ADMIN_ROLES: MemberRole[] = ["admin"]
+const JUDGE_ROLES: MemberRole[] = ["judge"]
 
 /**
  * Root route element: gives every route access to the session, which needs the router.
@@ -60,7 +65,7 @@ const router = createBrowserRouter([
         ErrorBoundary: RouteErrorBoundary,
         children: [
           {
-            Component: () => <RequireRole role="organizer" />,
+            Component: () => <RequireRole roles={EVENT_ROLES} />,
             children: [
               { path: "dashboard", Component: Dashboard, handle: { crumb: "Dashboard" } },
               { path: "events", Component: Events, handle: { crumb: "Events" } },
@@ -89,6 +94,11 @@ const router = createBrowserRouter([
                   { path: "settings", Component: EventSettings },
                 ],
               },
+            ],
+          },
+          {
+            Component: () => <RequireRole roles={WORKSPACE_ADMIN_ROLES} />,
+            children: [
               {
                 path: "company-settings",
                 Component: CompanySettings,
@@ -102,7 +112,7 @@ const router = createBrowserRouter([
             ],
           },
           {
-            Component: () => <RequireRole role="judge" />,
+            Component: () => <RequireRole roles={JUDGE_ROLES} />,
             children: [
               { path: "assignments", Component: Assignments, handle: { crumb: "My assignments" } },
               {

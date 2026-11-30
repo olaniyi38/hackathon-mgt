@@ -17,12 +17,13 @@ import type { Team, TeamMember } from "~/features/teams/types"
 
 import type { Company, StoreState } from "./types"
 
-export const STORE_VERSION = 3
+export const STORE_VERSION = 4
 
 const ISO_DAY_FORMAT = "yyyy-MM-dd"
 const COMPANY_EMAIL_DOMAIN = "northstarlabs.com"
 const MAYA_ID = "member-maya"
 const ALEX_ID = "member-alex"
+const PRIYA_ID = "member-priya"
 const SAM_ID = "member-sam"
 const ALEX_NAME = "Alex Morgan"
 const MS_PER_DAY = 86_400_000
@@ -115,12 +116,12 @@ function createSeedMembers(now: Date): Member[] {
 
   return [
     seedMember(ALEX_ID, "Alex Morgan", {
-      role: "organizer",
+      role: "admin",
       status: "active",
       invitedAt: iso(-200),
       joinedAt: iso(-199),
     }),
-    seedMember("member-priya", "Priya Shah", {
+    seedMember(PRIYA_ID, "Priya Shah", {
       role: "organizer",
       status: "active",
       invitedAt: iso(-4),
@@ -737,6 +738,7 @@ export function createSeedState(now: Date): StoreState {
     assignments: [...finance.assignments, ...jam.assignments],
     scores: [...finance.scores, ...jam.scores],
     currentUserId: ALEX_ID,
+    currentOrganizerId: PRIYA_ID,
     currentJudgeId: MAYA_ID,
   }
 }

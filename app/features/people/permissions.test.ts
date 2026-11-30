@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest"
 
-import { getRemoveBlockReason, getRoleChangeBlockReason } from "./permissions"
+import { canManageWorkspace, getRemoveBlockReason, getRoleChangeBlockReason } from "./permissions"
 import type { Member } from "./types"
 
 function makeMember(overrides: Partial<Member>): Member {
@@ -8,7 +8,7 @@ function makeMember(overrides: Partial<Member>): Member {
     id: "m1",
     name: "Alex",
     email: "alex@example.com",
-    role: "organizer",
+    role: "admin",
     status: "active",
     invitedAt: "2025-01-01T00:00:00.000Z",
     joinedAt: "2025-01-01T00:00:00.000Z",
@@ -17,7 +17,7 @@ function makeMember(overrides: Partial<Member>): Member {
 }
 
 const alex = makeMember({ id: "alex" })
-const priya = makeMember({ id: "priya", name: "Priya" })
+const priya = makeMember({ id: "priya", name: "Priya", role: "organizer" })
 const judge = makeMember({ id: "judge", role: "judge" })
 
 describe("getRemoveBlockReason", () => {
@@ -25,10 +25,14 @@ describe("getRemoveBlockReason", () => {
     expect(getRemoveBlockReason(alex, [alex, priya], "alex")).toBe("You can't remove yourself.")
   })
 
-  it("blocks removing the last active organizer", () => {
+  it("blocks removing the only active administrator", () => {
     expect(getRemoveBlockReason(alex, [alex, judge], "judge")).toBe(
-      "A workspace needs at least one active organizer.",
+      "A workspace needs at least one active administrator.",
     )
+  })
+
+  it("allows removing an organizer when one administrator remains", () => {
+    expect(getRemoveBlockReason(priya, [alex, priya], "alex")).toBeNull()
   })
 
   it("allows removing another member", () => {
@@ -43,7 +47,25 @@ describe("getRoleChangeBlockReason", () => {
     )
   })
 
+  it("blocks changing your own role, whatever the role", () => {
+    expect(getRoleChangeBlockReason(priya, [alex, priya], "priya")).toBe(
+      "You can't change your own role.",
+    )
+  })
+
+  it("allows changing an organizer's role", () => {
+    expect(getRoleChangeBlockReason(priya, [alex, priya], "alex")).toBeNull()
+  })
+
   it("allows changing a judge's role", () => {
     expect(getRoleChangeBlockReason(judge, [alex, judge], "alex")).toBeNull()
+  })
+})
+
+describe("canManageWorkspace", () => {
+  it("is true only for admin", () => {
+    expect(canManageWorkspace("admin")).toBe(true)
+    expect(canManageWorkspace("organizer")).toBe(false)
+    expect(canManageWorkspace("judge")).toBe(false)
   })
 })
