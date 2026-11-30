@@ -15,6 +15,7 @@ import { Sheet, SheetContent, SheetDescription, SheetTitle } from "~/shadcn/ui/s
 
 import { SUBMISSION_STATUS_TONES, TEAM_STATUS_TONES } from "../../display"
 import ManageTeamDialog from "../ManageTeamDialog"
+import overlayStyles from "../../../components/sheetOverlay.module.css"
 import styles from "./styles.module.css"
 
 const AVATAR_SIZE = 36
@@ -71,7 +72,11 @@ export default function TeamSheet({
   return (
     <>
       <Sheet open={Boolean(team)} onOpenChange={handleOpenChange}>
-        <SheetContent side="right" showCloseButton={false} className={styles.content}>
+        <SheetContent
+          side="right"
+          showCloseButton={false}
+          className={styles.content}
+          overlayClassName={overlayStyles.overlay}>
           {team && (
             <>
               <header className={styles.header}>

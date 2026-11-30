@@ -1,0 +1,11 @@
+/* The designs dim only the page: the sidebar stays visible and nothing is blurred. */
+.overlay {
+  background: var(--sheet-scrim);
+  backdrop-filter: none;
+}
+
+@media (width >= 1024px) {
+  .overlay {
+    left: var(--sidebar-width);
+  }
+}

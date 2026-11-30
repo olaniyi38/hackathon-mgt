@@ -18,6 +18,7 @@ import { Sheet, SheetContent, SheetDescription, SheetTitle } from "~/shadcn/ui/s
 
 import { formatApplied, formatDateTime } from "../../display"
 import RejectDialog from "../RejectDialog"
+import overlayStyles from "../../../components/sheetOverlay.module.css"
 import styles from "./styles.module.css"
 
 const AVATAR_SIZE = 52
@@ -94,7 +95,11 @@ export default function ApplicantSheet({
   return (
     <>
       <Sheet open={Boolean(application)} onOpenChange={handleOpenChange}>
-        <SheetContent side="right" showCloseButton={false} className={styles.content}>
+        <SheetContent
+          side="right"
+          showCloseButton={false}
+          className={styles.content}
+          overlayClassName={overlayStyles.overlay}>
           {application && (
             <>
               <header className={styles.header}>

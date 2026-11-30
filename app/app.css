@@ -170,6 +170,8 @@ body {
   --warning-bg: #fff8eb;
   --warning-border: #fde2a8;
   --sidebar-width: 240px;
+  /* Workspace side-sheet scrim: slate at 25%, measured from the ORG/Hackathon design PNGs. */
+  --sheet-scrim: rgb(15 23 42 / 25%);
   --header-height: 72px;
   --radius-card: 12px;
   --radius-control: 8px;

@@ -51,9 +51,9 @@
   display: flex;
   gap: 12px;
   padding: 14px 16px;
-  border: 1px solid var(--pill-warning-text);
+  border: 1px solid var(--warning-border);
   border-radius: var(--radius-control);
-  background: var(--pill-warning-bg);
+  background: var(--warning-bg);
   color: var(--pill-warning-text);
 }
 
