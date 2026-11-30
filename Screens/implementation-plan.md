@@ -21,7 +21,7 @@ This is the end-to-end process for turning `Screens/` designs into the app. **Re
 
 ## Global decisions
 
-- **Roles:** `admin` (Administrator, signed in as Alex Morgan) sees the whole Admin folder; `organizer` (Priya Shah) runs events: Dashboard and Events only, no Company settings or Organizer access; `judge` is unchanged. `Screens/Organizer` duplicates Admin pixel for pixel.
+- **Roles:** `admin` (Administrator, signed in as Alex Morgan) sees the whole Admin folder; `organizer` (Priya Shah) runs events: Dashboard and Events only, no Company settings or Organizer access; `judge` is unchanged. `Screens/ORG` is the Organizer source of truth; `Screens/Organizer` is obsolete (a copy of Admin).
 - **Data:** a mock store in localStorage (`app/services/mockStore`), behind typed services and TanStack Query hooks.
 - **Login:** none for now. The header role select switches roles, and the account menu has "Reset demo data".
 - **Missing designs:** build them in the same visual language and mark them as inferred in the plan.
@@ -36,6 +36,7 @@ This is the end-to-end process for turning `Screens/` designs into the app. **Re
 | Admin            | ✅               | ✅ [plan](Admin/plan.md)              | ✅          | ✅        | ✅       | see git log |
 | Hackathon design | ✅               | ✅ [plan](Hackathon%20design/plan.md) | ✅          | ✅        | ✅       | see git log |
 | Judge            | ✅               | ✅ [plan](Judge/plan.md)              | ✅          | ✅        | ✅       | see git log |
+| ORG (Organizer)  | ✅               | ✅ [plan](ORG/plan.md)                | ✅          | ✅        | ✅       | see git log |
 
 ## Issue resolutions
 
@@ -56,6 +57,20 @@ This is the end-to-end process for turning `Screens/` designs into the app. **Re
 | The "Administrator" label                                      | Rendered as the `admin` role, labelled Administrator.                                                             |
 | Admin vs Organizer                                             | Identical PNGs; Administrator renders the Admin folder as designed, Organizer is limited to Dashboard and Events. |
 | Event status vs phase                                          | Status is derived from `publishedAt` and the dates: Draft, Published, Ongoing, Completed.                         |
+
+### ORG
+
+| Issue                                                                                                        | Resolution                                                                                                                                                                                                       |
+| ------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| The header select reads "Administrator" on 13 ORG screens, and the footer reads "Alex Morgan, Administrator" | Design slips. The select and footer follow the active role (Organizer, Priya Shah).                                                                                                                              |
+| "Your events": events have no owner field                                                                    | No ownership model. Organizers share the workspace, so "Your events" are all events that aren't completed. Subtitle "The events you manage."                                                                     |
+| The completed event is missing from the list and the stat                                                    | The Events stat and "Your events" cover draft, published and ongoing events. Completed events stay on /events.                                                                                                   |
+| Aggregate attention rows need one link target                                                                | Counts are summed across live events. The button opens the tab of the event contributing most (or the nearest deadline for row 3). Rows with zero are hidden; when nothing is left, show "You're all caught up." |
+| "Submissions due" is a duration                                                                              | The nearest future submissions deadline across live events: "Today", "1 day", "N days", or "None" when no deadline is open.                                                                                      |
+| "Not yet assigned to judges"                                                                                 | Submitted or late submissions with no judge assignment. Links to the Judging tab.                                                                                                                                |
+| The stats and attention rows must agree                                                                      | Computed together by one pure function.                                                                                                                                                                          |
+| "Admin actions to be confirmed" NOTE and the disabled Manage team on the team sheet                          | A design note, so not built. Manage team stays enabled.                                                                                                                                                          |
+| Artboard heights (1607, 1032, 1278)                                                                          | Canvas artifacts; ignored.                                                                                                                                                                                       |
 
 ### Hackathon design
 

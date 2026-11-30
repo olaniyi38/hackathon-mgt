@@ -56,6 +56,7 @@ function useInvalidateJudging(eventId: string) {
   return () => {
     queryClient.invalidateQueries({ queryKey: queryKeys.judging.assignments(eventId) })
     queryClient.invalidateQueries({ queryKey: queryKeys.judging.scores(eventId) })
+    queryClient.invalidateQueries({ queryKey: queryKeys.dashboard.all })
   }
 }
 

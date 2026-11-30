@@ -107,6 +107,29 @@
   text-decoration: none;
 }
 
+/* Organizer dashboard: larger type and taller rows, as designed in Screens/ORG. */
+.comfortable .subtitle {
+  font-size: 16px;
+}
+
+.comfortable .table th {
+  font-size: 16px;
+}
+
+.comfortable .table td {
+  height: 77px;
+  font-size: 16px;
+}
+
+.comfortable .dates {
+  font-size: 16px;
+}
+
+.comfortable .footer a {
+  height: 44px;
+  font-size: 16px;
+}
+
 @media (width < 640px) {
   .card {
     padding: 16px;

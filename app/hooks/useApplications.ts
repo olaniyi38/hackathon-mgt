@@ -20,7 +20,7 @@ export function useDecideApplications(eventId: string) {
       queryClient.invalidateQueries({ queryKey: queryKeys.teams.list(eventId) })
       queryClient.invalidateQueries({ queryKey: queryKeys.submissions.list(eventId) })
       queryClient.invalidateQueries({ queryKey: queryKeys.judging.assignments(eventId) })
-      queryClient.invalidateQueries({ queryKey: queryKeys.dashboard.summary })
+      queryClient.invalidateQueries({ queryKey: queryKeys.dashboard.all })
     },
   })
 }

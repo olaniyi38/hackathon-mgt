@@ -49,7 +49,7 @@ export function useCreateEvent() {
     onSuccess: (created) => {
       queryClient.setQueryData(queryKeys.events.detail(created.id), created)
       queryClient.invalidateQueries({ queryKey: queryKeys.events.list })
-      queryClient.invalidateQueries({ queryKey: queryKeys.dashboard.summary })
+      queryClient.invalidateQueries({ queryKey: queryKeys.dashboard.all })
       navigate(getSetupPath(created.id, SETUP_DETAILS_PATH))
     },
     onError: (error: Error) => {
@@ -71,7 +71,7 @@ export function useUpdateEventDraft() {
     onSuccess: (updated: HackathonEvent) => {
       queryClient.setQueryData(queryKeys.events.detail(updated.id), updated)
       queryClient.invalidateQueries({ queryKey: queryKeys.events.list })
-      queryClient.invalidateQueries({ queryKey: queryKeys.dashboard.summary })
+      queryClient.invalidateQueries({ queryKey: queryKeys.dashboard.all })
     },
   })
 }
@@ -84,7 +84,7 @@ export function usePublishEvent() {
     onSuccess: (published: HackathonEvent) => {
       queryClient.setQueryData(queryKeys.events.detail(published.id), published)
       queryClient.invalidateQueries({ queryKey: queryKeys.events.list })
-      queryClient.invalidateQueries({ queryKey: queryKeys.dashboard.summary })
+      queryClient.invalidateQueries({ queryKey: queryKeys.dashboard.all })
     },
     onError: (error: Error) => {
       toast.error(error.message)

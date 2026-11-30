@@ -1,5 +1,9 @@
 import type { HackathonEvent } from "~/features/events/types"
 import { getEventStatus } from "~/features/events/status"
+import {
+  buildOrganizerDashboard,
+  type OrganizerDashboard,
+} from "~/features/events/organizerDashboard"
 import type { Member, MemberRole } from "~/features/people/types"
 
 import { readStore, simulateRequest } from "../mockStore/store"
@@ -69,5 +73,23 @@ export function getDashboardSummary(): Promise<DashboardSummary> {
       recentPeople,
       recentEvents,
     }
+  })
+}
+
+/**
+ * Computes the organizer dashboard from the store.
+ * @return Promise of the organizer dashboard.
+ */
+export function getOrganizerDashboard(): Promise<OrganizerDashboard> {
+  return simulateRequest(() => {
+    const { events, applications, teams, submissions, assignments } = readStore()
+    return buildOrganizerDashboard({
+      events,
+      applications,
+      teams,
+      submissions,
+      assignments,
+      now: new Date(),
+    })
   })
 }

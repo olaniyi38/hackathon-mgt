@@ -9,10 +9,9 @@ const PERSON_AVATAR_SIZE = 40
 
 interface PeopleCardProps {
   members: Member[]
-  canManageWorkspace: boolean
 }
 
-export default function PeopleCard({ members, canManageWorkspace }: PeopleCardProps) {
+export default function PeopleCard({ members }: PeopleCardProps) {
   const now = new Date()
 
   return (
@@ -36,9 +35,7 @@ export default function PeopleCard({ members, canManageWorkspace }: PeopleCardPr
           )
         })}
       </ul>
-      {canManageWorkspace && (
-        <OutlineLinkButton to="/organizer-access">Manage access</OutlineLinkButton>
-      )}
+      <OutlineLinkButton to="/organizer-access">Manage access</OutlineLinkButton>
     </section>
   )
 }

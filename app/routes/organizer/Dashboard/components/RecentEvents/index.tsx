@@ -12,21 +12,33 @@ import styles from "./styles.module.css"
 
 const ARROW_ICON_SIZE = 14
 
+type RecentEventsDensity = "compact" | "comfortable"
+
 interface RecentEventsProps {
+  title: string
+  subtitle: string
   events: HackathonEvent[]
+  density?: RecentEventsDensity
 }
 
-export default function RecentEvents({ events }: RecentEventsProps) {
+export default function RecentEvents({
+  title,
+  subtitle,
+  events,
+  density = "compact",
+}: RecentEventsProps) {
   const now = new Date()
+  const cardClassName =
+    density === "comfortable" ? `${styles.card} ${styles.comfortable}` : styles.card
   const rows = events.map((event) => {
     const status = getEventStatus(event, now)
     return { event, status, action: getEventAction(event, status) }
   })
 
   return (
-    <section className={styles.card}>
-      <h2 className={styles.title}>Recent events</h2>
-      <p className={styles.subtitle}>Pick up where your company left off.</p>
+    <section className={cardClassName}>
+      <h2 className={styles.title}>{title}</h2>
+      <p className={styles.subtitle}>{subtitle}</p>
       <table className={styles.table}>
         <thead>
           <tr>

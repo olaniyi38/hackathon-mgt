@@ -26,6 +26,8 @@ export const queryKeys = {
     detail: ["company", "detail"] as const,
   },
   dashboard: {
+    all: ["dashboard"] as const,
     summary: ["dashboard", "summary"] as const,
+    organizer: ["dashboard", "organizer"] as const,
   },
 }

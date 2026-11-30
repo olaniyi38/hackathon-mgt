@@ -24,7 +24,7 @@ function useInvalidatePeople() {
 
   return () => {
     queryClient.invalidateQueries({ queryKey: queryKeys.people.list })
-    queryClient.invalidateQueries({ queryKey: queryKeys.dashboard.summary })
+    queryClient.invalidateQueries({ queryKey: queryKeys.dashboard.all })
     queryClient.invalidateQueries({ queryKey: queryKeys.events.all })
   }
 }

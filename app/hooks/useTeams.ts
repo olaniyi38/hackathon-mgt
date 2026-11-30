@@ -23,6 +23,7 @@ function useInvalidateTeams(eventId: string) {
   return () => {
     queryClient.invalidateQueries({ queryKey: queryKeys.teams.list(eventId) })
     queryClient.invalidateQueries({ queryKey: queryKeys.applications.list(eventId) })
+    queryClient.invalidateQueries({ queryKey: queryKeys.dashboard.all })
   }
 }
 
