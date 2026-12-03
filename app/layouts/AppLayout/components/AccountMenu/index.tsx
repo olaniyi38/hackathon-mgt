@@ -4,6 +4,7 @@ import toast from "react-hot-toast"
 import { useNavigate } from "react-router"
 
 import { useSession } from "~/context/SessionContext"
+import { getRoleHomePath } from "~/features/people/permissions"
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -35,7 +36,7 @@ export default function AccountMenu({ trigger, side = "bottom" }: AccountMenuPro
     resetStore()
     queryClient.resetQueries()
     toast.success(RESET_SUCCESS_MESSAGE)
-    navigate("/")
+    navigate(getRoleHomePath(session.role))
   }
 
   return (

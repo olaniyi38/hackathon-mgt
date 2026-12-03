@@ -2,12 +2,12 @@ import { createContext, useCallback, useContext, useMemo, useState, type ReactNo
 import { useNavigate } from "react-router"
 
 import { ROLE_LABELS, type Member, type MemberRole } from "~/features/people/types"
+import { getRoleHomePath } from "~/features/people/permissions"
 import { useMembersQuery } from "~/hooks/usePeople"
 import { readStore } from "~/services/mockStore/store"
 
 export const ROLE_STORAGE_KEY = "hackathon-mgt.role"
 export const DEFAULT_ROLE: MemberRole = "admin"
-const HOME_PATH = "/"
 
 interface SessionValue {
   role: MemberRole
@@ -75,7 +75,7 @@ export function SessionProvider({ children }: SessionProviderProps) {
     (nextRole: MemberRole) => {
       setRoleState(nextRole)
       saveRole(nextRole)
-      navigate(HOME_PATH)
+      navigate(getRoleHomePath(nextRole))
     },
     [navigate],
   )

@@ -72,3 +72,18 @@ export function getRoleChangeBlockReason(
 export function canManageWorkspace(role: MemberRole): boolean {
   return role === "admin"
 }
+
+const HOME_PATH_BY_ROLE: Record<MemberRole, string> = {
+  admin: "/dashboard",
+  organizer: "/dashboard",
+  judge: "/assignments",
+}
+
+/**
+ * Resolves the default workspace route for a staff role.
+ * @param role - Staff member role.
+ * @return The workspace landing path for that role.
+ */
+export function getRoleHomePath(role: MemberRole): string {
+  return HOME_PATH_BY_ROLE[role]
+}

@@ -1,6 +1,11 @@
 import { describe, expect, it } from "vitest"
 
-import { canManageWorkspace, getRemoveBlockReason, getRoleChangeBlockReason } from "./permissions"
+import {
+  canManageWorkspace,
+  getRemoveBlockReason,
+  getRoleChangeBlockReason,
+  getRoleHomePath,
+} from "./permissions"
 import type { Member } from "./types"
 
 function makeMember(overrides: Partial<Member>): Member {
@@ -67,5 +72,13 @@ describe("canManageWorkspace", () => {
     expect(canManageWorkspace("admin")).toBe(true)
     expect(canManageWorkspace("organizer")).toBe(false)
     expect(canManageWorkspace("judge")).toBe(false)
+  })
+})
+
+describe("getRoleHomePath", () => {
+  it("routes admins and organizers to the dashboard and judges to assignments", () => {
+    expect(getRoleHomePath("admin")).toBe("/dashboard")
+    expect(getRoleHomePath("organizer")).toBe("/dashboard")
+    expect(getRoleHomePath("judge")).toBe("/assignments")
   })
 })

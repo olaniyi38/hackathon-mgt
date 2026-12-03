@@ -25,7 +25,9 @@ export default function Sidebar({ onNavigate }: SidebarProps) {
 
   return (
     <div className={styles.sidebar}>
-      <div className={styles.brand}>{BRAND_NAME}</div>
+      <Link to="/" className={styles.brand} onClick={onNavigate}>
+        {BRAND_NAME}
+      </Link>
       <nav className={styles.nav} aria-label="Main">
         {items.map((item) => {
           const isActive = isNavigationItemActive(location.pathname, item.path)

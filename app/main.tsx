@@ -46,8 +46,8 @@ import SubmissionDetail from "./routes/organizer/EventWorkspace/SubmissionDetail
 import WorkspaceOverview from "./routes/organizer/EventWorkspace/Overview"
 import NotFound from "./routes/shared/NotFound"
 import type { MemberRole } from "./features/people/types"
+import Landing from "./routes/shared/Landing"
 import RequireRole from "./routes/shared/RequireRole"
-import RoleHome from "./routes/shared/RoleHome"
 
 const queryClient = new QueryClient({
   defaultOptions: { queries: { refetchOnWindowFocus: false, retry: false } },
@@ -76,7 +76,7 @@ const router = createBrowserRouter([
     Component: RootLayout,
     ErrorBoundary: RouteErrorBoundary,
     children: [
-      { path: "/", Component: RoleHome },
+      { path: "/", Component: Landing },
       {
         Component: AppLayout,
         ErrorBoundary: RouteErrorBoundary,
