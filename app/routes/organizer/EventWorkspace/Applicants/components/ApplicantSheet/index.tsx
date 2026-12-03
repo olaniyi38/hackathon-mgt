@@ -30,12 +30,14 @@ const STATUS_TONES: Record<ApplicationStatus, StatusPillTone> = {
   pending: "warning",
   approved: "success",
   rejected: "neutral",
+  withdrawn: "neutral",
 }
 
 const ACTION_LABELS: Record<DecisionAction, string> = {
   submitted: "Application submitted",
   approved: "Approved",
   rejected: "Rejected",
+  withdrawn: "Withdrawn",
 }
 
 interface ApplicantSheetProps {
@@ -195,7 +197,7 @@ export default function ApplicantSheet({
                       {APPLICATION_STATUS_LABELS[decided.status]} on{" "}
                       {formatDateTime(decisionEntry?.at ?? decided.appliedAt).split(" at ")[0]}
                     </p>
-                    {decided.status === "approved" ? (
+                    {decided.status === "withdrawn" ? null : decided.status === "approved" ? (
                       <Button
                         type="button"
                         variant="outline"

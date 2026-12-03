@@ -13,6 +13,7 @@ export interface Score {
   /** Keyed by criterion id. */
   criterionScores: Record<string, number>
   comment: string
+  participantFeedback?: string
   status: ScoreStatus
   updatedAt: string
 }

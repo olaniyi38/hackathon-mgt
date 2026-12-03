@@ -1,12 +1,13 @@
+import { useQuery } from "@tanstack/react-query"
 import { CalendarDays, ChevronLeft, ExternalLink } from "lucide-react"
 import { Link } from "react-router"
 
 import StatusPill from "~/components/StatusPill"
 import { formatEventDates } from "~/features/events/format"
 import { EVENT_PHASE_LABELS, getEventPhase } from "~/features/events/phase"
-import { getPublicEventUrl, PUBLIC_URL_PROTOCOL } from "~/features/events/publicUrl"
+import { getParticipantJoinUrl, participantKeys } from "~/features/participant/routes"
 import type { HackathonEvent } from "~/features/events/types"
-import { useCompanyQuery } from "~/hooks/useCompany"
+import { getParticipantJoinCode } from "~/services/participant/shared"
 
 import { PHASE_TONES } from "../../phaseTone"
 import WorkspaceTabs from "../WorkspaceTabs"
@@ -21,10 +22,15 @@ interface EventHeaderCardProps {
 }
 
 export default function EventHeaderCard({ event, now }: EventHeaderCardProps) {
-  const companyQuery = useCompanyQuery()
-  const company = companyQuery.data
+  const joinCode = useQuery({
+    queryKey: participantKeys.joinCode(event.id),
+    queryFn: () => getParticipantJoinCode(event.id),
+    enabled: Boolean(event.publishedAt),
+  })
   const phase = getEventPhase(event, now)
-  const publicUrl = company ? `${PUBLIC_URL_PROTOCOL}${getPublicEventUrl(company, event)}` : null
+  const publicUrl = joinCode.data
+    ? getParticipantJoinUrl(window.location.origin, joinCode.data)
+    : null
 
   return (
     <header className={styles.card}>

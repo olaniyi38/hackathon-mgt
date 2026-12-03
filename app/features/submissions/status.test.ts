@@ -31,7 +31,12 @@ describe("getSubmissionStatus", () => {
     expect(getSubmissionStatus(undefined, event)).toBe("not_started")
     expect(
       getSubmissionStatus(
-        { ...submission, description: "", links: { ...submission.links, demo: null } },
+        {
+          ...submission,
+          projectName: "",
+          description: "",
+          links: { ...submission.links, demo: null },
+        },
         event,
       ),
     ).toBe("not_started")
@@ -42,6 +47,22 @@ describe("getSubmissionStatus", () => {
     expect(getSubmissionStatus({ ...submission, submittedAt: "2025-10-12T17:14:00Z" }, event)).toBe(
       "late",
     )
+  })
+
+  it("recognizes title-only and custom-only projects", () => {
+    const titleOnly = { ...submission, description: "", links: { ...submission.links, demo: null } }
+    expect(getSubmissionStatus(titleOnly, event)).toBe("draft")
+    expect(
+      getSubmissionStatus(
+        {
+          ...titleOnly,
+          projectName: "",
+          customFields: { r4: "Pitch deck" },
+          submittedAt: "2025-10-12T16:59:00Z",
+        },
+        event,
+      ),
+    ).toBe("submitted")
   })
 })
 

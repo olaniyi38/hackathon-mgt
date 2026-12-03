@@ -41,6 +41,7 @@ interface ScoreFormProps {
 interface ScoreFormValues {
   scores: Record<string, string>
   comment: string
+  participantFeedback: string
 }
 
 /**
@@ -58,7 +59,11 @@ function ScoreForm({ row, judgeId }: ScoreFormProps) {
   const isSubmitted = score?.status === "submitted"
   const saveScore = useSaveScore(judgeId, event.id)
   const initialValues = useMemo<ScoreFormValues>(
-    () => ({ scores: toScoreInputs(score?.criterionScores ?? {}), comment: score?.comment ?? "" }),
+    () => ({
+      scores: toScoreInputs(score?.criterionScores ?? {}),
+      comment: score?.comment ?? "",
+      participantFeedback: score?.participantFeedback ?? "",
+    }),
     [score],
   )
   const { values, handleChange, handleValueChange } = useFormFields<ScoreFormValues>(initialValues)
@@ -88,6 +93,7 @@ function ScoreForm({ row, judgeId }: ScoreFormProps) {
           assignmentId: assignment.id,
           criterionScores: pickValidScores(draftScores, draftErrors),
           comment: draft.comment,
+          participantFeedback: draft.participantFeedback,
           status: "draft",
         },
         {
@@ -119,15 +125,17 @@ function ScoreForm({ row, judgeId }: ScoreFormProps) {
     handleValueChange("scores", nextScores)
 
     if (shouldAutosave) {
-      autosave.call({ scores: nextScores, comment: values.comment })
+      autosave.call({ ...values, scores: nextScores })
     }
   }
 
   const handleCommentChange = (event: React.ChangeEvent<HTMLTextAreaElement>) => {
+    const field = event.currentTarget.name
+    const text = event.currentTarget.value
     handleChange(event)
 
     if (shouldAutosave) {
-      autosave.call({ scores: values.scores, comment: event.target.value })
+      autosave.call({ ...values, [field]: text })
     }
   }
 
@@ -157,6 +165,7 @@ function ScoreForm({ row, judgeId }: ScoreFormProps) {
         assignmentId: assignment.id,
         criterionScores: numericScores,
         comment: values.comment,
+        participantFeedback: values.participantFeedback,
         status: "submitted",
       },
       {
@@ -239,6 +248,20 @@ function ScoreForm({ row, judgeId }: ScoreFormProps) {
               rows={4}
               maxLength={COMMENT_MAX_LENGTH}
               value={values.comment}
+              disabled={!canEdit}
+              className={styles.comment}
+              onChange={handleCommentChange}
+            />
+            <label className={styles.commentLabel} htmlFor="participant-feedback">
+              Feedback for participants (optional)
+            </label>
+            <p>The organizer can choose to share this feedback when publishing results.</p>
+            <Textarea
+              id="participant-feedback"
+              name="participantFeedback"
+              rows={4}
+              maxLength={COMMENT_MAX_LENGTH}
+              value={values.participantFeedback}
               disabled={!canEdit}
               className={styles.comment}
               onChange={handleCommentChange}

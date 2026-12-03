@@ -1,0 +1,85 @@
+.page {
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 40px 24px 72px;
+  display: grid;
+  gap: 24px;
+  color: var(--text-body);
+}
+.page > a {
+  color: var(--blue-600);
+  font-weight: 600;
+}
+.heading {
+  display: grid;
+  gap: 8px;
+}
+.heading h1 {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--navy-900);
+}
+.heading p,
+.card p {
+  color: var(--text-muted);
+}
+.form {
+  display: grid;
+  gap: 22px;
+}
+.card {
+  display: grid;
+  gap: 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  padding: 24px;
+  background: var(--card);
+}
+.card h2 {
+  color: var(--navy-900);
+  font-size: 18px;
+  font-weight: 700;
+}
+.card ul {
+  list-style: disc;
+  padding-left: 20px;
+}
+.field {
+  display: grid;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.select {
+  width: 100%;
+  height: 40px;
+  padding: 0 12px;
+  border: 1px solid var(--border-input);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+}
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+}
+@media (max-width: 640px) {
+  .page {
+    padding: 24px 16px 48px;
+  }
+  .card {
+    padding: 20px;
+  }
+  .actions {
+    flex-wrap: wrap;
+  }
+}
+
+.primary {
+  background: var(--identiko-primary);
+  color: var(--primary-foreground);
+}
+
+.primary:hover {
+  background: var(--navy-900);
+}

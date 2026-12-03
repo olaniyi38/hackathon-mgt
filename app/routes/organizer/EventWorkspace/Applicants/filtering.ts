@@ -27,7 +27,7 @@ export interface Page<T> {
  * @return A valid filter, defaulting to "all".
  */
 export function parseStatusFilter(raw: string | null): ApplicantStatusFilter {
-  const known = raw === "pending" || raw === "approved" || raw === "rejected"
+  const known = raw === "pending" || raw === "approved" || raw === "rejected" || raw === "withdrawn"
   return known ? raw : STATUS_FILTER_ALL
 }
 

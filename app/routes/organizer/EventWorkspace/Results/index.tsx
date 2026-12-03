@@ -14,11 +14,12 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "~
 import WorkspaceCard from "../components/WorkspaceCard"
 import { useWorkspaceEvent } from "../context"
 import LeaderboardTable, { type LeaderboardRow } from "./components/LeaderboardTable"
+import ParticipantPublicationCard from "./components/ParticipantPublicationCard"
 import styles from "./styles.module.css"
 
 const ALL_TRACKS = "all"
 const RELEASED_FORMAT = "MMM d, yyyy"
-const UNRELEASED_MESSAGE = "Results are visible to organizers only until you release scores."
+const UNRELEASED_MESSAGE = "Release scores after judging, then publish outcomes to participants."
 
 export default function Results() {
   const { event } = useWorkspaceEvent()
@@ -78,7 +79,7 @@ export default function Results() {
 
   const releasedAt = event.scoresReleasedAt
   const banner = releasedAt
-    ? `Scores released ${formatUtcTimestamp(releasedAt, RELEASED_FORMAT)}. Teams can now see their results.`
+    ? `Scores released ${formatUtcTimestamp(releasedAt, RELEASED_FORMAT)}. Participant publication is managed separately.`
     : UNRELEASED_MESSAGE
   const BannerIcon = releasedAt ? CircleCheck : Info
   const bannerClass = releasedAt ? styles.bannerSuccess : styles.bannerInfo
@@ -89,6 +90,7 @@ export default function Results() {
         <BannerIcon size={18} aria-hidden="true" />
         <span>{banner}</span>
       </div>
+      <ParticipantPublicationCard key={event.id} event={event} />
       <WorkspaceCard title="Leaderboard" action={<ReleaseScoresButton event={event} />}>
         <div className={styles.filters}>
           <Select items={trackItems} value={trackId} onValueChange={handleTrackChange}>

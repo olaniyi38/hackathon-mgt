@@ -1,10 +1,12 @@
+import { useQuery } from "@tanstack/react-query"
 import { Check, Copy, Link as LinkIcon } from "lucide-react"
 import { useCallback, useEffect, useRef, useState } from "react"
 import toast from "react-hot-toast"
 import { Link, Navigate, useParams } from "react-router"
 
 import QueryError from "~/components/QueryError"
-import { getPublicEventUrl, PUBLIC_URL_PROTOCOL } from "~/features/events/publicUrl"
+import { getParticipantJoinUrl, participantKeys } from "~/features/participant/routes"
+import { getParticipantJoinCode } from "~/services/participant/shared"
 import { useCompanyQuery } from "~/hooks/useCompany"
 import { getSetupPath, useEventQuery } from "~/hooks/useEvents"
 import { Button } from "~/shadcn/ui/button"
@@ -29,6 +31,14 @@ export default function EventPublished() {
   const resetTimer = useRef<number | undefined>(undefined)
   const event = eventQuery.data
   const company = companyQuery.data
+  const joinCode = useQuery({
+    queryKey: participantKeys.joinCode(eventId ?? ""),
+    queryFn: () => getParticipantJoinCode(eventId ?? ""),
+    enabled: Boolean(event?.publishedAt),
+  })
+  const publicUrl = joinCode.data
+    ? getParticipantJoinUrl(window.location.origin, joinCode.data)
+    : ""
 
   useEffect(() => {
     return () => {
@@ -37,14 +47,12 @@ export default function EventPublished() {
   }, [])
 
   const handleCopy = useCallback(() => {
-    if (!event || !company) {
+    if (!publicUrl) {
       return
     }
 
-    const link = `${PUBLIC_URL_PROTOCOL}${getPublicEventUrl(company, event)}`
-
     navigator.clipboard
-      .writeText(link)
+      .writeText(publicUrl)
       .then(() => {
         toast.success(COPY_SUCCESS_MESSAGE)
         setCopied(true)
@@ -56,7 +64,7 @@ export default function EventPublished() {
       .catch(() => {
         toast.error(COPY_ERROR_MESSAGE)
       })
-  }, [company, event])
+  }, [publicUrl])
 
   if (eventQuery.isError || companyQuery.isError) {
     return <QueryError message={LOAD_ERROR_MESSAGE} onRetry={eventQuery.refetch} />
@@ -71,7 +79,7 @@ export default function EventPublished() {
   }
 
   const copyLabel = copied ? "Copied" : "Copy"
-  const publicUrl = getPublicEventUrl(company, event)
+  const linkLabel = joinCode.isError ? "Join link unavailable" : "Loading join link…"
 
   return (
     <div className={styles.card}>
@@ -84,8 +92,13 @@ export default function EventPublished() {
       </p>
       <div className={styles.linkField}>
         <LinkIcon size={ICON_SIZE} className={styles.linkIcon} aria-hidden="true" />
-        <span className={styles.url}>{publicUrl}</span>
-        <Button type="button" variant="outline" className={styles.copy} onClick={handleCopy}>
+        <span className={styles.url}>{publicUrl || linkLabel}</span>
+        <Button
+          type="button"
+          variant="outline"
+          className={styles.copy}
+          disabled={!publicUrl}
+          onClick={handleCopy}>
           <Copy size={ICON_SIZE - 2} aria-hidden="true" />
           {copyLabel}
         </Button>

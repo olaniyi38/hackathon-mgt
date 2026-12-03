@@ -25,11 +25,20 @@ const LABEL_EXTRA_FILE = "extra file"
 /**
  * Checks whether any content has been entered for a submission.
  * @param submission - Submission to inspect.
- * @return True when there is a description or at least one link.
+ * @return True when the draft contains any project detail.
  */
 function hasContent(submission: Submission): boolean {
   const hasLink = Object.values(submission.links).some(Boolean)
-  return submission.description.trim().length > 0 || hasLink
+  const hasCustomField = Object.values(submission.customFields).some((value) =>
+    Boolean(value.trim()),
+  )
+  return Boolean(
+    submission.projectName.trim() ||
+    submission.trackId ||
+    submission.description.trim() ||
+    hasLink ||
+    hasCustomField,
+  )
 }
 
 /**
@@ -42,12 +51,12 @@ export function getSubmissionStatus(
   submission: Submission | undefined,
   event: Pick<HackathonEvent, "deadlines">,
 ): SubmissionStatus {
-  if (!submission || !hasContent(submission)) {
+  if (!submission) {
     return "not_started"
   }
 
   if (!submission.submittedAt) {
-    return "draft"
+    return hasContent(submission) ? "draft" : "not_started"
   }
 
   const deadline = getEventDeadlineInstant(event, "submissions")

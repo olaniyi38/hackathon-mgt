@@ -82,7 +82,8 @@ export default function ReleaseScoresButton({ event }: ReleaseScoresButtonProps)
         <DialogContent className={styles.dialog}>
           <DialogTitle className={styles.title}>Release scores?</DialogTitle>
           <DialogDescription className={styles.description}>
-            Teams and judges will see final results. This can&apos;t be undone.
+            This finalizes scoring. Use Publish results on the Results page to share outcomes with
+            participants.
           </DialogDescription>
           <div className={styles.actions}>
             <Button

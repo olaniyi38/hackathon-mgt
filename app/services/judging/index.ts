@@ -183,6 +183,7 @@ export interface SaveScoreInput {
   assignmentId: string
   criterionScores: Record<string, number>
   comment: string
+  participantFeedback?: string
   status: ScoreStatus
 }
 
@@ -305,6 +306,10 @@ export function saveScore(input: SaveScoreInput): Promise<Score> {
       assignmentId: input.assignmentId,
       criterionScores: input.criterionScores,
       comment: input.comment.slice(0, MAX_COMMENT_LENGTH),
+      participantFeedback: (input.participantFeedback ?? existing?.participantFeedback ?? "").slice(
+        0,
+        MAX_COMMENT_LENGTH,
+      ),
       status: input.status,
       updatedAt: new Date().toISOString(),
     }

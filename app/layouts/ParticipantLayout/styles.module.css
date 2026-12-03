@@ -1,0 +1,94 @@
+.shell {
+  min-height: 100dvh;
+  background: var(--page-bg);
+  color: var(--text-body);
+}
+
+.header {
+  border-bottom: 1px solid var(--border-subtle);
+  background: var(--surface);
+}
+
+.headerInner {
+  display: flex;
+  min-height: var(--header-height);
+  width: min(100% - 2rem, 71rem);
+  margin: auto;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.brand {
+  display: flex;
+  flex-direction: column;
+  color: var(--text-heading);
+  font-size: 1.45rem;
+  font-weight: 750;
+}
+
+.brand span {
+  color: var(--text-muted);
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+
+.account {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+}
+
+.notice {
+  margin: 2rem auto;
+  text-align: center;
+}
+
+.nav {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  align-items: center;
+  color: var(--text-heading);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.badge {
+  margin-inline-start: 0.25rem;
+  padding: 0.125rem 0.35rem;
+  border-radius: 1rem;
+  color: var(--pill-info-text);
+  background: var(--pill-info-bg);
+}
+
+@media (max-width: 540px) {
+  .headerInner {
+    flex-wrap: wrap;
+    padding: 0.5rem 0;
+    gap: 0.5rem;
+  }
+  .account {
+    width: 100%;
+    justify-content: space-between;
+    flex-wrap: wrap;
+  }
+}
+
+.eventContext {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem;
+  width: min(100% - 2rem, 71rem);
+  margin: 0 auto;
+  padding: 0.5rem 0 0.75rem;
+  color: var(--text-heading);
+  font-size: 0.875rem;
+  overflow-wrap: anywhere;
+}
+
+.eventContext a {
+  color: var(--blue-600);
+  font-weight: 600;
+}

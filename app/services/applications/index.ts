@@ -1,15 +1,17 @@
-import type { Application, ApplicationStatus } from "~/features/applications/types"
+import type { Application } from "~/features/applications/types"
 
 import { removeApplicantFromTeams } from "../mockStore/cascade"
 import { readStore, simulateRequest, writeStore } from "../mockStore/store"
 import type { StoreState } from "../mockStore/types"
+import { blockParticipantInvitesForApplication } from "../participant/invitationBlocks"
+import { activateAcceptedTeamInvite } from "../participant/teams"
 
 export const NO_APPLICATIONS_MESSAGE = "Select at least one application."
 const UNKNOWN_ACTOR = "Organizer"
 
 export interface DecideApplicationsInput {
   ids: string[]
-  decision: Exclude<ApplicationStatus, "pending">
+  decision: "approved" | "rejected"
   reason: string | null
 }
 
@@ -52,6 +54,12 @@ export function decideApplications(input: DecideApplicationsInput): Promise<Appl
     const at = new Date().toISOString()
 
     const next = writeStore((state) => {
+      const selectedWithdrawn = state.applications.some(
+        (application) => ids.has(application.id) && application.status === "withdrawn",
+      )
+      if (selectedWithdrawn) {
+        throw new Error("A withdrawn application cannot be approved or rejected.")
+      }
       const actorName = getActorName(state)
       let updated: StoreState = {
         ...state,
@@ -75,8 +83,18 @@ export function decideApplications(input: DecideApplicationsInput): Promise<Appl
         }),
       }
 
+      if (input.decision === "approved") {
+        for (const id of ids) {
+          updated = activateAcceptedTeamInvite(updated, id)
+        }
+      }
+
       if (input.decision === "rejected") {
         for (const id of ids) {
+          const application = updated.applications.find((row) => row.id === id)
+          if (application) {
+            updated = blockParticipantInvitesForApplication(updated, application, "rejected", at)
+          }
           updated = removeApplicantFromTeams(updated, id)
         }
       }

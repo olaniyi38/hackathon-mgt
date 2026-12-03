@@ -725,6 +725,13 @@ export function createSeedState(now: Date): StoreState {
 
   return {
     version: STORE_VERSION,
+    participantAccounts: [],
+    participantDrafts: [],
+    participantSessionAccountId: null,
+    participantJoinCodes: {},
+    participantResults: [],
+    participantReadNotifications: {},
+    participantTeamInvitations: [],
     company: { ...SEED_COMPANY },
     members: createSeedMembers(now),
     events,

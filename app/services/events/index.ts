@@ -1,6 +1,6 @@
 import { createEmptyEvent } from "~/features/events/defaults"
 import { slugify } from "~/features/events/slug"
-import { canPublish } from "~/features/events/setupValidation"
+import { canPublish, validateModules, ERROR_KEYS } from "~/features/events/setupValidation"
 import type { HackathonEvent } from "~/features/events/types"
 
 import { deleteEventCascade, removeAssignmentsWhere } from "../mockStore/cascade"
@@ -102,6 +102,12 @@ export function updateEventDraft(id: string, patch: EventDraftPatch): Promise<Ha
         }
 
         updated = { ...event, ...patch, updatedAt }
+        if (patch.developerDocs) {
+          const error = validateModules(updated)[ERROR_KEYS.docUrl]
+          if (error) {
+            throw new Error(error)
+          }
+        }
         return updated
       }),
     }))
@@ -142,7 +148,17 @@ export function publishEvent(id: string): Promise<HackathonEvent> {
 }
 
 export type PublishedEventPatch = Partial<
-  Pick<HackathonEvent, "name" | "description" | "startDate" | "endDate" | "deadlines" | "judgeIds">
+  Pick<
+    HackathonEvent,
+    | "name"
+    | "description"
+    | "startDate"
+    | "endDate"
+    | "deadlines"
+    | "judgeIds"
+    | "participantInvitations"
+    | "developerDocs"
+  >
 >
 
 /**

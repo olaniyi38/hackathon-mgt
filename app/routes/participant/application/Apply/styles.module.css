@@ -1,0 +1,114 @@
+.page {
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 40px 24px 72px;
+  color: var(--text-body);
+}
+.applicationLayout {
+  max-width: 1120px;
+  display: grid;
+  align-items: start;
+  gap: 24px;
+  grid-template-columns: minmax(0, 1fr) minmax(15rem, 0.35fr);
+}
+
+@media (max-width: 760px) {
+  .applicationLayout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .eventSummary {
+    grid-row: 1;
+  }
+}
+
+.form {
+  min-width: 0;
+  display: grid;
+  gap: 22px;
+}
+.heading {
+  display: grid;
+  gap: 10px;
+}
+.heading a {
+  color: var(--blue-600);
+  font-weight: 600;
+}
+.heading h1 {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--navy-900);
+}
+.heading p,
+.card p {
+  color: var(--text-muted);
+}
+.card {
+  display: grid;
+  gap: 18px;
+  padding: 24px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  background: var(--card);
+}
+.card h2 {
+  color: var(--navy-900);
+  font-size: 18px;
+  font-weight: 700;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+.field {
+  display: grid;
+  gap: 8px;
+}
+.field label {
+  font-size: 14px;
+  font-weight: 600;
+}
+.field label span,
+.error {
+  color: var(--danger-600);
+}
+.error {
+  font-size: 13px;
+}
+.check {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+.notice {
+  color: var(--text-body);
+}
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+}
+@media (max-width: 640px) {
+  .page {
+    padding: 24px 16px 48px;
+  }
+  .grid {
+    grid-template-columns: 1fr;
+  }
+  .card {
+    padding: 20px;
+  }
+  .actions {
+    flex-wrap: wrap;
+  }
+}
+
+.actions .primary {
+  background: var(--identiko-primary);
+  color: var(--primary-foreground);
+}
+
+.actions .primary:hover {
+  background: var(--navy-900);
+}

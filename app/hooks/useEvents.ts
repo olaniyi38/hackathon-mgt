@@ -1,3 +1,4 @@
+import { participantKeys } from "~/features/participant/routes"
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
 import { useNavigate } from "react-router"
 import toast from "react-hot-toast"
@@ -104,6 +105,7 @@ export function useUpdatePublishedEvent() {
     mutationFn: ({ id, patch }: UpdatePublishedVariables) => updatePublishedEvent(id, patch),
     onSuccess: (updated: HackathonEvent) => {
       queryClient.setQueryData(queryKeys.events.detail(updated.id), updated)
+      queryClient.invalidateQueries({ queryKey: participantKeys.all })
       queryClient.invalidateQueries({ queryKey: queryKeys.events.list })
       queryClient.invalidateQueries({ queryKey: queryKeys.judging.assignments(updated.id) })
       queryClient.invalidateQueries({ queryKey: queryKeys.judging.scores(updated.id) })

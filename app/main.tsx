@@ -9,6 +9,23 @@ import "./app.css"
 import RouteErrorBoundary from "./components/RouteErrorBoundary"
 import { SessionProvider } from "./context/SessionContext"
 import AppLayout from "./layouts/AppLayout"
+import ParticipantLayout, { RequireParticipant } from "./layouts/ParticipantLayout"
+import ParticipantHome from "./routes/participant/entry/Home"
+import ParticipantJoin from "./routes/participant/entry/Join"
+import ParticipantSignIn from "./routes/participant/entry/SignIn"
+import ParticipantSwitcher from "./routes/participant/entry/Switcher"
+import ParticipantApply from "./routes/participant/application/Apply"
+import ParticipantEvent from "./routes/participant/application/Event"
+import ParticipantTeam from "./routes/participant/team/Team"
+import ParticipantInvite from "./routes/participant/team/Invite"
+import ParticipantSubmission from "./routes/participant/submission/Submission"
+import ParticipantProfilePage from "./routes/participant/account/Profile"
+import ParticipantNotifications from "./routes/participant/account/Notifications"
+import ParticipantResults from "./routes/participant/workspace/Results"
+import {
+  ParticipantDocumentation,
+  ParticipantApiAccess,
+} from "./routes/participant/workspace/Resources"
 import Assignments from "./routes/judge/Assignments"
 import ScoreSubmission from "./routes/judge/ScoreSubmission"
 import CompanySettings from "./routes/organizer/CompanySettings"
@@ -120,6 +137,33 @@ const router = createBrowserRouter([
                 Component: ScoreSubmission,
                 handle: { crumb: "My assignments / Score" },
               },
+            ],
+          },
+        ],
+      },
+      {
+        Component: ParticipantLayout,
+        children: [
+          { path: "participant", Component: ParticipantHome },
+          { path: "join", Component: ParticipantJoin },
+          { path: "participant/sign-in", Component: ParticipantSignIn },
+          { path: "participant/invite/:inviteId", Component: ParticipantInvite },
+          {
+            Component: RequireParticipant,
+            children: [
+              { path: "participant/hackathons", Component: ParticipantSwitcher },
+              { path: "participant/profile", Component: ParticipantProfilePage },
+              { path: "participant/notifications", Component: ParticipantNotifications },
+              { path: "participant/events/:eventId/apply", Component: ParticipantApply },
+              { path: "participant/events/:eventId", Component: ParticipantEvent },
+              { path: "participant/events/:eventId/team", Component: ParticipantTeam },
+              { path: "participant/events/:eventId/submission", Component: ParticipantSubmission },
+              { path: "participant/events/:eventId/results", Component: ParticipantResults },
+              {
+                path: "participant/events/:eventId/documentation",
+                Component: ParticipantDocumentation,
+              },
+              { path: "participant/events/:eventId/api", Component: ParticipantApiAccess },
             ],
           },
         ],

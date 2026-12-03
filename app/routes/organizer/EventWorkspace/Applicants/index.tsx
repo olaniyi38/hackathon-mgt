@@ -37,6 +37,7 @@ const STATUS_SEGMENTS: { value: ApplicantStatusFilter; label: string }[] = [
   { value: "pending", label: "Pending" },
   { value: "approved", label: "Approved" },
   { value: "rejected", label: "Rejected" },
+  { value: "withdrawn", label: "Withdrawn" },
 ]
 
 export default function Applicants() {
@@ -125,7 +126,7 @@ export default function Applicants() {
   }
 
   const handleTogglePage = () => {
-    const pageIds = page.items.map((application) => application.id)
+    const pageIds = page.items.filter(({ status }) => status !== "withdrawn").map(({ id }) => id)
     const allOnPage = pageIds.every((id) => selectedIds.includes(id))
 
     setSelectedIds((current) =>

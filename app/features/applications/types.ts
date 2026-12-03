@@ -1,6 +1,8 @@
-export type ApplicationStatus = "pending" | "approved" | "rejected"
+import type { ParticipantProfile } from "~/features/participant/types"
+
+export type ApplicationStatus = "pending" | "approved" | "rejected" | "withdrawn"
 export type EligibilityResult = "meets" | "needs_review"
-export type DecisionAction = "submitted" | "approved" | "rejected"
+export type DecisionAction = "submitted" | "approved" | "rejected" | "withdrawn"
 
 export interface EligibilityConfirmation {
   ruleId: string
@@ -27,6 +29,8 @@ export interface Application {
   eventId: string
   name: string
   email: string
+  participantAccountId?: string
+  profileSnapshot?: ParticipantProfile
   appliedAt: string
   status: ApplicationStatus
   answers: ApplicationAnswer[]
@@ -44,4 +48,5 @@ export const APPLICATION_STATUS_LABELS: Record<ApplicationStatus, string> = {
   pending: "Pending",
   approved: "Approved",
   rejected: "Rejected",
+  withdrawn: "Withdrawn",
 }

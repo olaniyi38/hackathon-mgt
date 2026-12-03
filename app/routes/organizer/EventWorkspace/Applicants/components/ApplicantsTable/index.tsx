@@ -27,6 +27,7 @@ const STATUS_TONES: Record<ApplicationStatus, StatusPillTone> = {
   pending: "warning",
   approved: "success",
   rejected: "neutral",
+  withdrawn: "neutral",
 }
 
 interface ApplicantsTableProps {
@@ -46,9 +47,10 @@ export default function ApplicantsTable({
   onTogglePage,
   onOpen,
 }: ApplicantsTableProps) {
+  const selectable = applications.filter(({ status }) => status !== "withdrawn")
   const allSelected =
-    applications.length > 0 && applications.every((a) => selectedIds.includes(a.id))
-  const someSelected = !allSelected && applications.some((a) => selectedIds.includes(a.id))
+    selectable.length > 0 && selectable.every(({ id }) => selectedIds.includes(id))
+  const someSelected = !allSelected && selectable.some(({ id }) => selectedIds.includes(id))
 
   const stop = (event: MouseEvent) => {
     event.stopPropagation()
@@ -62,6 +64,7 @@ export default function ApplicantsTable({
             <th className={styles.checkCell}>
               <Checkbox
                 checked={allSelected}
+                disabled={selectable.length === 0}
                 indeterminate={someSelected}
                 onCheckedChange={onTogglePage}
                 aria-label="Select all applicants on this page"
@@ -88,6 +91,7 @@ export default function ApplicantsTable({
                 <td className={styles.checkCell} onClick={stop}>
                   <Checkbox
                     checked={selectedIds.includes(application.id)}
+                    disabled={application.status === "withdrawn"}
                     onCheckedChange={() => onToggleOne(application.id)}
                     aria-label={`Select ${application.name}`}
                   />

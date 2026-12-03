@@ -38,6 +38,9 @@ export function deleteTeamCascade(state: StoreState, teamId: string): StoreState
   return {
     ...withoutAssignments,
     teams: withoutAssignments.teams.filter((team) => team.id !== teamId),
+    participantTeamInvitations: withoutAssignments.participantTeamInvitations.filter(
+      (invite) => invite.teamId !== teamId,
+    ),
     submissions: withoutAssignments.submissions.filter(
       (submission) => !doomedSubmissionIds.has(submission.id),
     ),
@@ -115,9 +118,18 @@ export function deleteEventCascade(state: StoreState, eventId: string): StoreSta
     state.assignments.filter((a) => submissionIds.has(a.submissionId)).map((a) => a.id),
   )
 
+  const participantJoinCodes = { ...state.participantJoinCodes }
+  delete participantJoinCodes[eventId]
+
   return {
     ...state,
     events: state.events.filter((event) => event.id !== eventId),
+    participantJoinCodes,
+    participantDrafts: state.participantDrafts.filter((draft) => draft.eventId !== eventId),
+    participantResults: state.participantResults.filter((result) => result.eventId !== eventId),
+    participantTeamInvitations: state.participantTeamInvitations.filter(
+      (invite) => invite.eventId !== eventId,
+    ),
     applications: state.applications.filter((a) => a.eventId !== eventId),
     teams: state.teams.filter((t) => t.eventId !== eventId),
     submissions: state.submissions.filter((s) => s.eventId !== eventId),

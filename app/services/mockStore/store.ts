@@ -6,6 +6,7 @@ export const STORE_KEY = "hackathon-mgt.store.v1"
 export const MOCK_LATENCY_MS = 250
 
 let cachedState: StoreState | null = null
+let cachedRaw: string | null | undefined
 
 /**
  * Saves the state to localStorage, ignoring storage failures (private mode, quota).
@@ -13,26 +14,51 @@ let cachedState: StoreState | null = null
  */
 function persist(state: StoreState): void {
   try {
-    localStorage.setItem(STORE_KEY, JSON.stringify(state))
+    const raw = JSON.stringify(state)
+    localStorage.setItem(STORE_KEY, raw)
+    cachedRaw = raw
   } catch {
     // The in-memory cache still holds the state for this session.
   }
 }
 
 /**
+ * Reads the browser copy. An inaccessible store leaves the in-memory copy usable.
+ * @return Stored JSON, null for a missing copy, or undefined when unavailable.
+ */
+function readStoredValue(): string | null | undefined {
+  try {
+    return localStorage.getItem(STORE_KEY)
+  } catch {
+    return undefined
+  }
+}
+
+/**
  * Parses the stored state when it is present and current.
+ * @param raw - The browser copy of the workspace.
  * @return The stored state, or `null` when missing, unreadable or from another version.
  */
-function loadStoredState(): StoreState | null {
+function loadStoredState(raw: string | null | undefined): StoreState | null {
+  if (!raw) {
+    return null
+  }
   try {
-    const raw = localStorage.getItem(STORE_KEY)
-
-    if (!raw) {
+    const parsed = JSON.parse(raw) as StoreState
+    if (parsed.version !== STORE_VERSION) {
       return null
     }
 
-    const parsed = JSON.parse(raw) as StoreState
-    return parsed.version === STORE_VERSION ? parsed : null
+    return {
+      ...parsed,
+      participantAccounts: parsed.participantAccounts ?? [],
+      participantDrafts: parsed.participantDrafts ?? [],
+      participantSessionAccountId: parsed.participantSessionAccountId ?? null,
+      participantJoinCodes: parsed.participantJoinCodes ?? {},
+      participantResults: parsed.participantResults ?? [],
+      participantReadNotifications: parsed.participantReadNotifications ?? {},
+      participantTeamInvitations: parsed.participantTeamInvitations ?? [],
+    }
   } catch {
     return null
   }
@@ -43,11 +69,13 @@ function loadStoredState(): StoreState | null {
  * @return The current state.
  */
 export function readStore(): StoreState {
-  if (cachedState) {
+  const raw = readStoredValue()
+  if (cachedState && (raw === undefined || raw === cachedRaw)) {
     return cachedState
   }
 
-  const stored = loadStoredState()
+  cachedRaw = raw
+  const stored = loadStoredState(raw)
 
   if (stored) {
     cachedState = stored
@@ -58,6 +86,21 @@ export function readStore(): StoreState {
   cachedState = seeded
   persist(seeded)
   return seeded
+}
+
+/**
+ * Watches workspace changes made by other tabs on the same demo origin.
+ * @param onChange - Callback receiving the latest stored workspace.
+ * @return Unsubscribe callback.
+ */
+export function subscribeToStoreChanges(onChange: (state: StoreState) => void): () => void {
+  const handleStorage = (event: StorageEvent) => {
+    if (event.storageArea === localStorage && (event.key === STORE_KEY || event.key === null)) {
+      onChange(readStore())
+    }
+  }
+  window.addEventListener("storage", handleStorage)
+  return () => window.removeEventListener("storage", handleStorage)
 }
 
 /**
